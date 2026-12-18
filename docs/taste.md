@@ -110,6 +110,19 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Reserve error space invisibly; show only real errors, never a permanent "No errors" box. | Display empty validation callouts or success chrome that stays visible when everything is fine. |
 | Explain notation tokens where they are used — full words plus a visual map (for example `!tl` top-left, `!tr` top-right, `!bl` bottom-left, `!br` bottom-right). | Assume three-letter corner tokens explain themselves. |
 
+## Fit the product
+
+| Do | Don't |
+|---|---|
+| Design purpose-built components from semantic tokens when a workflow has no honest analog in documentation or CRUD (module picker, study reader, quiz workspace, cheatsheet artifact); document the local component in the product ADR/readme. | Force every screen into the same hero, card or documentation anatomy. |
+| Give task screens compact headers so the task sits in the first viewport; reserve display type for reading and cover moments. | Put a showpiece masthead above a quiz, picker or working tool. |
+| Order navigation by the workflow and give sections unequal priority (summaries primary, practice contextual, reference quiet). | Give every content layer equal weight in one flat sidebar. |
+| Commit a focused personal product to **always dark** deliberately: fixed dark tokens, no switch, no light branches. | Ship a fake theme switch or half-maintained light mode nobody uses. |
+| Run product chrome in one language (for example English) while content keeps its source language; keep layer names consistent across chrome, notes and URLs. | Half-translate chrome labels or translate source content away from its exam language. |
+| Keep disabled filled actions readable: demote a disabled Signal button to a neutral, legible state at full opacity. | Fade a Signal fill to muddy low-contrast text. |
+| Let quizzes jump to and review any question, shuffle choice options while remapping answers, open sources in a new tab and keep post-answer states readable. | Force a linear locked quiz, leave answers in authored order, or navigate away from unfinished work. |
+| Treat cheatsheets as efficiency-first print artifacts: dense typography, owned margins, page counter, monochrome; only intended artifacts are printed. | Apply screen spacing, cards or design-token rituals to paper, or print every screen. |
+
 ## Craft & finish
 
 | Do | Don't |
@@ -118,7 +131,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Design each state at its longest before it appears (error messages, long titles, copied labels). | Measure only the happy path and let the layout jump when real content or errors arrive. |
 | Use real states: hover, active, focus-visible, disabled, pending, error, success. | Fake interactivity with static pictures of controls. |
 | Let empty space and small details do the work (a mono index, a hairline, a square). | Over-decorate with badges, dividers and chrome. |
-| Check both modes, reduced motion, keyboard, 320px width. | Ship only the desktop dark-mode happy path. |
+| Check both modes (or the deliberate dark-only mode), reduced motion, keyboard, 320px width. | Ship only the desktop dark-mode happy path; fake a light mode for a dark-only product. |
 
 ## System & process
 

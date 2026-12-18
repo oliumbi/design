@@ -136,6 +136,12 @@ All text pairs are measured against WCAG 2.x relative luminance, rounded. Values
 
 Additional verified pairs (≈): `--accent-fg` on `--accent-hover` 8.1 / 4.8; `--accent-text` on `--accent-subtle` 7.2 / 5.5; `--fg` on surfaces 16.6 / 19.7; `--fg-muted` on surface 6.9 / 9.6. Changing a root or a formula requires re-checking.
 
+**Surface and composite rules:** `--fg-subtle` is verified on `--bg` (4.8 dark / 6.0 light) but drops to **4.43:1 on `--surface` in dark mode** (and ~4.6 on `--bg-subtle`). Use `--fg-muted` for small text/labels on raised surfaces. Translucent `--line` / `--line-strong` borders composite to only **~1.3–2.2:1** in both modes; they are hairlines/dividers, never the sole boundary of an input or control (needs ≥ 3:1 — use `--fg-subtle`/`--fg-muted` or a sufficiently opaque composite). Verify contrast against the actual composited background, not the raw token, and re-check status/selected markers when a state overrides a fill.
+
+## Dark-only products
+
+Dark is the default and light remains a first-class opt-in. A product may deliberately commit to **always dark** when its context is single and focused (for example a personal exam-prep workspace): fix `data-theme="dark"` and `color-scheme: dark`, consume the dark semantic tokens only, and ship no theme switch, stored preference or light-mode branches. Record the decision in the product ADR/readme so it is a deliberate choice; other products keep both modes ([0009](../decisions/0009-product-components-dark-products-and-study-flow.md)).
+
 ## Atmosphere — Signal made air
 
 Atmosphere is not a separate palette: it is one field built from Signal alone. Four pool tokens in `tokens/tokens.css` scale `--signal` in lightness and chroma at the same hue, over ink; `tokens/atmosphere.css` arranges them with blur, grain, and an optional 25% registration grid. There is one atmosphere — no presets, no second hue.

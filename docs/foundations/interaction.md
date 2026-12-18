@@ -15,11 +15,11 @@ Every interactive element must define all five states before it is considered do
 | **Hover** | Inversion, one token step, or underline thickens | `--duration-fast` (140ms) |
 | **Active (pressed)** | `translateY(1px)` + opacity `--opacity-active` (0.85) | `--duration-instant` (90ms) |
 | **Focus-visible** | `outline: 2px solid var(--focus); outline-offset: 2px` | Instant — never animated |
-| **Disabled** | opacity `--opacity-disabled` (0.4), no hover response | — |
+| **Disabled** | readable neutral state; a filled Signal button demotes to neutral surface / ≥3:1 border / `--fg-muted` text at full opacity; other variants may use `--opacity-disabled` | none |
 
 - Focus rings use **outline**, never `box-shadow`, never `border`. They are always visible on keyboard focus. Never set `outline: none` without an equivalent replacement.
 - Hover styles never apply on touch-only devices in a way that sticks. Use `@media (hover: hover)` when a hover style is essential.
-- Disabled controls keep readable labels and use `disabled` / `aria-disabled`, not just a muted color.
+- Disabled controls keep readable labels and use `disabled` / `aria-disabled`, not just a muted color. Never fade a filled Signal action until its label fails contrast; demote filled disabled actions to a neutral readable state instead.
 
 ## Stable states
 
@@ -47,7 +47,7 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 | **Signal** | bg `--accent`, text `--accent-fg`, border 1px `--accent` | bg `--accent-hover`, border `--accent-hover` | The single primary action in a view |
 | **Default** | transparent, text `--fg`, border 1px `--line-strong` | **Inversion:** bg `--fg`, text `--bg`, border `--fg` | Secondary actions |
 | **Ghost** | transparent, text `--fg-muted`, no border | bg `--bg-subtle`, text `--fg` | Tertiary / low-emphasis actions |
-| **Disabled** | any variant at 40% opacity | none | Unavailable action |
+| **Disabled** | filled Signal demotes to neutral surface + ≥3:1 divider/border + `--fg-muted` readable label at full opacity; Default/Ghost may use 40% opacity | none | Unavailable action |
 
 - **One Signal button per view.** If a view seems to need two, one of them is a Default button.
 - Destructive actions are Default-style buttons with `--danger` text/border (or a danger callout confirmation) — they never use Signal.
@@ -63,10 +63,14 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 
 ## Selection & assessment
 
-- Selected answers/options use neutral emphasis (outline or inversion), never Signal, so multiple-choice answers never create multiple accents. The single Signal action belongs to the step: start, check, next, retry.
-- Correct/wrong states always combine status color + geometric glyph (circle = correct, square = wrong) + uppercase mono label ("Richtig" / "Falsch") + text, on both the options and the feedback callout. Feedback states the result, the correct answer when wrong, the explanation and a source link.
+- Selected answers/options use neutral emphasis (outline or inversion), never Signal, so multiple-choice answers never create multiple accents. The single Signal action belongs to the step: check, next, retry (start only if a start step exists).
+- **Question navigator:** a quiz shows one 44px button per question, with current state, answered correctness glyph + status color + accessible label. Any question can be selected; answered questions can be revisited and reviewed.
+- **Shuffled choices:** single- and multiple-choice display order is shuffled per attempt while original answer indices are preserved and remapped. True/false keeps its conventional order; ordering items are shuffled. Authored JSON stays in canonical order.
+- Correct/wrong states always combine status color + geometric glyph (circle = correct, square = wrong) + uppercase mono label ("Correct" / "Incorrect" or content-language equivalent) + text, on both the options and the feedback callout. Post-answer states stay at full contrast; **state markers override inverted fills** (for example success/subtle fill + success text) rather than placing state text on top of an inverted selected fill. Feedback states the result, the correct answer when wrong, the explanation and a source link.
+- **Source links open in a new tab** (`target="_blank" rel="noopener noreferrer"`, with an accessible new-tab hint) so unfinished quiz state is never destroyed by navigation.
 - Self-assessment (flipcards) uses Default + Ghost actions — no visual bias toward "known".
-- Quiz/summary bars animate `transform: scaleX()` with `--ease-out`; cards reserve a minimum stage height so advancing does not jump the footer. Summary offers retry-wrong (Signal when there are wrong answers), restart and clear exits.
+- Focus moves deliberately on re-render: prompt/question heading on navigation, feedback after checking, results heading on completion. Controls never silently lose focus to `body`.
+- Bars animate `transform: scaleX()` with `--ease-out`; cards reserve a minimum stage height so advancing does not jump the footer. Results offer retry-wrong (Signal when wrong answers exist), restart and a clear exit, plus a review list that links back to every question.
 
 ## Code blocks & copy control
 
@@ -77,7 +81,7 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 ## Inputs & forms
 
 - Label **above** the field: mono, uppercase, `--text-xs`, tracked, `--fg-muted`. Placeholders are not labels.
-- Field: height 44px, background transparent or `--surface`, 1px solid `--line-strong`, radius `--radius-sm` (4px), text 15–16px sans `--fg`, padding-inline 12px.
+- Field: height 44px, background transparent or `--surface`, 1px boundary with a ≥ 3:1 composite against the field/page (for example `--fg-subtle`; translucent `--line-strong` composites to only ~1.8–2.2:1 and is a divider, not a boundary), radius `--radius-sm` (4px), text 15–16px sans `--fg`, padding-inline 12px.
 - Hover: border `--fg-subtle`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
 - Placeholder: `--fg-subtle`. Helper text: 13–14px, `--fg-muted`, below the field.
 - Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone. The message area is already reserved, so showing an error never moves the form.
@@ -116,12 +120,14 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 ## Interaction checklist
 
 - [ ] All five states defined and visibly distinct
-- [ ] Focus-visible outline shows on keyboard navigation, in both modes
+- [ ] Focus-visible outline shows on keyboard navigation, in the product's intended mode(s)
 - [ ] Targets ≥ 44px, ≥ 8px apart
 - [ ] One Signal element per view
 - [ ] Labels are verbs + objects; status includes glyph + label + text
 - [ ] Radii correct: 4px controls, 8px panels, 0 for structural blocks/callouts
 - [ ] Motion uses duration/easing tokens; reduced motion honored
-- [ ] Works in dark and light without mode-specific hacks
+- [ ] Works in dark and light without mode-specific hacks — or is a deliberately dark-only product with fixed dark tokens and no theme controls/branches (recorded in its ADR)
 - [ ] State changes (errors, validation, readouts, changing labels) never shift the layout
 - [ ] Selection is neutral; correctness pairs status color + glyph + label + text; code copy controls are always visible, 44px and fixed-size; progress uses transform, never width
+- [ ] Disabled filled actions demote to a readable neutral state; control boundaries composite to ≥ 3:1 on their surface
+- [ ] Learning workspaces allow jump/review, shuffle choices with remapped answers, open sources in a new tab, preserve state, move focus deliberately and keep post-answer markers readable
