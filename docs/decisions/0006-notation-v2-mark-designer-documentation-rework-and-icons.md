@@ -1,6 +1,6 @@
 # 0006 · Notation v2, mark designer, documentation rework, icons, taste & naming
 
-- **Status:** Amended by [0007](0007-mark-designer-workspace-and-fhnw-field-test.md)
+- **Status:** Amended by [0007](0007-mark-designer-workspace-and-fhnw-field-test.md) and [0008](0008-mark-designer-surface-overlay-and-corner-documentation.md)
 - **Originally:** Accepted as v0.6
 - **Date:** 2026-12-18
 - **Amends:** [0005 · Mark grid gutters & documentation navigation](0005-gutters-and-docs-navigation.md)

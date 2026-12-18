@@ -2806,6 +2806,7 @@ body[data-view="designer"] .layout {
 .designer-reference .kit-option svg {
   width: var(--space-6);
   height: var(--space-6);
+  color: var(--fg);
   margin-bottom: 0;
   flex: none;
 }
@@ -2968,31 +2969,6 @@ body[data-view="designer"] .layout {
 
 .pairing-sample {
   font-size: clamp(var(--text-lg), 2vw, var(--text-2xl));
-}
-
-.kit-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--stroke-hairline);
-  background: var(--line);
-  border: var(--stroke-hairline) solid var(--line);
-  align-content: stretch;
-}
-
-.kit-option {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4);
-  background: var(--surface);
-  min-width: 0;
-}
-
-.kit-option svg {
-  width: var(--space-7);
-  height: var(--space-7);
-  color: var(--fg);
-  margin-bottom: var(--space-1);
 }
 
 .kit-option-name {

@@ -63,7 +63,7 @@ Notation examples, each rendered in the top-left of the grid (tiles in `identity
 | **Tri** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Tri example"> | `tri 1-2,1-2 !br` | half of an 11 × 11 region |
 | **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc example"> | `arc 1-2,1-2 !br` | rounded corner of an 11 × 11 region |
 
-## The family (v0.7)
+## The family
 
 <table>
   <thead><tr><th>Mark</th><th>Project</th><th>Notation</th><th>What it says</th></tr></thead>
@@ -98,7 +98,7 @@ The reference site gives the editor its own tab — **Mark designer** (`#/design
 - Type notation directly in the editor field; valid commands redraw immediately, invalid lines are reported inline with their line number.
 - The parser feedback area always reserves its height but stays **invisible while valid** — no "No errors." text, border or background until an actual error appears, so showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
 - **Click cells** on the 4 × 4 grid to toggle single squares (`sqr x,y`); occupied cells show a dashed accent outline. The Signal region (`x3–4, y3–4`) is fixed and disabled.
-- **design / apps / fhnw** presets load the family marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square).
+- **Family presets in the workspace bar** load the design / apps / fhnw marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square, Lucide copy → check).
 - Shapes can tuck under the Signal square; the square is always drawn last on top.
 - The showcase Identity section keeps the family, the construction grid and a link to the Mark designer.
 - On desktop the whole workspace fits one viewport without scrolling at typical heights; short windows scroll the page instead of compressing controls, and mobile stacks bar → stage → inspector → reference strip. The **Grid** toggle hides cell and occupancy outlines for a clean preview while cells remain clickable (hover/focus reveals the target).
