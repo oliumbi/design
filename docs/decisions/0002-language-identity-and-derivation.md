@@ -1,6 +1,8 @@
 # 0002 · Language, identity & token derivation
 
-- **Status:** Accepted
+> **Amended by [0003](0003-atmosphere-kit-and-bolder-surface.md).** The three atmosphere presets, the fixed mark glyphs and the "gradient exception" framing were superseded. Kept as the record of v0.2.
+
+- **Status:** Amended (originally accepted as v0.2)
 - **Date:** 2026-12-18
 - **Amends:** [0001 · Foundation](0001-foundation.md) (name, token model, rounding, gradients, docs delivery)
 - **Supersedes:** —

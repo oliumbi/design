@@ -49,7 +49,7 @@ Boundary conversions (for example `snake_case` columns to `camelCase` objects) h
 
 - Documents are lowercase kebab-case nouns: `color.md`, `grid-and-space.md`, `atmosphere.md`.
 - Decision records are numbered and immutable: `NNNN-short-title.md` (see [0002](../decisions/0002-language-identity-and-derivation.md)).
-- Versions are `v0.2`-style, minor until a system is adopted unchanged by a second project.
+- Versions are `v0.3`-style, minor until a system is adopted unchanged by a second project.
 - Project marks are named and documented in [Identity](identity.md) and [`identity/README.md`](../../identity/README.md).
 
 ## The four tests for a name

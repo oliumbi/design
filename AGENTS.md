@@ -16,20 +16,20 @@ This file is the normative contract for any AI agent (or human) producing or rev
    - Interaction → [`docs/foundations/interaction.md`](docs/foundations/interaction.md)
    - Voice / copy → [`docs/foundations/voice.md`](docs/foundations/voice.md)
    - Naming / language → [`docs/foundations/naming.md`](docs/foundations/naming.md)
-   - Marks → [`docs/foundations/identity.md`](docs/foundations/identity.md)
-   - Noisy gradients → [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md)
+   - Marks / kit → [`docs/foundations/identity.md`](docs/foundations/identity.md)
+   - Atmosphere → [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md)
 4. [`docs/vocabulary.md`](docs/vocabulary.md) — the shared words.
 5. [`tokens/tokens.css`](tokens/tokens.css) — the semantic values you may actually use.
-6. Latest decision record: [`docs/decisions/0002-language-identity-and-derivation.md`](docs/decisions/0002-language-identity-and-derivation.md).
+6. Latest decision record: [`docs/decisions/0003-atmosphere-kit-and-bolder-surface.md`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md).
 
 ## Source of truth & precedence
 
 | Layer | File | Authority |
 |---|---|---|
-| Roots & scales | `tokens/base.json` | Three color roots + few non-color scales |
-| Runtime tokens | `tokens/tokens.css` | Semantic tokens as OKLCH formulas on the roots (normative for code) |
-| Atmosphere | `tokens/atmosphere.css` | Optional recipe for atmosphere fields |
-| Identity | `identity/marks/*.svg`, `docs/foundations/identity.md` | Marks and logo rules |
+| Roots & scales | `tokens/base.json` | Three color roots + few non-color scales (incl. atmosphere tuning) |
+| Runtime tokens | `tokens/tokens.css` | Semantic tokens and atmosphere pools as OKLCH formulas on the roots (normative for code) |
+| Atmosphere recipe | `tokens/atmosphere.css` | Arranges atmosphere tokens: pools, blur, grain, optional grid |
+| Identity | `identity/marks/*.svg`, `identity/kit/*.svg`, `docs/foundations/identity.md` | Marks, kit options and logo rules |
 | Intent | `docs/` | Meaning, rules, rationale |
 | Contract | `AGENTS.md` | Normative summary for AI |
 | Proof + docs | `site/` | Showcase and Markdown docs rendered in-design |
@@ -41,7 +41,7 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 ### Tokens & derivation
 - **Three color roots only:** `--ink` (`#0c0b0a`), `--paper` (`#f6f4f1`), `--signal` (`#f75800`). There are no fixed intermediate colors.
 - **NEVER** hardcode a color, font, size, spacing, radius, duration, easing, or z-index in UI code. Use semantic tokens from `tokens/tokens.css`.
-- **NEVER** use roots (`--ink`, `--paper`, `--signal`) directly in product UI. Use semantic tokens: `--bg`, `--fg`, `--accent`, `--line`, … (Typography, spacing, layout, shape, and motion tokens are used directly.)
+- **NEVER** use roots (`--ink`, `--paper`, `--signal`) directly in product UI. Use semantic tokens: `--bg`, `--fg`, `--accent`, `--line`, `--atmosphere-*` via the recipe, … (Typography, spacing, layout, shape, and motion tokens are used directly.)
 - **Derive, don't add.** A new color need is a formula on a root in OKLCH relative color, e.g. `oklch(from var(--signal) calc(l - 0.06) calc(c * 0.9) calc(h + 8))`. Add it in `tokens/tokens.css` (both mode blocks when it is mode-dependent), document the formula in the foundation doc, and verify contrast in both modes. Never add a hex/oklch constant.
 - Every new or changed value must pass WCAG in **both** modes (text ≥ 4.5:1, non-text UI ≥ 3:1).
 - **No build step:** `tokens.css` is runtime-derived CSS. Do not introduce a token build pipeline without an ADR.
@@ -51,24 +51,25 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - Monochrome first. **One Signal element per view**: primary action, active state, selection, focus ring, one key data point, or the fixed Signal module of a mark. If two things claim Signal, demote one.
 - Signal = `--accent` (`#f75800`). Text on Signal = `--accent-fg` (ink). **Never white on Signal** (3.31:1 fails; ink is 5.95:1).
 - Status color (`--success`, `--warning`, `--danger`) only when clarity requires it, and always with **geometric glyph + label + text**: success = circle, warning = triangle, danger = square. Never color alone, never decorative. Status hues are derived by rotating Signal (+114/115° success, +47° warning, −17/−19° danger) — never hand-picked.
-- Forbidden: smooth/glossy decorative gradients, glows, colored shadows, glass/transparency effects, extra hue families, accent on static headings, status colors as brand color, pure `#000`/`#fff` text on canvas.
+- Forbidden: smooth/glossy decorative gradients (only the Signal-built atmosphere field is allowed), glows, colored shadows, glass/transparency effects, extra hue families, accent on static headings, status colors as brand color, pure `#000`/`#fff` text on canvas.
 
-### Atmosphere fields (the one gradient exception)
-- A noisy gradient is allowed **only** as an atmosphere field following [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md) and `tokens/atmosphere.css`: Signal-derived color pools in OKLCH + blur + grain overlay.
+### Atmosphere — one field, built from Signal
+- The atmosphere is part of the token system, not an exception or a preset collection: **one field, Signal's hue only**. Pools are `--atmosphere-core`, `--atmosphere-deep`, `--atmosphere-bright`, `--atmosphere-soft` (lightness/chroma formulas on `--signal`) over `--atmosphere-base` (`--ink`). Never add presets, extra hues, or hand-picked RGB values.
+- Apply it only through the recipe: `tokens/atmosphere.css` (`class="atmosphere"`, optional `.atmosphere-grid` child). It is always ink-based with `--paper` text, in both modes.
 - Static only — never animated. At most **one** field per view. Scenery at thresholds, covers, empty/celebration states, login panels only.
-- **Never** behind body copy, in tables/forms/dense UI, on buttons/inputs/navigation, or as focus/border/status color. Controls that must sit over scenery go on a solid `--bg` or `--surface` panel.
-- Text over a field: short, large display statements in `--paper` only, contrast verified against the lightest pool directly behind the text. No new preset colors outside Signal hue rotations.
+- **Never** behind body copy, small text, tables/forms/dense UI, on buttons/inputs/navigation, or as focus/border/status color. Controls that must sit over scenery go on a solid `--bg` or `--surface` panel.
+- Text over a field: short, large display statements only (sans, 600, tight tracking, ≥ 24px bold) in `--paper`. Small labels sit in solid ink chips (`background: var(--ink); color: var(--paper)`). Keep paper-on-pool contrast ≥ 3:1 against the lightest area behind the text (the shipped pools are tuned to ≈ 3.5:1 worst case); add a scrim or reduce pool alpha if a layout falls short.
 
 ### Grid, space, shape
 - Use the **quiet grid**: 12 columns, `--grid-gutter`, `--grid-margin`, `--layout-max`. Align and order elements; empty columns are intentional whitespace. Left-align text (center only short standalone statements).
 - Essence first: space is the primary separator; remove before adding. Use `--space-section` between major sections; never crowd.
 - **Radius is a tactile signal:**
-  - `--radius-none` (0): structural blocks, tiles/marks, lattice grids, signal blocks, status callouts, rules, grid cells.
+  - `--radius-none` (0): structural blocks, tiles/marks, signal blocks, status callouts, rules, **lattice cells** (cards/cells inside a 1px hairline grid — swatch grids, demo grids, mark grids).
   - `--radius-sm` (0.25rem / 4px): controls — buttons, inputs, tags, chips, small controls.
-  - `--radius-md` (0.5rem / 8px): cards, panels, popovers, dialogs, media, code blocks.
+  - `--radius-md` (0.5rem / 8px): **standalone** cards, panels, popovers, dialogs, media, code blocks.
   - `--radius-full`: circles only (dots, indicators, glyph marks). **Never pills, never large radii.**
 - **No `box-shadow`. No elevation.** Depth = value layering (`--bg` → `--bg-subtle` → `--surface` → `--surface-raised`) + `--line-strong` + `--scrim`, or **inversion** (`--inverse-bg`/`--inverse-fg`).
-- Rules: 1px `--line` (hairline), 2px `--line-strong` or ink (strong rule). No decorative grid lines on the surface (grid overlays only as an explicit inspection tool; optional 25% registration lines over an atmosphere field are the one exception).
+- Rules: 1px `--line` (hairline), 2px `--line-strong` or ink (strong rule). No decorative grid lines on the surface (grid overlays only as an explicit inspection tool; the optional 25% registration lines inside an atmosphere field are the one exception).
 
 ### Typography
 - **Interface voice** = Geist (sans) + Geist Mono. **Editorial voice** = Newsreader (serif) + Geist Mono. Never put serif in product UI (buttons, inputs, tables, nav, chrome).
@@ -101,9 +102,10 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - See [`docs/foundations/naming.md`](docs/foundations/naming.md) and [`docs/foundations/voice.md`](docs/foundations/voice.md).
 
 ### Identity & marks
-- Every mark is the **32-unit tile** (`rx="4"`, 6-unit margin, 2×2 modules of 9 with 2-unit gaps) with a **fixed Signal module at `(17,17)`** bottom-right. Never move, resize, recolor, or remove the Signal module.
-- The tile behaves as an **inverse block**: paper tile + ink glyph on dark, ink tile + paper glyph on light. Standalone SVGs in `identity/marks/` are the light-canvas variant. Marks contain no other colors, gradients, noise, shadows, outlines, or extra shapes.
-- Glyphs compose the other three modules (or a simple shape across them) in ink/paper only: `design.oliumbi` = complete grid, `apps.oliumbi` = header band + pane, `fhnw.oliumbi` = angular check.
+- Every mark is the **32-unit tile** (`rx="4"`, 6-unit margin, 2×2 modules of 9 at `(6,6)`, `(17,6)`, `(6,17)`, `(17,17)` with 2-unit gaps) with a **fixed Signal module** at `(17,17)` — always a solid Signal square. Never move, resize, recolor, or remove it.
+- The tile behaves as an **inverse block**: paper tile + ink glyph on dark, ink tile + paper glyph on light. Standalone SVGs in `identity/` are the light-canvas variant. Marks contain no other colors, gradients, noise, shadows, outlines, or extra shapes.
+- **The kit:** each of the three free modules takes one option — `full`, `half` (4 rotations), `block` (4), `arc` (4), `semi` (4), `triangle` (4), `line` (4), `empty` → 26 states per module → 26³ = 17,576 marks. Kit tiles live in `identity/kit/`. Do not add ad-hoc shapes outside the kit.
+- Family compositions: `design.oliumbi` = full · arc 0 · full; `apps.oliumbi` = half 0 · half 2 · full; `fhnw.oliumbi` = half 1 · half 1 · full. New marks compose the kit; they must stay abstract (no letters, numbers, literal checks, arrows, or familiar symbols).
 - Wordmark: Geist 600 product name lowercase + `.oliumbi` Geist 400 in `--fg-muted`; lockup = mark left, text right, gap ≈ 0.4× tile, text ≈ 0.625× tile. Never uppercase, never bold the suffix, never add a space before the dot.
 - New project marks follow [`docs/foundations/identity.md`](docs/foundations/identity.md), export `identity/marks/<name>.oliumbi.svg`, and update `identity/README.md` + the identity doc.
 
@@ -119,7 +121,7 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 **Changing or adding a token**
 1. Check whether an existing semantic token already covers the need.
 2. Non-color scale value → `tokens/base.json` + `tokens/tokens.css`.
-3. Color → **formula on a root** in `tokens/tokens.css` (dark and/or light blocks); never a fixed hex. Document the formula in `docs/foundations/color.md`.
+3. Color → **formula on a root** in `tokens/tokens.css` (dark and/or light blocks); never a fixed hex. Document the formula in the `docs/foundations/` doc.
 4. Update the relevant doc and the Showcase if the token is shown.
 5. Verify contrast in both modes (the site's live contrast table is the quick check).
 6. For a real design decision, add an ADR in `docs/decisions/NNNN-title.md`.
@@ -144,15 +146,15 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - [ ] At most one Signal element in the view; Signal text uses `--accent-fg`
 - [ ] Status uses glyph + label + text, never color alone
 - [ ] Elements aligned to the 12-column quiet grid; generous whitespace; text left-aligned
-- [ ] Radii correct: 0 for structural blocks/callouts, 4px controls, 8px cards/panels/overlays, circles only for marks — no pills, no shadows, no glossy gradients
-- [ ] Any gradient is a compliant atmosphere field (static, Signal-derived, max one per view, not behind body copy or on controls)
+- [ ] Radii correct: 0 for structural blocks, lattice cells and callouts; 4px controls; 8px standalone cards/panels/overlays; circles only for marks — no pills, no shadows, no glossy gradients
+- [ ] Any gradient is the Signal-built atmosphere field applied via `tokens/atmosphere.css` (one per view, static, display text only, never behind body copy or on controls)
 - [ ] Interface voice vs editorial voice respected; labels mono uppercase ≤ 3 words
-- [ ] All five interaction states; focus-visible outline present; targets ≥ 44px
+- [ ] All five interaction states; focus-visible outline present; controls ≥ 44px
 - [ ] Motion uses duration/easing tokens, max one signature move per element, reduced motion honored
-- [ ] Copy follows voice rules; names follow the `.oliumbi` grammar; buttons are verb + object
-- [ ] Marks use the tile system; the Signal module is untouched
+- [ ] Copy follows voice rules; names follow the `.oliumbi` grammar; doc links use `<Doc> →`; buttons are verb + object
+- [ ] Marks are kit compositions; the Signal module is untouched
 - [ ] Docs, tokens, identity, and reference site updated together
 
 ## Never do (quick list)
 
-Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · pills or large radii · square-edged buttons or rounded structural blocks · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · animated gradients · atmosphere fields behind body copy or on controls · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal module · spaces around `.oliumbi` · changing the site without the tokens or the docs without the site.
+Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · atmosphere presets or extra hues in the atmosphere · animated gradients · atmosphere behind body copy or on controls · pills or large radii · square-edged buttons or rounded structural blocks/lattice cells · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal module · letters or familiar symbols in marks · spaces around `.oliumbi` · changing the site without the tokens or the docs without the site.

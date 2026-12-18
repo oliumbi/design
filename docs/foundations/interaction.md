@@ -84,7 +84,7 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 - Dialogs trap focus, close on `Escape`, restore focus to the trigger, and use `aria-modal` / proper roles. Menus support arrow keys and close on outside click.
 - Never animate the scrim with blur or a soft glow. It simply appears.
 
-## Atmosphere fields & interaction
+## Atmosphere & interaction
 
 - An atmosphere field is scenery, never an interactive surface. Controls do not sit directly on it; place forms and buttons on a solid `--bg` or `--surface` panel ([Atmosphere](atmosphere.md)).
 - Nothing on or in an atmosphere field animates, including on hover.

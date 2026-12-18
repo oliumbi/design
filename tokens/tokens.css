@@ -134,6 +134,21 @@
   --z-tooltip: 500;
 }
 
+/* ---------- Atmosphere · one field, built from Signal only -----------------
+   No presets, no second palette. Four pools = lightness/chroma variations of
+   --signal at the same hue, placed over --ink. Usage & recipe: atmosphere.css
+   and docs/foundations/atmosphere.md.                                     */
+:root {
+  --atmosphere-base: var(--ink);
+  --atmosphere-core: oklch(from var(--signal) calc(l - 0.02) c h);
+  --atmosphere-deep: oklch(from var(--signal) calc(l - 0.13) calc(c * 0.95) h);
+  --atmosphere-bright: oklch(from var(--signal) calc(l + 0.02) calc(c * 0.72) h);
+  --atmosphere-soft: oklch(from var(--signal) calc(l + 0.05) calc(c * 0.42) h);
+  --atmosphere-blur: 80px;
+  --atmosphere-grain-opacity: 0.055;
+  --atmosphere-grid-alpha: 0.08;
+}
+
 /* ---------- Semantic color · shared roles --------------------------------- */
 :root {
   --accent: var(--signal);

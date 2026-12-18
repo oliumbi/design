@@ -40,13 +40,16 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 
 | Term | Meaning |
 |---|---|
-| **Tile** | The 32 × 32 square base of every mark, corner radius 4, behaving as an inverse block. |
-| **Signal module** | The fixed 9 × 9 bottom-right module of every tile, always filled with Signal. Never moved, resized, recolored, or removed. |
-| **Glyph (mark)** | The project's geometric composition in the other three modules of the tile. |
+| **Tile** | The 32 × 32 base of every mark, corner radius 4, behaving as an inverse block. Holds the 2 × 2 module field. |
+| **Signal module** | The fixed 9 × 9 bottom-right module of every tile, always a solid Signal square. Never moved, resized, recolored, or removed. |
+| **Module** | One 9 × 9 cell of the 2 × 2 field. Three are free; the fourth is the Signal module. |
+| **Kit** | The eight per-module options — full, half, block, arc, semi, triangle, line, empty — six of them rotatable in 90° steps. 26 states per module, 26³ = 17,576 variants. |
+| **Glyph (mark)** | A project's composition of the three free modules from the kit. |
+| **Variant** | Any kit composition; explore them with the generator on the Showcase Identity section. |
 | **Wordmark** | Product name in Geist 600 lowercase + `.oliumbi` in Geist 400 muted. |
 | **Lockup** | Tile + wordmark side by side; the standard brand signature in chrome. |
-| **Atmosphere field** | The one sanctioned gradient: Signal-derived OKLCH color pools + blur + grain, used as static scenery at threshold moments. Also called a noisy gradient. Never on controls or behind body copy. |
-| **Grain** | The `feTurbulence` noise layer that dithers an atmosphere field (opacity 0.03–0.06, 180px tile). |
+| **Atmosphere** | The one Signal-built color field, part of the token system: `--atmosphere-core`, `-deep`, `-bright`, `-soft` (OKLCH formulas on `--signal`) over ink, plus blur, grain and an optional 25% registration grid. Static scenery at threshold moments — no presets, no second hue, never on controls or behind body copy. |
+| **Grain** | The `feTurbulence` noise layer that dithers the atmosphere (opacity token `--atmosphere-grain-opacity`, 180px tile). |
 
 ## Motion & interaction
 

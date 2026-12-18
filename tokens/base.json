@@ -123,6 +123,12 @@
       "linear": { "$value": [0, 0, 1, 1] }
     }
   },
+  "atmosphere": {
+    "$description": "Tuning for the one Signal-built atmosphere field. The pool colors themselves are OKLCH formulas on --signal in tokens/tokens.css.",
+    "blur": { "$type": "dimension", "$value": "80px" },
+    "grainOpacity": { "$type": "number", "$value": 0.055 },
+    "gridAlpha": { "$type": "number", "$value": 0.08 }
+  },
   "opacity": {
     "$type": "number",
     "disabled": { "$value": 0.4 },

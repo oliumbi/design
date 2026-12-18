@@ -73,9 +73,9 @@ Rules:
 ## Shape, rules, and layering
 
 - **Radius:** rounding is a tactile signal, not decoration.
-  - `--radius-none` (0): structural blocks, tiles/marks, lattice grids, signal blocks, status callouts, rules, grid cells.
+  - `--radius-none` (0): structural blocks, tiles/marks, signal blocks, status callouts, rules, and **lattice cells** — cards or cells that sit inside a 1px hairline grid (swatch grids, demo grids, mark grids) stay square so the lattice reads as one surface.
   - `--radius-sm` (0.25rem / 4px): controls — buttons, inputs, small chips/tags.
-  - `--radius-md` (0.5rem / 8px): cards, panels, popovers, dialogs, media containers, code blocks.
+  - `--radius-md` (0.5rem / 8px): **standalone** cards, panels, popovers, dialogs, media containers, code blocks.
   - `--radius-full`: circles only — dots, status marks, indicators. **Never pills.**
   - No large radii, no fully rounded surfaces.
 - **Strokes:** `--stroke-hairline` (1px) for quiet separation and borders; `--stroke-strong` (2px) for emphasis rules, active indicators, focus, status callouts; `--stroke-heavy` (4px) for rare editorial/poster rules or geometric marks.
@@ -84,7 +84,7 @@ Rules:
   - `--bg` → `--bg-subtle` → `--surface` → `--surface-raised`
   - Overlays: `--surface-raised`, `1px solid var(--line-strong)`, `--radius-md`, over `--scrim`. Modal enters with Block reveal.
 - **Inversion blocks:** `--inverse-bg` / `--inverse-fg` create high-contrast rectangular blocks (paper-on-ink in dark mode, ink-on-paper in light mode). Tiles and marks behave like inverse blocks too ([Identity](identity.md)).
-- **Atmosphere exception:** a noisy gradient may sit behind a threshold/cover moment as scenery ([Atmosphere](atmosphere.md)). It is a background layer, not a structural shape, and never changes the rules above.
+- **Atmosphere layer:** the Signal-built atmosphere field may sit behind a threshold/cover moment as scenery ([Atmosphere](atmosphere.md)). It is a background layer built from tokens, not a structural shape, and never changes the rules above.
 
 ## When the grid may become visible
 

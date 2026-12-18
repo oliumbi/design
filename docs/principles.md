@@ -43,7 +43,7 @@ There is exactly **one accent** — Signal, rooted at `--signal` (`#f75800`). It
 
 Status colors — success, warning, danger — appear only when clarity genuinely demands them, and never carry meaning alone. They are hue rotations of Signal, always paired with a shape and a label.
 
-The one sanctioned exception is an **atmosphere field**: a noisy gradient used as scenery at a threshold or celebratory moment ([Atmosphere](foundations/atmosphere.md)). It never competes with Signal for meaning.
+Atmosphere is Signal itself, made air: one soft field built only from the Signal token — derived pools, blur, grain — for threshold and celebratory moments ([Atmosphere](foundations/atmosphere.md)). It is scenery, never a second accent.
 
 **In practice**
 - Dark is the default mode. Light is a re-pointing of the same semantic names.
@@ -51,7 +51,7 @@ The one sanctioned exception is an **atmosphere field**: a noisy gradient used a
 - One Signal element per view. If two things compete for it, one of them is not primary.
 - Status color = subtle background + colored rule + geometric glyph + label + plain text.
 
-**Anti-pattern:** second accent hues, smooth decorative gradients, glows, colored decoration, accent on static headings, status colors used as brand color.
+**Anti-pattern:** second accent hues, glossy decorative gradients, glows, colored decoration, accent on static headings, status colors used as brand color.
 
 ---
 
@@ -67,7 +67,7 @@ Depth comes from contrast, rule weight, layering, and inversion — never from s
 - `--radius-none` for blocks, rules, tiles, lattice grids, callouts; `--radius-sm` for buttons, inputs, tags; `--radius-md` for panels and cards; `--radius-full` only for circles. No pills, no large rounding.
 - No `box-shadow`. Focus is an outline. Overlays are `--surface-raised` + `--line-strong` + `--scrim`.
 - 1px hairline (`--line`) for quiet separation; 2px strong rule (`--line-strong` or solid ink) for emphasis.
-- Solid blocks of ink, paper, or Signal are the main graphic device. Noisy gradient fields are the single allowed exception, used sparingly as atmosphere.
+- Solid blocks of ink, paper, or Signal are the main graphic device. The Signal-built atmosphere field is the one layered background the system allows ([Atmosphere](foundations/atmosphere.md)).
 
 **Anti-pattern:** drop shadows, glassmorphism, glossy gradients, fully rounded everything, large border radii, decorative blur.
 
@@ -122,4 +122,4 @@ Every visual value comes from a token. If the token you need does not exist, tha
 
 ## The feel, in one paragraph
 
-Calm and exact, like a technical journal that happens to be interactive. A dark, warm canvas. A lot of air. One bold sentence set in a simple grotesk, aligned to a grid you sense more than see. Mono index labels in the margins. A serif italic line where the voice turns editorial. One orange square, one orange button, one orange rule — pointing at the only thing that matters right now. And every so often, at a threshold or a moment worth marking: a soft field of color under grain, the one place the system lets itself play.
+Calm and exact, like a technical journal that happens to be interactive. A dark, warm canvas. A lot of air. One bold sentence set in a simple grotesk, aligned to a grid you sense more than see. Mono index labels in the margins. A serif italic line where the voice turns editorial. One orange square, one orange button, one orange rule — pointing at the only thing that matters right now. And every so often, at a threshold or a moment worth marking: a soft Signal-lit field under grain — the atmosphere, the one place the system lets itself glow.

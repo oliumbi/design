@@ -25,15 +25,16 @@
     { id: "vocabulary", title: "Vocabulary", group: "Language", file: "docs/vocabulary.md", description: "The shared words people and AI use to talk about the design." },
 
     { id: "color", title: "Color", group: "Visual foundations", file: "docs/foundations/color.md", description: "Three roots — ink, paper, signal — and every semantic and status color derived in OKLCH." },
-    { id: "atmosphere", title: "Atmosphere", group: "Visual foundations", file: "docs/foundations/atmosphere.md", description: "Noisy gradients: the one sanctioned exception, its guardrails, recipe and provisional presets." },
+    { id: "atmosphere", title: "Atmosphere", group: "Visual foundations", file: "docs/foundations/atmosphere.md", description: "One Signal-built field: its token derivations, recipe, rules and usage." },
     { id: "typography", title: "Typography", group: "Visual foundations", file: "docs/foundations/typography.md", description: "Geist, Geist Mono and Newsreader in two voices: interface and editorial." },
     { id: "grid", title: "Grid & Space", group: "Visual foundations", file: "docs/foundations/grid-and-space.md", description: "The quiet 12-column grid, whitespace as the first material, and the radius language." },
     { id: "motion", title: "Motion", group: "Visual foundations", file: "docs/foundations/motion.md", description: "Fast, precise, quiet: duration tokens, easings, Rule draw and Block reveal." },
     { id: "interaction", title: "Interaction", group: "Visual foundations", file: "docs/foundations/interaction.md", description: "Five states, buttons, inputs, callouts, overlays and the interaction checklist." },
-    { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "One 32-unit tile, a fixed Signal module, and a glyph per project: design, apps, fhnw." },
+    { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "The mark kit: one tile, a fixed Signal module, eight options — 17,576 abstract marks." },
 
     { id: "agents", title: "AI contract", group: "System", file: "AGENTS.md", description: "AGENTS.md — the normative contract, playbooks and definition of done for AI agents." },
-    { id: "adr-0002", title: "Decision 0002", group: "System", file: "docs/decisions/0002-language-identity-and-derivation.md", description: "Language, identity and token derivation — name, marks, radius, OKLCH roots, atmosphere, docs in site." },
+    { id: "adr-0003", title: "Decision 0003", group: "System", file: "docs/decisions/0003-atmosphere-kit-and-bolder-surface.md", description: "Atmosphere as token, the composable mark kit and the bolder surface — amends 0002." },
+    { id: "adr-0002", title: "Decision 0002", group: "System", file: "docs/decisions/0002-language-identity-and-derivation.md", description: "Language, identity and token derivation — amended by 0003." },
     { id: "adr-0001", title: "Decision 0001", group: "System", file: "docs/decisions/0001-foundation.md", description: "The v0.1 foundation, kept as the historical record and amended by 0002." },
   ];
   const DOC_BY_ID = new Map(DOCS.map((doc) => [doc.id, doc]));
@@ -492,9 +493,9 @@
       const repoPath = resolveRepoPath(src, doc.file);
       img.setAttribute("src", `../${repoPath}`);
       img.setAttribute("loading", "lazy");
-      if (repoPath.startsWith("identity/marks/")) {
+      if (repoPath.startsWith("identity/")) {
         const chip = document.createElement("span");
-        chip.className = "mark-chip";
+        chip.className = repoPath.includes("/kit/") ? "mark-chip mark-chip-sm" : "mark-chip";
         img.replaceWith(chip);
         chip.appendChild(img);
       }
@@ -623,8 +624,73 @@
 
   window.addEventListener("hashchange", applyRoute);
 
+  /* ---------- Showcase: mark-kit variant lab --------------------------------- */
+  const KIT_SHAPES = {
+    half: '<rect x="0" y="0" width="4.5" height="9"/>',
+    block: '<rect x="0" y="0" width="4.5" height="4.5"/>',
+    arc: '<path d="M0 0 H9 A9 9 0 0 1 0 9 Z"/>',
+    semi: '<path d="M0 0 A4.5 4.5 0 0 1 9 0 Z"/>',
+    triangle: '<path d="M0 0 H9 L0 9 Z"/>',
+    line: '<rect x="0" y="0" width="2.5" height="9"/>',
+  };
+  const KIT_ROTATABLE = ["half", "block", "arc", "semi", "triangle", "line"];
+  const KIT_STATES = [
+    { key: "full", rot: 0 },
+    { key: "empty", rot: 0 },
+    ...KIT_ROTATABLE.flatMap((key) => [0, 1, 2, 3].map((rot) => ({ key, rot }))),
+  ];
+  const KIT_MODULES = [[6, 6], [17, 6], [6, 17]];
+  const KIT_INITIAL = [
+    { key: "arc", rot: 1 },
+    { key: "full", rot: 0 },
+    { key: "semi", rot: 3 },
+  ];
+
+  function kitStateLabel(state) {
+    return KIT_ROTATABLE.includes(state.key) ? `${state.key} ${state.rot}` : state.key;
+  }
+
+  function kitMarkup(states) {
+    const glyphs = states
+      .map((state, index) => {
+        const [ox, oy] = KIT_MODULES[index];
+        if (state.key === "full") return `<rect x="${ox}" y="${oy}" width="9" height="9"/>`;
+        const inner = KIT_SHAPES[state.key];
+        if (!inner) return "";
+        const transform = state.rot ? ` transform="rotate(${state.rot * 90} 4.5 4.5)"` : "";
+        return `<g transform="translate(${ox} ${oy})"><g${transform}>${inner}</g></g>`;
+      })
+      .join("");
+    return `<rect width="32" height="32" rx="4" fill="currentColor"/><g fill="var(--bg)">${glyphs}</g><rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>`;
+  }
+
+  function setupKitLab() {
+    const preview = document.getElementById("kit-preview-svg");
+    const codeEl = document.getElementById("kit-code");
+    const button = document.getElementById("kit-generate");
+    if (!preview || !codeEl || !button) return;
+
+    let current = KIT_INITIAL.slice();
+    const render = (states) => {
+      current = states;
+      preview.innerHTML = kitMarkup(states);
+      codeEl.textContent = states.map(kitStateLabel).join(" · ");
+    };
+    render(current);
+
+    button.addEventListener("click", () => {
+      let next = current;
+      for (let attempt = 0; attempt < 6; attempt += 1) {
+        next = [0, 1, 2].map(() => KIT_STATES[Math.floor(Math.random() * KIT_STATES.length)]);
+        if (next.map(kitStateLabel).join("|") !== current.map(kitStateLabel).join("|")) break;
+      }
+      render(next);
+    });
+  }
+
   /* ---------- Init ---------------------------------------------------------- */
   buildDocsNav();
+  setupKitLab();
   applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
   applyGrid(body.dataset.grid === "on");
   applyRoute();

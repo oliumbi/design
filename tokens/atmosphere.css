@@ -1,61 +1,35 @@
 ﻿/* ==========================================================================
-   design.oliumbi â€” Atmosphere fields (optional recipe)
+   design.oliumbi — Atmosphere (optional recipe)
    --------------------------------------------------------------------------
-   The one sanctioned exception to flat monochrome surfaces: a soft field of
-   Signal-derived color pools under grain, used as static scenery at threshold
-   moments (login scenery, covers, empty states). See docs/foundations/atmosphere.md.
+   One field, built from Signal only. The four pools are tokens derived from
+   --signal in tokens/tokens.css (--atmosphere-core / deep / bright / soft);
+   this file only arranges them, blurs them, and lays grain + an optional 25%
+   registration grid on top. No presets, no extra colors.
 
    Usage:
      <link rel="stylesheet" href="tokens/atmosphere.css">
-     <div class="atmosphere atmosphere-tide">
+     <div class="atmosphere">
        <div class="atmosphere-grid" aria-hidden="true"></div>
-       ... short display text in paper ...
+       ... short, large display text ...
      </div>
 
-   Presets are compositions, not tokens: every pool is a hue rotation and
-   lightness/chroma scaling of --signal in OKLCH. Refine them, don't multiply
-   fixed colors.
+   Rules: docs/foundations/atmosphere.md
    ========================================================================== */
 
 .atmosphere {
-  /* Pools â€” ember (default): warm sunset around Signal */
-  --atmosphere-ember:
-    radial-gradient(46% 52% at 12% 14%, oklch(from var(--signal) calc(l - 0.03) c h / 0.9), transparent 76%),
-    radial-gradient(40% 44% at 86% 10%, oklch(from var(--signal) calc(l - 0.10) c calc(h - 22) / 0.86), transparent 76%),
-    radial-gradient(48% 54% at 62% 94%, oklch(from var(--signal) calc(l - 0.08) c calc(h - 64) / 0.82), transparent 78%),
-    radial-gradient(36% 42% at 22% 74%, oklch(from var(--signal) calc(l - 0.13) calc(c * 0.9) calc(h - 106) / 0.74), transparent 80%);
-
-  /* Pools â€” dusk: rose, magenta, violet, indigo */
-  --atmosphere-dusk:
-    radial-gradient(44% 48% at 14% 12%, oklch(from var(--signal) calc(l - 0.09) c calc(h - 52) / 0.88), transparent 76%),
-    radial-gradient(38% 42% at 86% 12%, oklch(from var(--signal) calc(l - 0.11) calc(c * 0.95) calc(h - 84) / 0.84), transparent 76%),
-    radial-gradient(48% 52% at 66% 92%, oklch(from var(--signal) calc(l - 0.13) calc(c * 0.9) calc(h - 118) / 0.8), transparent 78%),
-    radial-gradient(34% 40% at 28% 68%, oklch(from var(--signal) calc(l - 0.15) calc(c * 0.8) calc(h - 150) / 0.74), transparent 80%);
-
-  /* Pools â€” tide: cyan, blue, indigo, magenta */
-  --atmosphere-tide:
-    radial-gradient(44% 48% at 12% 12%, oklch(from var(--signal) calc(l - 0.10) calc(c * 0.9) calc(h + 158) / 0.9), transparent 76%),
-    radial-gradient(42% 46% at 88% 16%, oklch(from var(--signal) calc(l - 0.16) c calc(h + 196) / 0.86), transparent 76%),
-    radial-gradient(52% 54% at 58% 94%, oklch(from var(--signal) calc(l - 0.14) calc(c * 0.92) calc(h + 232) / 0.84), transparent 78%),
-    radial-gradient(34% 40% at 12% 76%, oklch(from var(--signal) calc(l - 0.06) calc(c * 0.85) calc(h + 288) / 0.72), transparent 80%);
-
-  --atmosphere-pools: var(--atmosphere-ember);
-  --atmosphere-blur: 90px;
+  --atmosphere-field:
+    radial-gradient(56% 60% at 14% 16%, color-mix(in oklab, var(--atmosphere-core) 92%, transparent), transparent 76%),
+    radial-gradient(44% 50% at 86% 12%, color-mix(in oklab, var(--atmosphere-soft) 55%, transparent), transparent 78%),
+    radial-gradient(58% 62% at 64% 96%, color-mix(in oklab, var(--atmosphere-deep) 92%, transparent), transparent 78%),
+    radial-gradient(40% 44% at 22% 82%, color-mix(in oklab, var(--atmosphere-bright) 72%, transparent), transparent 80%);
   --atmosphere-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  --atmosphere-noise-size: 180px 180px;
-  --atmosphere-grain-opacity: 0.05;
-  --atmosphere-grid-alpha: 0.08;
 
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: var(--ink);
+  background-color: var(--atmosphere-base);
   color: var(--paper);
 }
-
-.atmosphere-ember { --atmosphere-pools: var(--atmosphere-ember); }
-.atmosphere-dusk { --atmosphere-pools: var(--atmosphere-dusk); }
-.atmosphere-tide { --atmosphere-pools: var(--atmosphere-tide); }
 
 .atmosphere::before {
   content: "";
@@ -63,8 +37,8 @@
   inset: -35%;
   z-index: -2;
   pointer-events: none;
-  background-image: var(--atmosphere-pools);
-  filter: blur(var(--atmosphere-blur)) saturate(1.2);
+  background-image: var(--atmosphere-field);
+  filter: blur(var(--atmosphere-blur)) saturate(1.15);
 }
 
 .atmosphere::after {
@@ -75,10 +49,10 @@
   pointer-events: none;
   opacity: var(--atmosphere-grain-opacity);
   background-image: var(--atmosphere-noise);
-  background-size: var(--atmosphere-noise-size);
+  background-size: 180px 180px;
 }
 
-/* Optional registration grid â€” ties the field back to the quiet grid. */
+/* Optional registration grid — ties the field back to the quiet grid. */
 .atmosphere-grid {
   position: absolute;
   inset: 0;
@@ -88,4 +62,3 @@
     linear-gradient(90deg, oklch(from var(--paper) l c h / var(--atmosphere-grid-alpha)) 1px, transparent 1px);
   background-size: 25% 25%;
 }
-

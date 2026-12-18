@@ -135,15 +135,25 @@ All text pairs are measured against WCAG 2.x relative luminance, rounded. Values
 
 Additional verified pairs (≈): `--accent-fg` on `--accent-hover` 8.1 / 4.8; `--accent-text` on `--accent-subtle` 7.2 / 5.5; `--fg` on surfaces 16.6 / 19.7; `--fg-muted` on surface 6.9 / 9.6. Changing a root or a formula requires re-checking.
 
-## Atmosphere fields (the exception)
+## Atmosphere — Signal made air
 
-Flat monochrome surfaces remain the default. The single allowed gradient is an **atmosphere field** — Signal-derived color pools, blur, and grain used as scenery at threshold moments. It never replaces Signal as a functional color and never sits on controls or behind body copy. Full rules, recipe, and presets: [Atmosphere](atmosphere.md), [`tokens/atmosphere.css`](../../tokens/atmosphere.css).
+Atmosphere is not a separate palette: it is one field built from Signal alone. Four pool tokens in `tokens/tokens.css` scale `--signal` in lightness and chroma at the same hue, over ink; `tokens/atmosphere.css` arranges them with blur, grain, and an optional 25% registration grid. There is one atmosphere — no presets, no second hue.
+
+| Token | Derivation | Role |
+|---|---|---|
+| `--atmosphere-base` | `--ink` | Field base |
+| `--atmosphere-core` | signal `l − 0.02` | Main glow |
+| `--atmosphere-deep` | signal `l − 0.13, c × 0.95` | Deep ember corners |
+| `--atmosphere-bright` | signal `l + 0.02, c × 0.72` | Warm mid-light pool |
+| `--atmosphere-soft` | signal `l + 0.05, c × 0.42` | Quiet halo |
+
+Tuning tokens: `--atmosphere-blur`, `--atmosphere-grain-opacity`, `--atmosphere-grid-alpha`. The field is always ink-based with paper text; it is used as static scenery at threshold moments and never replaces Signal as a functional color or sits on controls or behind body copy. Full rules and recipe: [Atmosphere](atmosphere.md).
 
 ## Forbidden
 
-Fixed colors beyond the three roots · raw hex/oklch values in product code · smooth or glossy decorative gradients (atmosphere fields only) · glows · colored shadows · extra hue families · glass/transparency effects · pure `#000`/`#fff` as text on canvas · accent fills behind body copy · status color without glyph + label.
+Fixed colors beyond the three roots · raw hex/oklch values in product code · smooth or glossy decorative gradients (only the Signal-built atmosphere field is allowed) · glows · colored shadows · extra hue families · glass/transparency effects · pure `#000`/`#fff` as text on canvas · accent fills behind body copy · status color without glyph + label.
 
 ## Open
 
 - Data-visualization palette: monochrome series + one Signal series? Undecided.
-- Gradient presets and light-canvas atmosphere fields need refinement in real projects.
+- Atmosphere pool positions and grain strength need refinement against real screens.
