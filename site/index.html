@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="design.oliumbi — a design language for all kinds of design: consistent, calm, angular, essence-first. Showcase and documentation in one.">
-  <title>design.oliumbi — Design Language · v0.3</title>
+  <title>design.oliumbi — Design Language · v0.4</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     try {
@@ -38,15 +38,11 @@
       <a class="brand" href="#top" aria-label="design.oliumbi — back to top">
         <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="4" fill="currentColor"/>
-          <g fill="var(--bg)">
-            <rect x="6" y="6" width="9" height="9"/>
-            <rect x="17" y="6" width="9" height="9"/>
-            <rect x="6" y="17" width="9" height="9"/>
-          </g>
-          <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+          <path fill="var(--bg)" d="M4 4H16V16H4Z M16 4H28A12 12 0 0 1 16 16Z M4 16H16V28H4Z"/>
+          <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
         </svg>
-        <span class="brand-name"><span class="brand-product">design</span><span class="brand-ns">.oliumbi</span></span>
-        <span class="brand-version">v0.3</span>
+        <span class="wordmark brand-word" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
+        <span class="brand-version">v0.4</span>
       </a>
 
       <nav class="segmented view-switch" aria-label="View">
@@ -101,7 +97,7 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-meta">
             <p class="label">design.oliumbi — Design language</p>
-            <p class="label">v0.3 · Signal · Mark kit · OKLCH</p>
+            <p class="label">v0.4 · Notation · Color tiles · Flow</p>
           </div>
 
           <div class="hero-main">
@@ -185,7 +181,7 @@
             <li class="principle">
               <span class="principle-num label">07</span>
               <h3 class="principle-title">One vocabulary</h3>
-              <p class="principle-text">People and AI share the same named principles, tokens, mark kit and patterns. Naming is design: products, files, code and concepts follow one grammar, and every value traces to the roots.</p>
+              <p class="principle-text">People and AI share the same named principles, tokens, mark notation and patterns. Naming is design: products, files, code and concepts follow one grammar, and every value traces to the roots.</p>
             </li>
           </ol>
 
@@ -217,27 +213,21 @@
             <h3 class="subhead">Roots</h3>
             <p class="label">The only fixed colors in the system</p>
           </div>
-          <div class="swatch-grid roots-grid">
-            <article class="swatch">
-              <div class="swatch-chip" style="background: var(--ink)"></div>
-              <div class="swatch-meta">
-                <span class="swatch-name">Ink</span>
-                <span class="swatch-line"><code>--ink</code><span class="swatch-value">#0c0b0a</span></span>
-              </div>
+          <div class="root-tiles">
+            <article class="root-tile" style="background: var(--ink); color: var(--paper)">
+              <div class="tile-top"><span class="tile-name">Ink</span><span class="label tile-token">--ink</span></div>
+              <span class="root-glyph" aria-hidden="true">Aa</span>
+              <div class="tile-foot"><span class="tile-value">#0c0b0a</span><span class="label tile-note">Dark canvas</span></div>
             </article>
-            <article class="swatch">
-              <div class="swatch-chip" style="background: var(--paper)"></div>
-              <div class="swatch-meta">
-                <span class="swatch-name">Paper</span>
-                <span class="swatch-line"><code>--paper</code><span class="swatch-value">#f6f4f1</span></span>
-              </div>
+            <article class="root-tile" style="background: var(--paper); color: var(--ink)">
+              <div class="tile-top"><span class="tile-name">Paper</span><span class="label tile-token">--paper</span></div>
+              <span class="root-glyph" aria-hidden="true">Aa</span>
+              <div class="tile-foot"><span class="tile-value">#f6f4f1</span><span class="label tile-note">Light canvas</span></div>
             </article>
-            <article class="swatch">
-              <div class="swatch-chip" style="background: var(--signal)"></div>
-              <div class="swatch-meta">
-                <span class="swatch-name">Signal</span>
-                <span class="swatch-line"><code>--signal</code><span class="swatch-value">#f75800</span></span>
-              </div>
+            <article class="root-tile" style="background: var(--signal); color: var(--accent-fg)">
+              <div class="tile-top"><span class="tile-name">Signal</span><span class="label tile-token">--signal</span></div>
+              <span class="root-glyph" aria-hidden="true">Aa</span>
+              <div class="tile-foot"><span class="tile-value">#f75800</span><span class="label tile-note">Accent root</span></div>
             </article>
           </div>
 
@@ -246,63 +236,63 @@
               <h3 class="subhead">Semantic surfaces &amp; text</h3>
               <p class="label">Derived live from the roots · per mode</p>
             </div>
-            <div class="swatch-grid">
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--bg)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Canvas</span>
-                  <span class="swatch-line"><code>--bg</code><span class="swatch-value" data-color="--bg">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--bg-subtle)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Subtle canvas</span>
-                  <span class="swatch-line"><code>--bg-subtle</code><span class="swatch-value" data-color="--bg-subtle">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--surface)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Surface</span>
-                  <span class="swatch-line"><code>--surface</code><span class="swatch-value" data-color="--surface">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--surface-raised)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Raised surface</span>
-                  <span class="swatch-line"><code>--surface-raised</code><span class="swatch-value" data-color="--surface-raised">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--fg)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Text primary</span>
-                  <span class="swatch-line"><code>--fg</code><span class="swatch-value" data-color="--fg">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--fg-muted)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Text muted</span>
-                  <span class="swatch-line"><code>--fg-muted</code><span class="swatch-value" data-color="--fg-muted">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--fg-subtle)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Text subtle</span>
-                  <span class="swatch-line"><code>--fg-subtle</code><span class="swatch-value" data-color="--fg-subtle">—</span></span>
-                </div>
-              </article>
-              <article class="swatch">
-                <div class="swatch-chip" style="background: var(--inverse-bg)"></div>
-                <div class="swatch-meta">
-                  <span class="swatch-name">Inverse block</span>
-                  <span class="swatch-line"><code>--inverse-bg</code><span class="swatch-value" data-color="--inverse-bg">—</span></span>
-                </div>
-              </article>
+            <div class="color-tiles">
+            <article class="color-tile" style="background: var(--bg); color: var(--fg)">
+              <span class="tile-name">Canvas</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--bg</span>
+                <span class="tile-value" data-color="--bg">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--bg-subtle); color: var(--fg)">
+              <span class="tile-name">Subtle canvas</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--bg-subtle</span>
+                <span class="tile-value" data-color="--bg-subtle">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--surface); color: var(--fg)">
+              <span class="tile-name">Surface</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--surface</span>
+                <span class="tile-value" data-color="--surface">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--surface-raised); color: var(--fg)">
+              <span class="tile-name">Raised surface</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--surface-raised</span>
+                <span class="tile-value" data-color="--surface-raised">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--fg); color: var(--bg)">
+              <span class="tile-name">Text primary</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--fg</span>
+                <span class="tile-value" data-color="--fg">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--fg-muted); color: var(--bg)">
+              <span class="tile-name">Text muted</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--fg-muted</span>
+                <span class="tile-value" data-color="--fg-muted">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--fg-subtle); color: var(--bg)">
+              <span class="tile-name">Text subtle</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--fg-subtle</span>
+                <span class="tile-value" data-color="--fg-subtle">—</span>
+              </div>
+            </article>
+            <article class="color-tile" style="background: var(--inverse-bg); color: var(--inverse-fg)">
+              <span class="tile-name">Inverse block</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--inverse-bg</span>
+                <span class="tile-value" data-color="--inverse-bg">—</span>
+              </div>
+            </article>
             </div>
           </div>
 
@@ -322,7 +312,7 @@
 
             <div class="signal-copy">
               <h3 class="subhead">One accent. Every derivative.</h3>
-              <p class="prose">Signal is the only accent hue in the system. It marks the single most important thing in a view — the primary action, the active state, the focus ring, the Signal module of a mark, or one key data point. Every step below is computed from the same root.</p>
+              <p class="prose">Signal is the only accent hue in the system. It marks the single most important thing in a view — the primary action, the active state, the focus ring, the Signal square of a mark, or one key data point. Every step below is computed from the same root.</p>
 
               <div>
                 <ol class="signal-ramp" aria-label="Signal lightness ladder derived from the root">
@@ -342,7 +332,7 @@
               <dl class="signal-notes">
                 <div>
                   <dt class="label">Marks</dt>
-                  <dd>Primary action, active state, focus ring, one key data point, the Signal module of a mark.</dd>
+                  <dd>Primary action, active state, focus ring, one key data point, the Signal square of a mark.</dd>
                 </div>
                 <div>
                   <dt class="label">Never</dt>
@@ -631,7 +621,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">04 / Grid &amp; Space</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/grid">Grid &amp; Space <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/grid">Grid &amp; Space <span class="arrow" aria-hidden="true">→</span></a><a class="doc-link label" href="#/docs/layout">Layout &amp; presentation <span class="arrow" aria-hidden="true">→</span></a></span>
             </div>
             <h2 class="section-title" id="grid-title">The grid aligns. Space explains.</h2>
             <p class="section-intro">Twelve columns, fluid gutters, generous margins. Space is the first material — add it before you add a line or a box. Reveal the columns only when you want to inspect them.</p>
@@ -880,7 +870,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">06 / Interaction</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/interaction">Interaction <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/interaction">Interaction <span class="arrow" aria-hidden="true">→</span></a><a class="doc-link label" href="#/docs/userflow">Userflow <span class="arrow" aria-hidden="true">→</span></a></span>
             </div>
             <h2 class="section-title" id="interaction-title">Specimens, not components.</h2>
             <p class="section-intro">How the language behaves under the hand. Hover, tab and click these — then implement them in your own stack using the same states and tokens.</p>
@@ -938,8 +928,8 @@
               </span>
               <span class="section-links"><a class="doc-link label" href="#/docs/identity">Identity <span class="arrow" aria-hidden="true">→</span></a></span>
             </div>
-            <h2 class="section-title" id="identity-title">One tile. One signal shape. Endless marks.</h2>
-            <p class="section-intro">Every mark is the same 32-unit tile with a fixed Signal module — one solid orange square — bottom-right. The other three modules compose from a kit of eight simple options: 26 states each, 17,576 abstract marks, one family.</p>
+            <h2 class="section-title" id="identity-title">Marks are written, not drawn.</h2>
+            <p class="section-intro">One 32-unit tile on a 4 × 4 coordinate grid, one fixed Signal square at x3–4, y3–4, and a five-line notation. Commands compose connected shapes from 68 base primitives — abstract, geometric, and unmistakably one family.</p>
           </header>
 
           <div class="mark-grid">
@@ -947,18 +937,14 @@
               <div class="mark-stage">
                 <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)">
-                    <rect x="6" y="6" width="9" height="9"/>
-                    <path d="M17 6 H26 A9 9 0 0 1 17 15 Z"/>
-                    <rect x="6" y="17" width="9" height="9"/>
-                  </g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                  <path fill="var(--bg)" d="M4 4H16V16H4Z M16 4H28A12 12 0 0 1 16 16Z M4 16H16V28H4Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
                 </svg>
               </div>
               <div class="mark-meta">
-                <p class="mark-lockup"><span class="mark-product">design</span><span class="mark-ns">.oliumbi</span></p>
-                <p class="mark-role">The system — two blocks and a quarter-disc: grid, curve, signal.</p>
-                <p class="label">full · arc 0 · full</p>
+                <p class="wordmark mark-lockup" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></p>
+                <p class="mark-role">The system — two blocks and one rounded corner: structure with a single softened edge.</p>
+                <p class="mark-code">block 1-2,1-2 · arc 3-4,1-2 !br · block 1-2,3-4</p>
               </div>
             </article>
 
@@ -966,18 +952,14 @@
               <div class="mark-stage">
                 <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)">
-                    <rect x="6" y="6" width="4.5" height="9"/>
-                    <rect x="21.5" y="6" width="4.5" height="9"/>
-                    <rect x="6" y="17" width="9" height="9"/>
-                  </g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                  <path fill="var(--bg)" d="M4 4H10V16H4Z M22 4H28V16H22Z M4 16H16V28H4Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
                 </svg>
               </div>
               <div class="mark-meta">
-                <p class="mark-lockup"><span class="mark-product">apps</span><span class="mark-ns">.oliumbi</span></p>
+                <p class="wordmark mark-lockup" data-pairing="sans-mono"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
                 <p class="mark-role">Studio and the suite — two uprights over a base: a workspace layout.</p>
-                <p class="label">half 0 · half 2 · full</p>
+                <p class="mark-code">half 1,1 1,2 · half 4,1 4,2 · block 1-2,3-4</p>
               </div>
             </article>
 
@@ -985,150 +967,139 @@
               <div class="mark-stage">
                 <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)">
-                    <rect x="6" y="6" width="9" height="4.5"/>
-                    <rect x="17" y="6" width="9" height="4.5"/>
-                    <rect x="6" y="17" width="9" height="9"/>
-                  </g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                  <path fill="var(--bg)" d="M4 4H28V10H4Z M4 16H16V28H4Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
                 </svg>
               </div>
               <div class="mark-meta">
-                <p class="mark-lockup"><span class="mark-product">fhnw</span><span class="mark-ns">.oliumbi</span></p>
-                <p class="mark-role">The personal learning tool — two lines over a block: notes, summaries, checks.</p>
-                <p class="label">half 1 · half 1 · full</p>
+                <p class="wordmark mark-lockup" data-pairing="mono-serif"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
+                <p class="mark-role">The personal learning tool — one full-width line above a block: notes, summaries, checks.</p>
+                <p class="mark-code">block 1-4,1 · block 1-2,3-4</p>
               </div>
             </article>
           </div>
 
-          <!-- Kit lab -->
+          <!-- Notation lab -->
           <div class="kit-lab">
             <div class="kit-stage-card">
-              <p class="label">Variant lab · 26³ = 17,576 marks</p>
+              <p class="label">Variant lab · 4 commands · 4 × 4 grid · endless marks</p>
               <div class="kit-preview" aria-hidden="true">
                 <svg id="kit-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)">
-                    <path d="M6 6 H15 A9 9 0 0 1 6 15 Z" transform="rotate(90 10.5 10.5)"/>
-                    <rect x="17" y="6" width="9" height="9"/>
-                    <path d="M6 17 A4.5 4.5 0 0 1 15 17 Z" transform="rotate(270 10.5 21.5)"/>
-                  </g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                  <path fill="var(--bg)" d="M4 4H16V16H4Z M16 4H28A12 12 0 0 1 16 16Z M4 16H16V28H4Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
                 </svg>
               </div>
-              <p class="kit-code" id="kit-code" aria-live="polite">arc 1 · full · semi 3</p>
+              <pre class="kit-code" id="kit-code" aria-live="polite">arc 2-3,1-2 !br
+block 1,1-2
+block 1-2,3-4</pre>
               <button class="btn btn-default kit-generate" type="button" id="kit-generate">Generate variant</button>
             </div>
-            <div class="kit-options" aria-label="Kit options per module">
+            <div class="kit-options" aria-label="Notation commands">
               <div class="kit-option">
                 <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><rect x="6" y="6" width="9" height="9"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Full</span>
-                <span class="kit-option-meta">full · ×1</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><rect x="6" y="6" width="4.5" height="9"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Half</span>
-                <span class="kit-option-meta">half · ×4</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><rect x="6" y="6" width="4.5" height="4.5"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                  <path fill="var(--bg)" d="M4 4H10V10H4Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
                 </svg>
                 <span class="kit-option-name">Block</span>
-                <span class="kit-option-meta">block · ×4</span>
+                <span class="kit-option-meta">block 1,1 · cell or x1-x2,y1-y2</span>
               </div>
               <div class="kit-option">
                 <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><path d="M6 6 H15 A9 9 0 0 1 6 15 Z"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                  <path fill="var(--bg)" d="M4 4H16V10H4Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
+                </svg>
+                <span class="kit-option-name">Half</span>
+                <span class="kit-option-meta">half 1,1 2,1 · adjacent cells</span>
+              </div>
+              <div class="kit-option">
+                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H16L4 16Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
+                </svg>
+                <span class="kit-option-name">Tri</span>
+                <span class="kit-option-meta">tri 1-2,1-2 !br · corner ignored</span>
+              </div>
+              <div class="kit-option">
+                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H16A12 12 0 0 1 4 16Z"/>
+                  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
                 </svg>
                 <span class="kit-option-name">Arc</span>
-                <span class="kit-option-meta">arc · ×4</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><path d="M6 6 A4.5 4.5 0 0 1 15 6 Z"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Semi</span>
-                <span class="kit-option-meta">semi · ×4</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><path d="M6 6 H15 L6 15 Z"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Triangle</span>
-                <span class="kit-option-meta">triangle · ×4</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <g fill="var(--bg)"><rect x="6" y="6" width="2.5" height="9"/></g>
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Line</span>
-                <span class="kit-option-meta">line · ×4</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  
-                  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Empty</span>
-                <span class="kit-option-meta">empty · ×1</span>
+                <span class="kit-option-meta">arc 1-2,1-2 !br · corner rounded</span>
               </div>
             </div>
           </div>
 
           <div class="identity-detail">
             <div class="construction-card">
-              <p class="label">Construction · 32 × 32 · rx 4</p>
+              <p class="label">Grid · 32 × 32 · 4 × 4 cells · rx 4</p>
               <svg class="construction-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                 <rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="none" stroke="var(--line-strong)"/>
-                <rect x="6" y="6" width="9" height="9" fill="none" stroke="var(--fg-subtle)" stroke-dasharray="1.5 1.5"/>
-                <rect x="17" y="6" width="9" height="9" fill="none" stroke="var(--fg-subtle)" stroke-dasharray="1.5 1.5"/>
-                <rect x="6" y="17" width="9" height="9" fill="none" stroke="var(--fg-subtle)" stroke-dasharray="1.5 1.5"/>
-                <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                <path d="M10 4V28 M16 4V28 M22 4V28 M4 10H28 M4 16H28 M4 22H28" fill="none" stroke="var(--fg-subtle)" stroke-width="0.4" stroke-dasharray="1 1"/>
+                <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
               </svg>
-              <p class="construction-caption">Three free modules take one kit option each. The Signal module at (17,17) never moves.</p>
+              <p class="construction-caption">Cells touch, so shapes connect. Signal is fixed at x3–4, y3–4 and drawn last — always on top, never written.</p>
             </div>
             <dl class="signal-notes identity-notes">
               <div>
-                <dt class="label">Tile</dt>
-                <dd>An inverse block: paper tile with ink glyph on dark, ink tile with paper glyph on light. Marks add no other colors, gradients, shadows or outlines.</dd>
+                <dt class="label">Grid</dt>
+                <dd>4 × 4 cells of 6 units, 4-unit margin. Coordinates <code>x1…x4</code> (left → right) and <code>y1…y4</code> (top → bottom) define every bound — no rotation transforms, nothing can escape its cell.</dd>
               </div>
               <div>
-                <dt class="label">Kit</dt>
-                <dd>Full, half, block, arc, semi, triangle, line, empty — six rotate in 90° steps. 1 + 1 + 6 × 4 = 26 states per module; 26³ = 17,576 marks. No letters, numbers, checks or familiar symbols.</dd>
+                <dt class="label">Notation</dt>
+                <dd><code>block</code> (cell or rectangle range), <code>half</code> (two adjacent coordinates), <code>tri !corner</code> and <code>arc !corner</code> (2 × 2 region ignoring one corner). Shapes merge into one paper path; abstract only — no letters or familiar symbols.</dd>
               </div>
               <div>
                 <dt class="label">Signal</dt>
-                <dd>The bottom-right 9 × 9 module is always a solid Signal square — never moved, resized, recolored, or removed.</dd>
+                <dd>The fixed 12 × 12 Signal square at <code>x3–4, y3–4</code> — 68 free-area base shapes, unbounded compositions, one constant orange square in every mark.</dd>
               </div>
               <div>
                 <dt class="label">Wordmark</dt>
-                <dd>Geist 600 lowercase product name + <code>.oliumbi</code> in Geist 400 muted. No space before the dot, no uppercase, no bold suffix.</dd>
+                <dd>Two different voices from Geist, Geist Mono and Newsreader — six pairings. design = sans + serif italic, apps = sans + mono, fhnw = mono + serif italic. Product chrome keeps its default; brand surfaces may switch (the footer picks one per load).</dd>
               </div>
               <div>
                 <dt class="label">Minimum</dt>
-                <dd>16px tile on screen, clear space of one module around, 8mm in print. New marks compose the kit and keep the Signal module.</dd>
+                <dd>16px tile on screen, one cell (≈ 19%) of clear space around, 8mm in print. The tile behaves as an inverse block: paper on dark, ink on light.</dd>
               </div>
             </dl>
+          </div>
+
+          <div class="sub-block">
+            <div class="swatch-head">
+              <h3 class="subhead">Wordmark — one name, six voices</h3>
+              <p class="label">Always two different families · suffix muted · lowercase</p>
+            </div>
+            <div class="pairing-grid">
+            <article class="pairing-cell">
+              <p class="label">Sans + Serif italic · design default</p>
+              <p class="wordmark pairing-sample" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></p>
+            </article>
+            <article class="pairing-cell">
+              <p class="label">Sans + Mono · apps default</p>
+              <p class="wordmark pairing-sample" data-pairing="sans-mono"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
+            </article>
+            <article class="pairing-cell">
+              <p class="label">Serif + Sans · editorial</p>
+              <p class="wordmark pairing-sample" data-pairing="serif-sans"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></p>
+            </article>
+            <article class="pairing-cell">
+              <p class="label">Serif + Mono · editorial</p>
+              <p class="wordmark pairing-sample" data-pairing="serif-mono"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
+            </article>
+            <article class="pairing-cell">
+              <p class="label">Mono + Sans · technical</p>
+              <p class="wordmark pairing-sample" data-pairing="mono-sans"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
+            </article>
+            <article class="pairing-cell">
+              <p class="label">Mono + Serif italic · fhnw default</p>
+              <p class="wordmark pairing-sample" data-pairing="mono-serif"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
+            </article>
+            </div>
           </div>
         </section>
 
@@ -1185,8 +1156,8 @@
                 <div><dt>Block reveal</dt><dd>Signature move: a block unveils in place by clipping upward.</dd></div>
                 <div><dt>Inversion</dt><dd>Swapping background and foreground — hover or emphasis. The only depth effect.</dd></div>
                 <div><dt>Atmosphere</dt><dd>One Signal-built field: four pool tokens derived from <code>--signal</code>, blur, grain. Static scenery, never a second palette.</dd></div>
-                <div><dt>Tile</dt><dd>The 32-unit base of every mark: Signal module fixed bottom-right, three free modules from the kit.</dd></div>
-                <div><dt>Kit</dt><dd>Eight module options, six of them rotatable, that compose every mark — 26³ = 17,576 variants.</dd></div>
+                <div><dt>Tile</dt><dd>The 32-unit base of every mark: a 4 × 4 grid with the Signal square fixed at x3–4, y3–4.</dd></div>
+                <div><dt>Notation</dt><dd>Four commands on a 4 × 4 grid — block, half, tri, arc — with <code>!corner</code> naming the ignored corner.</dd></div>
                 <div><dt>Token</dt><dd>Named value. Root tokens live in <code>base.json</code>; semantic tokens are derived formulas in <code>tokens.css</code>.</dd></div>
                 <div><dt>ADR</dt><dd>A short decision record: context, decision, consequences, open questions.</dd></div>
               </dl>
@@ -1202,10 +1173,10 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">09 / Working Draft</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/decisions/0003-atmosphere-kit-and-bolder-surface">Decision 0003 <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/decisions/0004-grid-notation-color-tiles-wordmark-voices">Decision 0004 <span class="arrow" aria-hidden="true">→</span></a></span>
             </div>
             <h2 class="section-title" id="draft-title">Built to change.</h2>
-            <p class="section-intro">This is v0.3 — a Signal-built atmosphere, a composable mark kit and a bolder surface on a named, documented foundation. Three layers keep people and AI aligned; the rest stays deliberately open.</p>
+            <p class="section-intro">This is v0.4 — marks written as notation on a 4 × 4 grid, borderless color tiles, wordmark pairings, styled scrollbars, and new foundations for layout, presentation and userflow. Three layers keep people and AI aligned; the rest stays deliberately open.</p>
           </header>
 
           <div class="use-grid">
@@ -1242,14 +1213,15 @@ no build step</code></pre>
             </div>
             <ul class="open-list">
               <li><span class="open-letter label">A</span><span class="open-q">Stack adapters</span><span class="open-note">apps uses Tailwind v4 + TanStack/Base UI; fhnw is vanilla + markdown-it. Where do their theme layers live?</span></li>
-              <li><span class="open-letter label">B</span><span class="open-q">Icon language</span><span class="open-note">Line icons — stroke weight, base set — and how they relate to the mark kit geometry.</span></li>
+              <li><span class="open-letter label">B</span><span class="open-q">Icon language</span><span class="open-note">Line icons — stroke weight, base set — and whether they share the 4 × 4 grid with the mark notation.</span></li>
               <li><span class="open-letter label">C</span><span class="open-q">Data visualization</span><span class="open-note">Monochrome series plus one Signal series? Charts, tables, sparklines.</span></li>
               <li><span class="open-letter label">D</span><span class="open-q">Imagery &amp; illustration</span><span class="open-note">Photography treatment — duotone or halftone? — and illustration rules.</span></li>
               <li><span class="open-letter label">E</span><span class="open-q">Pattern documentation scope</span><span class="open-note">Dialogs, tables, forms, toasts — how much pattern guidance belongs here versus in projects?</span></li>
               <li><span class="open-letter label">F</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">Pool positions and grain strength against Studio's login; print/halftone grain; large-panel performance.</span></li>
-              <li><span class="open-letter label">G</span><span class="open-q">Docs experience</span><span class="open-note">Search, print/PDF, versioning. v0.3 ships an in-page table of contents and a mobile doc nav.</span></li>
-              <li><span class="open-letter label">H</span><span class="open-q">Beyond the screen</span><span class="open-note">Slide, print and document templates that share the language.</span></li>
-              <li><span class="open-letter label">I</span><span class="open-q">Kit growth</span><span class="open-note">Stay at eight options? Add shapes or a second tile size, or is 17,576 variants enough?</span></li>
+              <li><span class="open-letter label">G</span><span class="open-q">Docs experience</span><span class="open-note">Search, print/PDF, versioning.</span></li>
+              <li><span class="open-letter label">H</span><span class="open-q">Beyond the screen</span><span class="open-note">Slide, print and document templates built on the new layout &amp; presentation rules.</span></li>
+              <li><span class="open-letter label">I</span><span class="open-q">Notation tooling</span><span class="open-note">A small shared parser/renderer so code, docs and print use one implementation of the notation.</span></li>
+              <li><span class="open-letter label">J</span><span class="open-q">More commands &amp; pairings</span><span class="open-note">Should the notation grow (for example a ring command)? Which wordmark defaults should future products pick?</span></li>
             </ul>
           </div>
 
@@ -1257,18 +1229,14 @@ no build step</code></pre>
             <div class="footer-brand">
               <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
                 <rect width="32" height="32" rx="4" fill="currentColor"/>
-                <g fill="var(--bg)">
-                  <rect x="6" y="6" width="9" height="9"/>
-                  <path d="M17 6 H26 A9 9 0 0 1 17 15 Z"/>
-                  <rect x="6" y="17" width="9" height="9"/>
-                </g>
-                <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+                <path fill="var(--bg)" d="M4 4H16V16H4Z M16 4H28A12 12 0 0 1 16 16Z M4 16H16V28H4Z"/>
+                <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
               </svg>
-              <span class="footer-word"><span class="brand-product">design</span><span class="brand-ns">.oliumbi</span></span>
+              <span class="wordmark footer-word" id="footer-wordmark" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
               <span class="footer-serif">Essence first. A quiet grid. One signal.</span>
             </div>
             <div class="footer-meta">
-              <span class="label">v0.3 · Foundation</span>
+              <span class="label">v0.4 · Foundation</span>
               <span class="label">Dark first · Three roots · Signal atmosphere</span>
               <span class="label">Showcase = Documentation</span>
             </div>

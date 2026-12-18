@@ -98,9 +98,9 @@ Signal (`#f75800`) is a warm international orange sitting between red and yellow
 
 ### Rules of the signal
 
-1. **One per view.** A view has at most one primary signal element: the primary action, the active state, the selected item, the one number that matters, or the fixed Signal module of a mark. Everything else is monochrome.
+1. **One per view.** A view has at most one primary signal element: the primary action, the active state, the selected item, the one number that matters, or the fixed Signal square of a mark. Everything else is monochrome.
 2. **Ink on Signal, never white.** Paper (`#f6f4f1`) on Signal is 3.31:1 — it fails. Ink (`--accent-fg`) is 5.95:1 and passes.
-3. **Small, precise marks.** Solid accent fills are for primary actions, focus outlines, selection, small geometric marks, one data point, and the Signal module. Large Signal fields need a deliberate editorial reason, not default chrome.
+3. **Small, precise marks.** Solid accent fills are for primary actions, focus outlines, selection, small geometric marks, one data point, and the Signal square. Large Signal fields need a deliberate editorial reason, not default chrome.
 4. **Not decoration.** Static headings, icons, borders, chart series, and section backgrounds are monochrome unless the accent carries the "one thing that matters" meaning.
 5. **Status is not signal.** Never use accent for errors or warnings, and never use danger red as a brand accent. Status hues exist only because the Signal root has been rotated in hue, desaturated, and re-lit for legibility.
 

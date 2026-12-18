@@ -28,12 +28,15 @@
     { id: "atmosphere", title: "Atmosphere", group: "Visual foundations", file: "docs/foundations/atmosphere.md", description: "One Signal-built field: its token derivations, recipe, rules and usage." },
     { id: "typography", title: "Typography", group: "Visual foundations", file: "docs/foundations/typography.md", description: "Geist, Geist Mono and Newsreader in two voices: interface and editorial." },
     { id: "grid", title: "Grid & Space", group: "Visual foundations", file: "docs/foundations/grid-and-space.md", description: "The quiet 12-column grid, whitespace as the first material, and the radius language." },
+    { id: "layout", title: "Layout & presentation", group: "Visual foundations", file: "docs/foundations/layout.md", description: "Composition principles, page anatomy, layout patterns, and rules for decks, documents and print." },
+    { id: "userflow", title: "Userflow", group: "Visual foundations", file: "docs/foundations/userflow.md", description: "Entrance → orientation → action → feedback → exit: states, forms, navigation and threshold moments." },
     { id: "motion", title: "Motion", group: "Visual foundations", file: "docs/foundations/motion.md", description: "Fast, precise, quiet: duration tokens, easings, Rule draw and Block reveal." },
     { id: "interaction", title: "Interaction", group: "Visual foundations", file: "docs/foundations/interaction.md", description: "Five states, buttons, inputs, callouts, overlays and the interaction checklist." },
-    { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "The mark kit: one tile, a fixed Signal module, eight options — 17,576 abstract marks." },
+    { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "Marks are written, not drawn: a 4 × 4 grid, fixed Signal square, five-line notation and six wordmark pairings." },
 
     { id: "agents", title: "AI contract", group: "System", file: "AGENTS.md", description: "AGENTS.md — the normative contract, playbooks and definition of done for AI agents." },
-    { id: "adr-0003", title: "Decision 0003", group: "System", file: "docs/decisions/0003-atmosphere-kit-and-bolder-surface.md", description: "Atmosphere as token, the composable mark kit and the bolder surface — amends 0002." },
+    { id: "adr-0004", title: "Decision 0004", group: "System", file: "docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md", description: "4 × 4 mark notation, color tiles, wordmark pairings, scrollbars and flow — amends 0003." },
+    { id: "adr-0003", title: "Decision 0003", group: "System", file: "docs/decisions/0003-atmosphere-kit-and-bolder-surface.md", description: "Atmosphere as token and the bolder surface — amended by 0004." },
     { id: "adr-0002", title: "Decision 0002", group: "System", file: "docs/decisions/0002-language-identity-and-derivation.md", description: "Language, identity and token derivation — amended by 0003." },
     { id: "adr-0001", title: "Decision 0001", group: "System", file: "docs/decisions/0001-foundation.md", description: "The v0.1 foundation, kept as the historical record and amended by 0002." },
   ];
@@ -624,73 +627,192 @@
 
   window.addEventListener("hashchange", applyRoute);
 
-  /* ---------- Showcase: mark-kit variant lab --------------------------------- */
-  const KIT_SHAPES = {
-    half: '<rect x="0" y="0" width="4.5" height="9"/>',
-    block: '<rect x="0" y="0" width="4.5" height="4.5"/>',
-    arc: '<path d="M0 0 H9 A9 9 0 0 1 0 9 Z"/>',
-    semi: '<path d="M0 0 A4.5 4.5 0 0 1 9 0 Z"/>',
-    triangle: '<path d="M0 0 H9 L0 9 Z"/>',
-    line: '<rect x="0" y="0" width="2.5" height="9"/>',
-  };
-  const KIT_ROTATABLE = ["half", "block", "arc", "semi", "triangle", "line"];
-  const KIT_STATES = [
-    { key: "full", rot: 0 },
-    { key: "empty", rot: 0 },
-    ...KIT_ROTATABLE.flatMap((key) => [0, 1, 2, 3].map((rot) => ({ key, rot }))),
-  ];
-  const KIT_MODULES = [[6, 6], [17, 6], [6, 17]];
-  const KIT_INITIAL = [
-    { key: "arc", rot: 1 },
-    { key: "full", rot: 0 },
-    { key: "semi", rot: 3 },
-  ];
+  /* ---------- Showcase: mark notation lab ----------------------------------- */
+  const NOTATION_CORNERS = { tl: [0, 0], tr: [12, 0], bl: [0, 12], br: [12, 12] };
+  const NOTATION_OPPOSITE = { tl: "br", tr: "bl", bl: "tr", br: "tl" };
+  const NOTATION_ADJACENT = { tl: ["tr", "bl"], tr: ["tl", "br"], bl: ["tl", "br"], br: ["tr", "bl"] };
+  const KIT_INITIAL = "arc 2-3,1-2 !br\nblock 1,1-2\nblock 1-2,3-4";
 
-  function kitStateLabel(state) {
-    return KIT_ROTATABLE.includes(state.key) ? `${state.key} ${state.rot}` : state.key;
+  function cellStart(x) {
+    return 4 + (x - 1) * 6;
   }
 
-  function kitMarkup(states) {
-    const glyphs = states
-      .map((state, index) => {
-        const [ox, oy] = KIT_MODULES[index];
-        if (state.key === "full") return `<rect x="${ox}" y="${oy}" width="9" height="9"/>`;
-        const inner = KIT_SHAPES[state.key];
-        if (!inner) return "";
-        const transform = state.rot ? ` transform="rotate(${state.rot * 90} 4.5 4.5)"` : "";
-        return `<g transform="translate(${ox} ${oy})"><g${transform}>${inner}</g></g>`;
-      })
-      .join("");
-    return `<rect width="32" height="32" rx="4" fill="currentColor"/><g fill="var(--bg)">${glyphs}</g><rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>`;
+  function rectPath(x1, y1, x2, y2) {
+    const xa = cellStart(x1);
+    const ya = cellStart(y1);
+    const xb = cellStart(x2) + 6;
+    const yb = cellStart(y2) + 6;
+    return `M${xa} ${ya}H${xb}V${yb}H${xa}Z`;
   }
 
-  function setupKitLab() {
+  function regionPath(kind, x1, y1, corner) {
+    const x0 = cellStart(x1);
+    const y0 = cellStart(y1);
+    const corners = {};
+    for (const [key, [dx, dy]] of Object.entries(NOTATION_CORNERS)) corners[key] = [x0 + dx, y0 + dy];
+    if (kind === "tri") {
+      const pts = ["tl", "tr", "br", "bl"].filter((key) => key !== corner).map((key) => corners[key].join(" ")).join(" L");
+      return `M${pts}Z`;
+    }
+    const opposite = NOTATION_OPPOSITE[corner];
+    const [ox, oy] = corners[opposite];
+    const [a, b] = NOTATION_ADJACENT[opposite].map((key) => corners[key]);
+    for (const sweep of [0, 1]) {
+      const a1 = Math.atan2(a[1] - oy, a[0] - ox);
+      let delta = Math.atan2(b[1] - oy, b[0] - ox) - a1;
+      const tau = Math.PI * 2;
+      if (sweep === 1) {
+        while (delta < 0) delta += tau;
+        while (delta >= tau) delta -= tau;
+      } else {
+        while (delta > 0) delta -= tau;
+        while (delta <= -tau) delta += tau;
+      }
+      const am = a1 + delta / 2;
+      const mx = ox + 12 * Math.cos(am);
+      const my = oy + 12 * Math.sin(am);
+      if (mx > x0 + 0.1 && mx < x0 + 11.9 && my > y0 + 0.1 && my < y0 + 11.9) {
+        return `M${a[0]} ${a[1]}A12 12 0 0 ${sweep} ${b[0]} ${b[1]}L${ox} ${oy}Z`;
+      }
+    }
+    return "";
+  }
+
+  function parseNotation(text) {
+    const paths = [];
+    const cells = new Set();
+    for (const raw of String(text).split(/\n|;/)) {
+      const line = raw.trim();
+      if (!line || line.startsWith("#")) continue;
+      const parts = line.split(/\s+/);
+      const cmd = parts[0];
+      if (cmd === "block") {
+        const m = (parts[1] || "").match(/^(\d)(?:-(\d))?,(\d)(?:-(\d))?$/);
+        if (!m) continue;
+        const x1 = Number(m[1]);
+        const x2 = Number(m[2] || m[1]);
+        const y1 = Number(m[3]);
+        const y2 = Number(m[4] || m[3]);
+        if ([x1, x2, y1, y2].some((v) => v < 1 || v > 4) || x1 > x2 || y1 > y2) continue;
+        paths.push(rectPath(x1, y1, x2, y2));
+        for (let x = x1; x <= x2; x += 1) for (let y = y1; y <= y2; y += 1) cells.add(`${x},${y}`);
+      } else if (cmd === "half") {
+        const c1 = (parts[1] || "").split(",").map(Number);
+        const c2 = (parts[2] || "").split(",").map(Number);
+        if (c1.length !== 2 || c2.length !== 2 || [...c1, ...c2].some((v) => !Number.isInteger(v) || v < 1 || v > 4)) continue;
+        const x1 = Math.min(c1[0], c2[0]);
+        const x2 = Math.max(c1[0], c2[0]);
+        const y1 = Math.min(c1[1], c2[1]);
+        const y2 = Math.max(c1[1], c2[1]);
+        if (x2 - x1 + (y2 - y1) !== 1) continue;
+        paths.push(rectPath(x1, y1, x2, y2));
+        cells.add(c1.join(","));
+        cells.add(c2.join(","));
+      } else if (cmd === "tri" || cmd === "arc") {
+        const m = (parts[1] || "").match(/^(\d)-(\d),(\d)-(\d)$/);
+        const corner = (parts[2] || "").replace("!", "");
+        if (!m || !NOTATION_CORNERS[corner]) continue;
+        const x1 = Number(m[1]);
+        const x2 = Number(m[2]);
+        const y1 = Number(m[3]);
+        const y2 = Number(m[4]);
+        if (x1 < 1 || y1 < 1 || x2 > 4 || y2 > 4 || x2 - x1 !== 1 || y2 - y1 !== 1) continue;
+        const path = regionPath(cmd, x1, y1, corner);
+        if (!path) continue;
+        paths.push(path);
+        const skipped = { tl: [x1, y1], tr: [x2, y1], bl: [x1, y2], br: [x2, y2] }[corner];
+        for (let x = x1; x <= x2; x += 1) {
+          for (let y = y1; y <= y2; y += 1) {
+            if (x === skipped[0] && y === skipped[1]) continue;
+            cells.add(`${x},${y}`);
+          }
+        }
+      }
+    }
+    return { d: paths.join(""), cells: [...cells] };
+  }
+
+  function notationMarkup(notation) {
+    const { d } = parseNotation(notation);
+    return `<rect width="32" height="32" rx="4" fill="currentColor"/><path fill="var(--bg)" d="${d}"/><rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>`;
+  }
+
+  // 68 free-area primitives: 12 blocks, 16 halves, 20 triangles, 20 arcs.
+  function buildNotationCatalog() {
+    const free = (x, y) => x >= 1 && x <= 4 && y >= 1 && y <= 4 && !(x >= 3 && y >= 3);
+    const all = [];
+    for (let y = 1; y <= 4; y += 1) {
+      for (let x = 1; x <= 4; x += 1) {
+        if (!free(x, y)) continue;
+        all.push(`block ${x},${y}`);
+        if (free(x + 1, y)) all.push(`half ${x},${y} ${x + 1},${y}`);
+        if (free(x, y + 1)) all.push(`half ${x},${y} ${x},${y + 1}`);
+      }
+    }
+    for (let y = 1; y <= 3; y += 1) {
+      for (let x = 1; x <= 3; x += 1) {
+        if (![[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]].every(([cx, cy]) => free(cx, cy))) continue;
+        for (const corner of ["tl", "tr", "bl", "br"]) {
+          all.push(`tri ${x}-${x + 1},${y}-${y + 1} !${corner}`);
+          all.push(`arc ${x}-${x + 1},${y}-${y + 1} !${corner}`);
+        }
+      }
+    }
+    return all.map((text) => ({ text, cells: parseNotation(text).cells }));
+  }
+
+  function randomNotation(catalog, previousNotation) {
+    for (let attempt = 0; attempt < 80; attempt += 1) {
+      const count = 2 + Math.floor(Math.random() * 3); // 2–4 disjoint shapes
+      const chosen = [];
+      const used = new Set();
+      let ok = true;
+      for (let i = 0; i < count; i += 1) {
+        const pick = catalog[Math.floor(Math.random() * catalog.length)];
+        if (pick.cells.some((cell) => used.has(cell)) || chosen.some((c) => c.text === pick.text)) {
+          ok = false;
+          break;
+        }
+        chosen.push(pick);
+        pick.cells.forEach((cell) => used.add(cell));
+      }
+      if (!ok) continue;
+      const next = chosen.map((c) => c.text).join("\n");
+      if (next !== previousNotation) return next;
+    }
+    return KIT_INITIAL;
+  }
+
+  function setupNotationLab() {
     const preview = document.getElementById("kit-preview-svg");
     const codeEl = document.getElementById("kit-code");
     const button = document.getElementById("kit-generate");
     if (!preview || !codeEl || !button) return;
-
-    let current = KIT_INITIAL.slice();
-    const render = (states) => {
-      current = states;
-      preview.innerHTML = kitMarkup(states);
-      codeEl.textContent = states.map(kitStateLabel).join(" · ");
+    const catalog = buildNotationCatalog();
+    let current = KIT_INITIAL;
+    const render = (notation) => {
+      current = notation;
+      preview.innerHTML = notationMarkup(notation);
+      codeEl.textContent = notation;
     };
     render(current);
+    button.addEventListener("click", () => render(randomNotation(catalog, current)));
+  }
 
-    button.addEventListener("click", () => {
-      let next = current;
-      for (let attempt = 0; attempt < 6; attempt += 1) {
-        next = [0, 1, 2].map(() => KIT_STATES[Math.floor(Math.random() * KIT_STATES.length)]);
-        if (next.map(kitStateLabel).join("|") !== current.map(kitStateLabel).join("|")) break;
-      }
-      render(next);
-    });
+  /* ---------- Showcase: wordmark voices ------------------------------------- */
+  const WORDMARK_PAIRINGS = ["sans-serif", "sans-mono", "serif-sans", "serif-mono", "mono-sans", "mono-serif"];
+
+  function setupWordmarks() {
+    const footer = document.getElementById("footer-wordmark");
+    if (!footer) return;
+    const others = WORDMARK_PAIRINGS.filter((pairing) => pairing !== footer.dataset.pairing);
+    footer.dataset.pairing = others[Math.floor(Math.random() * others.length)];
   }
 
   /* ---------- Init ---------------------------------------------------------- */
   buildDocsNav();
-  setupKitLab();
+  setupNotationLab();
+  setupWordmarks();
   applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
   applyGrid(body.dataset.grid === "on");
   applyRoute();

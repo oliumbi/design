@@ -1,6 +1,8 @@
 # 0003 · Atmosphere as token, mark kit & bolder surface
 
-- **Status:** Accepted
+> **Amended by [0004](0004-grid-notation-color-tiles-wordmark-voices.md).** The 2 × 2 module kit and its eight options were replaced by the 4 × 4 coordinate grid and notation. The atmosphere decision stands unchanged.
+
+- **Status:** Amended (originally accepted as v0.3; atmosphere decision remains in force)
 - **Date:** 2026-12-18
 - **Amends:** [0002 · Language, identity & token derivation](0002-language-identity-and-derivation.md) (atmosphere model, mark construction, layout/surface polish)
 - **Supersedes:** —

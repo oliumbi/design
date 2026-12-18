@@ -5,6 +5,7 @@ The grid in `design.oliumbi` is a **quiet grid**: a strict 12-column structure t
 Space is not leftover. It is the first material, and the way the system gets to the essence: the gap between two things is a design decision, not the absence of one.
 
 - Tokens: [`tokens/base.json`](../../tokens/base.json) → `space`, `layout`, `shape`
+- Turning the grid into pages and flows: [Layout & presentation](layout.md) · [Userflow](userflow.md)
 - Live specimen: reference site → **04 / Grid & Space**
 
 ## The 12-column structure

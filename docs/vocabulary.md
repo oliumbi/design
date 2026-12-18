@@ -40,16 +40,23 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 
 | Term | Meaning |
 |---|---|
-| **Tile** | The 32 × 32 base of every mark, corner radius 4, behaving as an inverse block. Holds the 2 × 2 module field. |
-| **Signal module** | The fixed 9 × 9 bottom-right module of every tile, always a solid Signal square. Never moved, resized, recolored, or removed. |
-| **Module** | One 9 × 9 cell of the 2 × 2 field. Three are free; the fourth is the Signal module. |
-| **Kit** | The eight per-module options — full, half, block, arc, semi, triangle, line, empty — six of them rotatable in 90° steps. 26 states per module, 26³ = 17,576 variants. |
-| **Glyph (mark)** | A project's composition of the three free modules from the kit. |
-| **Variant** | Any kit composition; explore them with the generator on the Showcase Identity section. |
-| **Wordmark** | Product name in Geist 600 lowercase + `.oliumbi` in Geist 400 muted. |
+| **Tile** | The 32 × 32 base of every mark, corner radius 4, behaving as an inverse block. Holds the 4 × 4 coordinate grid. |
+| **Coordinate grid** | 4 × 4 cells of 6 units with a 4-unit margin; `x1…x4` left → right, `y1…y4` top → bottom. Cells touch, so neighbouring shapes connect. |
+| **Signal square** | The fixed 12 × 12 Signal rectangle at `x3–4, y3–4` (16,16). Implied in every mark, drawn last on top; never moved, resized, recolored, or removed. |
+| **Notation** | The five-line grammar that writes a mark: `block`, `half`, `tri !corner`, `arc !corner`. Marks are text first, rendered as one paper path. |
+| **Glyph / variant** | The paper/ink composition produced by notation commands; explore variants with the generator on the Showcase Identity section. |
+| **Wordmark pairing** | The wordmark's two parts in two different voices from Geist, Geist Mono, Newsreader — six pairings, each product with its default; brand surfaces may rotate them. |
 | **Lockup** | Tile + wordmark side by side; the standard brand signature in chrome. |
-| **Atmosphere** | The one Signal-built color field, part of the token system: `--atmosphere-core`, `-deep`, `-bright`, `-soft` (OKLCH formulas on `--signal`) over ink, plus blur, grain and an optional 25% registration grid. Static scenery at threshold moments — no presets, no second hue, never on controls or behind body copy. |
-| **Grain** | The `feTurbulence` noise layer that dithers the atmosphere (opacity token `--atmosphere-grain-opacity`, 180px tile). |
+
+## Composition
+
+| Term | Meaning |
+|---|---|
+| **Bold device** | One of: an atmosphere field, an inverse block, an oversized display statement, or a large Signal block. At most one per view. |
+| **Layout & presentation** | How a page, deck, document or print piece is composed and opens/closes — see [layout.md](foundations/layout.md). |
+| **Userflow** | How a person moves from intent to done: entrance → orientation → action → feedback → exit — see [userflow.md](foundations/userflow.md). |
+| **State choreography** | Designing empty, loading, error and content states (and pending/disabled/success during actions) before the happy path. |
+| **Threshold moment** | A login, onboarding completion, first empty workspace or celebration where the atmosphere field may appear — once per sequence. |
 
 ## Motion & interaction
 

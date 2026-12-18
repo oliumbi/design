@@ -1,111 +1,138 @@
 # Identity & marks
 
-One tile, one fixed Signal shape, a small kit of simple shapes. A mark is not a single glyph — it is a composition from a shared kit, so every project gets a distinct abstract logo while the family stays unmistakable.
+One tile, one fixed Signal square, one shared 4 × 4 grid and a tiny notation. A mark is **written, not drawn**: a few commands compose connected geometric shapes, so every project can have a distinct abstract logo while the family stays unmistakable.
 
-- Marks: [`identity/marks/`](../../identity/marks/), kit tiles: [`identity/kit/`](../../identity/kit/), index in [`identity/README.md`](../../identity/README.md)
+- Marks: [`identity/marks/`](../../identity/marks/) · notation examples: [`identity/kit/`](../../identity/kit/) · index: [`identity/README.md`](../../identity/README.md)
 - Live specimen + variant generator: reference site → **07 / Identity**
 
-## The tile
+## The tile & grid
 
 Every mark is a 32 × 32 tile on the same skeleton.
 
 | Part | Rule |
 |---|---|
-| **Tile** | 32 × 32 units, corner radius 4 (`rx="4"` ≈ 1/8 of the side — the control radius scale, not large rounding) |
-| **Margin** | 6 units on every side |
-| **Module field** | 2 × 2 modules, each 9 × 9 units, 2-unit gaps — origins `(6,6)`, `(17,6)`, `(6,17)`, `(17,17)` |
-| **Signal module** | Bottom-right module `(17,17)` — always a solid Signal square, never moved, resized, recolored, or removed. It is the one constant orange shape in every mark. |
-| **Glyph** | A composition of the other three modules from the kit below, in ink or paper only |
+| **Tile** | 32 × 32 units, corner radius 4 (`rx="4"` ≈ 1/8 of the side — the control radius scale, not large rounding). Behaves as an inverse block. |
+| **Margin** | 4 units on every side |
+| **Grid** | 4 × 4 cells, 6 × 6 units each, touching (no gaps). `x1…x4` left → right, `y1…y4` top → bottom. Cell `(x, y)` spans `4 + 6(x − 1) … 4 + 6x` on both axes. |
+| **Signal** | Fixed, implied, never written: **cells `x3–4, y3–4`** — the 12 × 12 square at `(16,16)`, always solid Signal. Drawn last so it is always on top. Never moved, resized, recolored, or removed. |
+| **Glyph** | Commands from the notation below, rendered in ink or paper only. The 12 remaining cells form an L-shaped free area; shapes may also tuck under the Signal square, which simply covers them. |
 
-The tile behaves like an **inverse block**:
-
-| Canvas | Tile | Glyph | Signal module |
+| Canvas | Tile | Glyph | Signal |
 |---|---|---|---|
 | Dark (default) | paper `#f6f4f1` | ink `#0c0b0a` | Signal `#f75800` |
 | Light | ink `#0c0b0a` | paper `#f6f4f1` | Signal `#f75800` |
 
-The standalone SVGs in `identity/marks/` and `identity/kit/` are the **light-canvas variant** (ink tile, paper glyph). On dark surfaces use the adaptive inline markup below: tile tied to `currentColor`, glyph to `var(--bg)`, Signal module to `var(--accent)`.
+Standalone SVGs in `identity/` are the **light-canvas variant** (ink tile, paper glyph). On dark surfaces use the adaptive inline markup below.
 
-## The kit
+## Notation
 
-Each of the three free modules takes **one option** from the kit. Options marked with rotations can be turned in 90° steps inside their module (0°, 90°, 180°, 270°).
+A mark is a few lines of plain text. One command per line (or separated by `;`), `#` for comments. Shapes are filled paper and merged into one path, so neighbouring commands connect seamlessly.
 
-| Option | Tile | Rotations | What it adds |
+| Command | Meaning | Example |
+|---|---|---|
+| `block x,y` | One cell | `block 2,1` |
+| `block x1-x2,y1-y2` | A filled rectangle across a cell range | `block 1-2,3-4` |
+| `half x1,y1 x2,y2` | Two orthogonally adjacent coordinates merged into one domino | `half 1,1 1,2` |
+| `tri x1-x2,y1-y2 !corner` | Right triangle in a 2 × 2 cell region, **ignoring one corner** (`tl` · `tr` · `bl` · `br`) — cut off along the diagonal | `tri 1-2,1-2 !br` |
+| `arc x1-x2,y1-y2 !corner` | Quarter-disc in a 2 × 2 cell region, **ignoring (rounding off) one corner**; centred on the opposite corner | `arc 3-4,1-2 !br` |
+
+- `!corner` always names the corner that is left out: `tri` cuts it diagonally, `arc` rounds it into a quarter-circle. Writing `!` is canonical; the parser also accepts `br`.
+- `half` is the readable way to say "these two adjacent cells"; `block` ranges express the same connected rectangle for bigger areas. Both merge into a single fill.
+- The rendered mark is always: **glyph path(s) in paper/ink → Signal square `x3–4, y3–4` on top.**
+- Free-area primitives: 12 single blocks + 16 halves + 20 triangles + 20 arcs = **68 base shapes** before `block` ranges and combinations. Compositions are effectively unbounded.
+
+Notation examples, each rendered in the top-left of the grid (the little tiles in `identity/kit/`):
+
+| Option | Tile | Example | Adds |
 |---|---|---|---|
-| **Full** | <img src="../../identity/kit/full.svg" width="28" height="28" alt="Full"> | 1 | A solid 9 × 9 block |
-| **Half** | <img src="../../identity/kit/half.svg" width="28" height="28" alt="Half"> | 4 | A 4.5 × 9 bar on one side: left, top, right, bottom |
-| **Block** | <img src="../../identity/kit/block.svg" width="28" height="28" alt="Block"> | 4 | A 4.5 × 4.5 corner square in one quadrant |
-| **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc"> | 4 | A quarter-disc (radius 9) anchored at one corner |
-| **Semi** | <img src="../../identity/kit/semi.svg" width="28" height="28" alt="Semi"> | 4 | A half-disc (radius 4.5) on one edge |
-| **Triangle** | <img src="../../identity/kit/triangle.svg" width="28" height="28" alt="Triangle"> | 4 | A right triangle — half the module along the diagonal |
-| **Line** | <img src="../../identity/kit/line.svg" width="28" height="28" alt="Line"> | 4 | A 2.5 × 9 bar on one edge |
-| **Empty** | <img src="../../identity/kit/empty.svg" width="28" height="28" alt="Empty"> | 1 | Nothing — the gap is part of the composition |
+| **Block** | <img src="../../identity/kit/block.svg" width="28" height="28" alt="Block example"> | `block 1,1` | one cell (6 × 6) |
+| **Half** | <img src="../../identity/kit/half.svg" width="28" height="28" alt="Half example"> | `half 1,1 2,1` | two adjacent cells as one domino |
+| **Triangle** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Triangle example"> | `tri 1-2,1-2 !br` | half of a 2 × 2 region |
+| **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc example"> | `arc 1-2,1-2 !br` | rounded corner of a 2 × 2 region |
 
-**The math:** 1 + 1 + 6 × 4 = **26 states per module**. Three free modules → 26³ = **17,576 distinct marks** from eight simple options — before you ever touch the tile or the Signal module. Enough for a whole family of projects, and still visibly one language.
+## The family (v0.4)
 
-## The family (v0.3)
+<table>
+  <thead><tr><th>Mark</th><th>Project</th><th>Notation</th><th>What it says</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><img src="../../identity/marks/design.oliumbi.svg" width="44" height="44" alt="design.oliumbi mark"></td>
+      <td><strong>design.oliumbi</strong></td>
+      <td class="notation-cell"><code>block 1-2,1-2</code><br><code>arc 3-4,1-2 !br</code><br><code>block 1-2,3-4</code></td>
+      <td>Two solid blocks and one rounded corner: structure with a single softened edge. The system itself — grid, curve, signal.</td>
+    </tr>
+    <tr>
+      <td><img src="../../identity/marks/apps.oliumbi.svg" width="44" height="44" alt="apps.oliumbi mark"></td>
+      <td><strong>apps.oliumbi</strong></td>
+      <td class="notation-cell"><code>half 1,1 1,2</code><br><code>half 4,1 4,2</code><br><code>block 1-2,3-4</code></td>
+      <td>Two uprights over a base: a layout, a workspace, a suite of tools. Studio and the oliumbi site.</td>
+    </tr>
+    <tr>
+      <td><img src="../../identity/marks/fhnw.oliumbi.svg" width="44" height="44" alt="fhnw.oliumbi mark"></td>
+      <td><strong>fhnw.oliumbi</strong></td>
+      <td class="notation-cell"><code>block 1-4,1</code><br><code>block 1-2,3-4</code></td>
+      <td>A full-width line above a block: notes, summaries, checks. The personal learning tool.</td>
+    </tr>
+  </tbody>
+</table>
 
-| Mark | Project | Composition | What it says |
-|---|---|---|---|
-| <img src="../../identity/marks/design.oliumbi.svg" width="44" height="44" alt="design.oliumbi mark"> | **design.oliumbi** | full · arc 0 · full | Two solid blocks and a quarter-disc: structure with one softened edge. The system itself — grid, curve, signal. |
-| <img src="../../identity/marks/apps.oliumbi.svg" width="44" height="44" alt="apps.oliumbi mark"> | **apps.oliumbi** | half 0 · half 2 · full | Two uprights over a base: a layout, a workspace, a suite of tools. Studio and the oliumbi site. |
-| <img src="../../identity/marks/fhnw.oliumbi.svg" width="44" height="44" alt="fhnw.oliumbi mark"> | **fhnw.oliumbi** | half 1 · half 1 · full | Two lines over a block: notes, summaries, checks. The personal learning tool. |
+All three use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal square.
 
-All three use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal module.
+## Adaptive inline mark (design.oliumbi)
 
-## Adaptive inline mark
-
-Use this markup wherever the mark sits on a themed surface. The tile takes `currentColor` (set the parent to `--fg`), the glyph takes `var(--bg)`, and the Signal module keeps `var(--accent)`.
+Use this markup wherever the mark sits on a themed surface: tile = `currentColor` (parent in `--fg`), glyph = `var(--bg)`, Signal = `var(--accent)`.
 
 ```html
 <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="color: var(--fg)">
   <rect width="32" height="32" rx="4" fill="currentColor"/>
-  <g fill="var(--bg)">
-    <!-- design.oliumbi: full · arc 0 · full -->
-    <rect x="6" y="6" width="9" height="9"/>
-    <path d="M17 6 H26 A9 9 0 0 1 17 15 Z"/>
-    <rect x="6" y="17" width="9" height="9"/>
-  </g>
-  <rect x="17" y="17" width="9" height="9" fill="var(--accent)"/>
+  <path fill="var(--bg)" d="M4 4H16V16H4Z M16 4H28A12 12 0 0 1 16 16Z M4 16H16V28H4Z"/>
+  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
 </svg>
 ```
 
-Swap the three glyph shapes for the project's kit composition. The Signal module stays identical in every mark.
+Swap the `d` attribute for the project's rendered notation. The Signal square is identical in every mark.
 
-## Wordmark & lockup
+## Wordmark & pairings
 
-- **Wordmark:** the product name in Geist lowercase, weight 600, tight tracking, followed by `.oliumbi` in weight 400 at `--fg-muted` — no space before the dot.
+The wordmark is always two parts in **two different voices** from the system's three families: Geist (sans), Geist Mono, Newsreader (serif). Lowercase, no space before the dot, suffix in `--fg-muted`.
 
-  <img src="../../identity/marks/apps.oliumbi.svg" width="44" height="44" alt="" style="vertical-align: middle"> **apps**<span style="color: var(--fg-muted); font-weight: 400">.oliumbi</span>
+| Pairing | Product part | `.oliumbi` part | Default for |
+|---|---|---|---|
+| **Sans + Serif italic** | Geist 600 | Newsreader italic, weight 420 | **design.oliumbi** |
+| **Sans + Mono** | Geist 600 | Geist Mono 400, slightly smaller | **apps.oliumbi** |
+| **Serif + Sans** | Newsreader 500 | Geist 400 | — |
+| **Serif + Mono** | Newsreader 500 | Geist Mono 400 | — |
+| **Mono + Sans** | Geist Mono 600 | Geist 400 | — |
+| **Mono + Serif italic** | Geist Mono 600 | Newsreader italic, weight 420 | **fhnw.oliumbi** |
 
-- **Lockup:** mark on the left, wordmark on the right. Gap between mark and text ≈ 0.4 × tile size. Text size ≈ 0.625 × tile size (24px tile → 15px wordmark).
-- **In UI chrome**, the lockup is a link back to the product's start. Pair it with a version or mode label if useful, never with a tagline.
-- Product names are always lowercase, including at the start of a sentence when it is the official wordmark; in running prose, "design.oliumbi" is written as-is.
+- **Product chrome** uses the product's default pairing consistently. **Brand surfaces** (site footer, covers, slides, campaign headers) may use any of the six — even pick one at random per load. The showcase footer does exactly that.
+- Never pair a voice with itself; never use more than two families in one wordmark; never uppercase, never bold the suffix, never add a space before the dot. The product part carries the weight.
+- **Lockup:** mark on the left, wordmark on the right. Gap ≈ 0.4 × tile size; wordmark text size ≈ 0.625 × tile size (24px tile → 15px wordmark). In UI chrome the lockup links back to the product's start.
+
+  <img src="../../identity/marks/apps.oliumbi.svg" width="44" height="44" alt="" style="vertical-align: middle"> **apps**<span style="color: var(--fg-muted); font-weight: 400; font-family: var(--font-mono); font-size: 0.9em">.oliumbi</span>
 
 ## Rules
 
-- **Do** compose new marks from the kit or use the supplied SVGs.
+- **Do** write marks with the notation or use the supplied SVGs.
+- **Do** keep the Signal square at `x3–4, y3–4` untouched.
 - **Do** keep the tile as an inverse block so it reads on both canvases.
-- **Do** keep the Signal module solid Signal and untouched.
-- **Do** keep at least one module (≈ 28% of the tile) of clear space around the tile.
-- **Do** use 16px as the digital minimum tile size; below that the glyph gets muddy. 8mm print minimum.
-- **Do** test every new mark at 16px, 24px, 32px, 64px, on both canvases.
-- **Don't** add colors, gradients, noise, shadows, outlines, strokes of a different color, or extra shapes beyond the kit.
+- **Do** use the grid's connectedness: halves, block ranges, triangles and arcs can touch and tuck behind the Signal square.
+- **Do** test every new mark at 16px, 24px, 32px, 64px on both canvases, and keep one grid cell (≈ 19%) of clear space around the tile.
+- **Do** use 16px as the digital minimum tile size, 8mm in print.
+- **Don't** add colors, gradients, noise, shadows, outlines, or shapes outside the notation.
 - **Don't** compose glyphs that read as letters, numbers, or well-known symbols (no literal checks, arrows, hearts, or monograms) — marks stay abstract geometric.
-- **Don't** rotate, skew, or round the tile beyond `rx="4"`.
-- **Don't** place the wordmark inside the tile or set it in uppercase, bold suffix, or a serif.
+- **Don't** rotate, skew, or round the tile beyond `rx="4"`, and don't place the wordmark inside the tile.
 
 ## Adding a project mark
 
-1. Start from the 32 × 32 tile and keep the Signal module at `(17,17)`.
-2. Pick one option (+ rotation) for each of the three free modules. Try combinations with the **Generate variant** lab on the showcase Identity section, then refine one with intent.
-3. Check it at 16, 24, 32, and 64 px on both canvases. If it needs explanation to be seen, simplify it.
-4. Make sure it does not read as a letter or a familiar symbol, and that it differs in silhouette from the existing marks.
-5. Export `identity/marks/<name>.oliumbi.svg` (ink tile, paper glyph), add it to [`identity/README.md`](../../identity/README.md) and to the family table above with its composition code.
+1. Write 2–4 commands on the 4 × 4 grid. Try combinations with **Generate variant** on the showcase Identity section, then refine one with intent.
+2. Check it at 16, 24, 32, and 64 px on both canvases. If it needs explanation to be seen, simplify it.
+3. Make sure it does not read as a letter or familiar symbol, and that its silhouette differs from the existing marks.
+4. Render the notation into an SVG (ink tile, paper glyph path, Signal square at `(16,16)` 12 × 12), save it as `identity/marks/<name>.oliumbi.svg`, and add the row to [`identity/README.md`](../../identity/README.md) and the family table above.
 
 ## Open
 
-- Whether the kit should grow (more shapes?) or stay at eight options with 4 rotations.
-- Relationship between kit geometry and the UI icon language.
-- Single-color / embossed / print variants.
-- Animated mark behavior (none planned — motion is for state, not logos).
+- Whether the notation deserves a tiny shared parser package used by web, print and generators.
+- Whether the command set should grow (for example a ring) or stay at five lines of grammar.
+- Relationship between the 4 × 4 grid and the UI icon language.
+- Single-color / embossed / print variants; animated marks (none planned).

@@ -1,0 +1,85 @@
+# Layout & presentation
+
+Layout is how space becomes order. Presentation is how a page, document, or deck opens, unfolds, and closes. Both come before decoration — the grid and whitespace do the structuring, and a single bold device does the talking.
+
+This document covers screens and static compositions; how people move through them is [Userflow](userflow.md).
+
+## Composition principles
+
+1. **One primary idea per composition.** A view, a slide, a spread: if you cannot say its one sentence, it is two compositions.
+2. **One bold device per view.** Pick at most one: a full-width atmosphere field, an inverse block, an oversized display statement, or a big Signal block. If everything is bold, nothing is.
+3. **Whitespace first, rules second, boxes last.** Sections breathe with `--space-section`; inside sections, `--space-6`–`--space-8`. A hairline is a decision, not a default.
+4. **Edges agree.** Every element starts and ends on the 12-column grid. Asymmetry is welcome; floating is not.
+5. **Scale contrast is the hierarchy.** Giant display + quiet body + tiny mono metadata. Avoid five similar sizes competing.
+6. **Read top to bottom, left to right, one job per row.** On wide screens the eye should travel a predictable path: kicker → title → proof.
+
+## Page anatomy (web)
+
+The reference site itself is the canonical example:
+
+| Region | Rule |
+|---|---|
+| **Top bar** | Fixed, 64px (`--topbar-h` = `--space-8`), hairline bottom. Brand lockup left, primary view switch next to it, tools (grid/theme) right. On narrow screens it becomes two rows: brand + theme, view switch + grid/utilities. |
+| **Sidebar** | Sticky under the top bar, 12rem wide, only at ≥ 75rem. Mono index list (numbered sections or documents), active item gets `--accent-text` + `--fg`. Collapses into in-content navigation (like the docs mobile nav) on smaller screens. |
+| **Hero** | Meta row (mono kickers) → display statement (8 cols) + aside (4 cols: Signal square, lede, footnote) → facts strip (4 columns, hairline top). Minimum height `100svh − topbar`; one display per page. |
+| **Section opener** | Hairline (Rule draw) → kicker row: Signal square + `NN / NAME` + doc link(s) → title (`clamp(--text-2xl … --text-4xl)`, max 16ch, balanced) + intro (4 cols, `--fg-muted`). Margin below: `--space-8`. |
+| **Content bands** | Full-width 12-col rows; common splits 8/4, 7/5, 5/7, 4/4/4, 6 with air. Lattice grids (1px hairline gaps) for specimens; standalone cards/panels with `--radius-md` for single objects. |
+| **Inverse interlude** | One full-width inverse block (`--inverse-bg`/`--inverse-fg`, `--radius-md`) for a single editorial statement. Serif italic, large, with mono attribution. One per page at most. |
+| **Footer** | Hairline top, large wordmark + serif line, mono meta row. Ends the page with the same calm as the hero opens it. |
+
+## Layout patterns
+
+- **Statement + note (8 / 4):** hero, section openers, article leads. The statement gets display or heading type; the note gets body size and `--fg-muted`.
+- **Editorial + metadata (7 / 5, 5 / 7):** specimens with labels/notes in the margin, docs with TOC.
+- **Balanced pair (6 / 6):** two equal ideas. Never use it when one idea is clearly primary — use 7 / 5.
+- **Card row (4 / 4 / 4, max three):** parallel, equal-weight items. Lattice them, keep cells square, no shadows.
+- **Numbered list rows:** hairline top per row, giant numeral (`clamp(2.5rem, 3.6vw, 3.5rem)`) in column 1–2, title in 3–6, text in 7–11. Scannable, editorial, no cards.
+- **Specimen grid:** color tiles, mark tiles, type specimens. The grid *is* the content; the 12 columns are the frame around it.
+- **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Docs pages: kicker → optional in-page TOC → H1 with lead paragraph → H2 with hairline top → tables/code/lists constrained to the measure or full content width with horizontal scroll.
+- **Data table:** hairline header bottom (`--line-strong`), hairline rows, mono numerals right-aligned, no zebra stripes, no vertical borders. Reflows into stacked rows on small screens rather than hiding columns.
+
+## Density: editorial vs. product
+
+| Surface | Vertical rhythm | Type | Color |
+|---|---|---|---|
+| **Editorial / showcase / docs** | `--space-6`–`--space-9` between blocks; `--space-section` between sections | Display allowed; lead paragraphs `--text-lg`; serif interludes | One atmosphere field or inverse block as a moment; otherwise monochrome |
+| **Product UI** | `--space-3`–`--space-5`; forms `--space-5` between fields | Sans 14–16px; no display; labels mono 11–12px | Signal only on the primary action/state; status colors only when needed |
+
+Never mix both densities in one viewport without a structural break (for example an index sidebar beside an editorial column — where the sidebar is chrome, not content).
+
+## Presentation: decks, docs, print
+
+The same system carries beyond the browser. These are the starting rules; full templates are an open question.
+
+**Slides & decks**
+- 16:9 frame, consistent margins (8–10% of width) across every slide, same 12-column grid mapped to the slide width, same type scale on every slide.
+- One idea per slide. Layouts repeat: **cover** (tile + display title + mono meta), **statement** (inverse block or atmosphere field + one sentence), **point** (kicker, title, 3–5 bullets or a diagram), **specimen** (image/table/quote with mono caption), **section divider** (big index numeral + label), **closing** (wordmark + one line).
+- Signal appears once per deck's key slide or once per slide at most (a key number, a primary call). Status colors only in real data.
+- Atmosphere field: cover or section dividers only, never behind bullet lists. Inverse block: statement slides only. No glossy templates.
+- Footer line on every slide: mono section label left, page number right.
+
+**Documents & reports**
+- Cover: tile mark + wordmark + title in display sans or editorial serif + mono date/version. One Signal square.
+- Contents page as a numbered hairline list (index labels in mono). Headings follow the type scale; body text in the reading voice (Geist 16px or, for long-form editorial documents, Newsreader 420 at `--leading-relaxed`), measure ≤ 68ch.
+- Tables, figures, code and callouts follow the same rules as on screen. Margins generous; no decorative header/footer bars.
+- Every document ends with a mono metadata row (version, date, owner).
+
+**Print basics**
+- Dark canvas is for screens; paper is the default for print (ink on paper). Inverse blocks become solid ink areas. Signal stays `#f75800` (spot or CMYK equivalent); marks use the light-canvas SVG tiles.
+- Never print an atmosphere field without checking ink coverage — use a halftone/texture variant or omit it.
+
+## Anti-patterns
+
+- Centered long-form text, floating widths off the grid, cards nested in cards, equal-weight everything.
+- Boxed swatches/chips inside tinted cards with hard borders just to display a value — let the content be the panel (see color tiles on the showcase).
+- Two bold devices fighting in one viewport (atmosphere field + giant Signal block + inverse quote).
+- Decks or docs with a different margin, grid, or title treatment on every page.
+- Filling the bottom of a viewport because space feels empty.
+
+## Checklist
+
+- [ ] One sentence describes the composition; one primary action/idea
+- [ ] At most one bold device (atmosphere, inverse block, oversized display, large Signal block)
+- [ ] Everything aligned to the 12-column grid; text left-aligned; measure ≤ 68ch
+- [ ] Whitespace used before borders or boxes; density matches editorial or product context
+- [ ] Presentation frames (decks/docs/print) keep identical margins, grid, and type scale across pages

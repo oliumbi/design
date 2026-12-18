@@ -3,6 +3,7 @@
 `design.oliumbi` is not a component library, but it does prescribe how interactive elements behave. These rules are the contract any component implementation should satisfy in any stack.
 
 - Live specimens: reference site → **06 / Interaction**
+- How states connect into flows: [Userflow](userflow.md)
 
 ## States come first
 

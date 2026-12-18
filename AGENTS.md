@@ -12,15 +12,17 @@ This file is the normative contract for any AI agent (or human) producing or rev
    - Color → [`docs/foundations/color.md`](docs/foundations/color.md)
    - Typography → [`docs/foundations/typography.md`](docs/foundations/typography.md)
    - Grid & space → [`docs/foundations/grid-and-space.md`](docs/foundations/grid-and-space.md)
+   - Layout & presentation → [`docs/foundations/layout.md`](docs/foundations/layout.md)
+   - Userflow → [`docs/foundations/userflow.md`](docs/foundations/userflow.md)
    - Motion → [`docs/foundations/motion.md`](docs/foundations/motion.md)
    - Interaction → [`docs/foundations/interaction.md`](docs/foundations/interaction.md)
    - Voice / copy → [`docs/foundations/voice.md`](docs/foundations/voice.md)
    - Naming / language → [`docs/foundations/naming.md`](docs/foundations/naming.md)
-   - Marks / kit → [`docs/foundations/identity.md`](docs/foundations/identity.md)
+   - Marks / notation → [`docs/foundations/identity.md`](docs/foundations/identity.md)
    - Atmosphere → [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md)
 4. [`docs/vocabulary.md`](docs/vocabulary.md) — the shared words.
 5. [`tokens/tokens.css`](tokens/tokens.css) — the semantic values you may actually use.
-6. Latest decision record: [`docs/decisions/0003-atmosphere-kit-and-bolder-surface.md`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md).
+6. Latest decision record: [`docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md).
 
 ## Source of truth & precedence
 
@@ -29,7 +31,7 @@ This file is the normative contract for any AI agent (or human) producing or rev
 | Roots & scales | `tokens/base.json` | Three color roots + few non-color scales (incl. atmosphere tuning) |
 | Runtime tokens | `tokens/tokens.css` | Semantic tokens and atmosphere pools as OKLCH formulas on the roots (normative for code) |
 | Atmosphere recipe | `tokens/atmosphere.css` | Arranges atmosphere tokens: pools, blur, grain, optional grid |
-| Identity | `identity/marks/*.svg`, `identity/kit/*.svg`, `docs/foundations/identity.md` | Marks, kit options and logo rules |
+| Identity | `identity/marks/*.svg`, `identity/kit/*.svg`, `docs/foundations/identity.md` | Marks, notation examples and logo rules |
 | Intent | `docs/` | Meaning, rules, rationale |
 | Contract | `AGENTS.md` | Normative summary for AI |
 | Proof + docs | `site/` | Showcase and Markdown docs rendered in-design |
@@ -48,10 +50,11 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 
 ### Color
 - Dark is the default mode. Every UI must work in dark **and** light using the same semantic names. Never write `[data-theme]` branches in product code.
-- Monochrome first. **One Signal element per view**: primary action, active state, selection, focus ring, one key data point, or the fixed Signal module of a mark. If two things claim Signal, demote one.
+- Monochrome first. **One Signal element per view**: primary action, active state, selection, focus ring, one key data point, or the fixed Signal square of a mark. If two things claim Signal, demote one.
 - Signal = `--accent` (`#f75800`). Text on Signal = `--accent-fg` (ink). **Never white on Signal** (3.31:1 fails; ink is 5.95:1).
 - Status color (`--success`, `--warning`, `--danger`) only when clarity requires it, and always with **geometric glyph + label + text**: success = circle, warning = triangle, danger = square. Never color alone, never decorative. Status hues are derived by rotating Signal (+114/115° success, +47° warning, −17/−19° danger) — never hand-picked.
 - Forbidden: smooth/glossy decorative gradients (only the Signal-built atmosphere field is allowed), glows, colored shadows, glass/transparency effects, extra hue families, accent on static headings, status colors as brand color, pure `#000`/`#fff` text on canvas.
+- Color specimens/swatches are **borderless self-labelled tiles** (token as background, contrasting semantic inside, live value) — never bordered chips nested in tinted cards.
 
 ### Atmosphere — one field, built from Signal
 - The atmosphere is part of the token system, not an exception or a preset collection: **one field, Signal's hue only**. Pools are `--atmosphere-core`, `--atmosphere-deep`, `--atmosphere-bright`, `--atmosphere-soft` (lightness/chroma formulas on `--signal`) over `--atmosphere-base` (`--ink`). Never add presets, extra hues, or hand-picked RGB values.
@@ -70,6 +73,7 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
   - `--radius-full`: circles only (dots, indicators, glyph marks). **Never pills, never large radii.**
 - **No `box-shadow`. No elevation.** Depth = value layering (`--bg` → `--bg-subtle` → `--surface` → `--surface-raised`) + `--line-strong` + `--scrim`, or **inversion** (`--inverse-bg`/`--inverse-fg`).
 - Rules: 1px `--line` (hairline), 2px `--line-strong` or ink (strong rule). No decorative grid lines on the surface (grid overlays only as an explicit inspection tool; the optional 25% registration lines inside an atmosphere field are the one exception).
+- **Chrome:** scrollbars are global and token-built — `--bg` track, square `--line-strong` thumb (slim, hover `--fg-subtle`); never restyle scrollbars per component or with raw colors.
 
 ### Typography
 - **Interface voice** = Geist (sans) + Geist Mono. **Editorial voice** = Newsreader (serif) + Geist Mono. Never put serif in product UI (buttons, inputs, tables, nav, chrome).
@@ -84,6 +88,10 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - Hover/press feedback is instant (90–140ms): inversion or token step; active = `translateY(1px)` + `--opacity-active`. No scale, bounce, spring, parallax, scroll-jacking, cursor followers, looping decoration, animated gradients.
 - Animate only `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate layout properties.
 - **Reduced motion is mandatory**: under `prefers-reduced-motion: reduce`, reveals/motion become instant; static specimens show their final state.
+
+### Layout, presentation & userflow
+- **Layout & presentation** ([layout.md](docs/foundations/layout.md)): one primary idea per composition; **at most one bold device per view** (atmosphere field, inverse block, oversized display, or large Signal block); whitespace first, rules second, boxes last; scale contrast is hierarchy. Web anatomy: fixed top bar (two rows on narrow screens), sticky sidebar index at ≥ 75rem, hero (display 8 cols + aside 4), section opener (Rule draw hairline → kicker with Signal square + `NN / NAME` + doc links → title ≤ 16ch + intro 4 cols), footer wordmark. Decks: 16:9, identical margins/grid/type across slides, one idea per slide, atmosphere on covers only. Documents/print: paper default for print, reading voice, measure ≤ 68ch, mono metadata line.
+- **Userflow** ([userflow.md](docs/foundations/userflow.md)): entrance → orientation → action → feedback → exit. One decision per screen, one primary path, one Signal action, visible escape, deep-linkable state. Design empty, loading, error and content states before the happy path. Buttons name the outcome (present participle + ellipsis while pending, same width); errors say what happened + what to do next and preserve input; destructive actions use `--danger`, never Signal. Threshold moments (login, onboarding completion, first empty workspace) may use one atmosphere field; nowhere else in a flow. No page-to-page animations; overlays Block reveal; focus follows the eye and survives actions.
 
 ### Interaction
 - Every interactive element defines all five states: default, hover, active, focus-visible, disabled.
@@ -102,11 +110,11 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - See [`docs/foundations/naming.md`](docs/foundations/naming.md) and [`docs/foundations/voice.md`](docs/foundations/voice.md).
 
 ### Identity & marks
-- Every mark is the **32-unit tile** (`rx="4"`, 6-unit margin, 2×2 modules of 9 at `(6,6)`, `(17,6)`, `(6,17)`, `(17,17)` with 2-unit gaps) with a **fixed Signal module** at `(17,17)` — always a solid Signal square. Never move, resize, recolor, or remove it.
+- Every mark is the **32-unit tile** (`rx="4"`, 4-unit margin) on a **4 × 4 grid of touching 6 × 6 cells** (`x1…x4` left → right, `y1…y4` top → bottom). **Signal is fixed and implied: cells `x3–4, y3–4`** — the 12 × 12 square at `(16,16)`, always drawn last on top. Never move, resize, recolor, or remove it.
 - The tile behaves as an **inverse block**: paper tile + ink glyph on dark, ink tile + paper glyph on light. Standalone SVGs in `identity/` are the light-canvas variant. Marks contain no other colors, gradients, noise, shadows, outlines, or extra shapes.
-- **The kit:** each of the three free modules takes one option — `full`, `half` (4 rotations), `block` (4), `arc` (4), `semi` (4), `triangle` (4), `line` (4), `empty` → 26 states per module → 26³ = 17,576 marks. Kit tiles live in `identity/kit/`. Do not add ad-hoc shapes outside the kit.
-- Family compositions: `design.oliumbi` = full · arc 0 · full; `apps.oliumbi` = half 0 · half 2 · full; `fhnw.oliumbi` = half 1 · half 1 · full. New marks compose the kit; they must stay abstract (no letters, numbers, literal checks, arrows, or familiar symbols).
-- Wordmark: Geist 600 product name lowercase + `.oliumbi` Geist 400 in `--fg-muted`; lockup = mark left, text right, gap ≈ 0.4× tile, text ≈ 0.625× tile. Never uppercase, never bold the suffix, never add a space before the dot.
+- **Notation** (five-line grammar, one command per line or `;`-separated): `block x,y` / `block x1-x2,y1-y2` (cell or rectangle), `half x1,y1 x2,y2` (two adjacent coordinates as one domino), `tri x1-x2,y1-y2 !corner` (right triangle in a 2 × 2 region ignoring a corner), `arc x1-x2,y1-y2 !corner` (quarter-disc in a 2 × 2 region ignoring/rounding a corner). `!corner` ∈ `tl tr bl br`. Shapes merge into one paper path; no rotation transforms. 68 free-area base shapes + block ranges + combinations. Kit examples live in `identity/kit/`. Do not add shapes outside the grammar.
+- Family notations: `design.oliumbi` = `block 1-2,1-2` · `arc 3-4,1-2 !br` · `block 1-2,3-4`; `apps.oliumbi` = `half 1,1 1,2` · `half 4,1 4,2` · `block 1-2,3-4`; `fhnw.oliumbi` = `block 1-4,1` · `block 1-2,3-4`. New marks compose the notation; they must stay abstract (no letters, numbers, literal checks, arrows, or familiar symbols).
+- **Wordmark pairings:** two parts in **two different families** from Geist, Geist Mono, Newsreader → six pairings (sans+serif italic, sans+mono, serif+sans, serif+mono, mono+sans, mono+serif italic). Defaults: design = sans + serif italic; apps = sans + mono; fhnw = mono + serif italic. Product chrome keeps its default; brand surfaces (footer, covers, slides) may use any pairing, even random per load. Lockup = mark left, wordmark right, gap ≈ 0.4× tile, text ≈ 0.625× tile. Always lowercase, suffix `.oliumbi` in `--fg-muted`, no space before the dot, never the same family twice, never uppercase or bold suffix.
 - New project marks follow [`docs/foundations/identity.md`](docs/foundations/identity.md), export `identity/marks/<name>.oliumbi.svg`, and update `identity/README.md` + the identity doc.
 
 ## Task playbooks
@@ -147,14 +155,16 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - [ ] Status uses glyph + label + text, never color alone
 - [ ] Elements aligned to the 12-column quiet grid; generous whitespace; text left-aligned
 - [ ] Radii correct: 0 for structural blocks, lattice cells and callouts; 4px controls; 8px standalone cards/panels/overlays; circles only for marks — no pills, no shadows, no glossy gradients
+- [ ] One bold device per view; one primary path per flow; empty/loading/error/content states defined
 - [ ] Any gradient is the Signal-built atmosphere field applied via `tokens/atmosphere.css` (one per view, static, display text only, never behind body copy or on controls)
 - [ ] Interface voice vs editorial voice respected; labels mono uppercase ≤ 3 words
 - [ ] All five interaction states; focus-visible outline present; controls ≥ 44px
 - [ ] Motion uses duration/easing tokens, max one signature move per element, reduced motion honored
 - [ ] Copy follows voice rules; names follow the `.oliumbi` grammar; doc links use `<Doc> →`; buttons are verb + object
-- [ ] Marks are kit compositions; the Signal module is untouched
+- [ ] Marks are notation compositions; Signal square stays at `x3–4, y3–4`; wordmark uses two different families from a documented pairing
+- [ ] Layout & flow rules respected: page anatomy, bold-device budget, state choreography, deep links, focus order
 - [ ] Docs, tokens, identity, and reference site updated together
 
 ## Never do (quick list)
 
-Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · atmosphere presets or extra hues in the atmosphere · animated gradients · atmosphere behind body copy or on controls · pills or large radii · square-edged buttons or rounded structural blocks/lattice cells · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal module · letters or familiar symbols in marks · spaces around `.oliumbi` · changing the site without the tokens or the docs without the site.
+Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · atmosphere presets or extra hues in the atmosphere · animated gradients · atmosphere behind body copy or on controls · pills or large radii · square-edged buttons or rounded structural blocks/lattice cells · bordered chip swatches inside tinted cards · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal square · letters or familiar symbols in marks · same family twice in a wordmark · spaces around `.oliumbi` · more than one bold device per view · dead-end flows · changing the site without the tokens or the docs without the site.

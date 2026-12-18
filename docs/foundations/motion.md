@@ -3,6 +3,7 @@
 Fast, precise, quiet. Motion confirms a state change or explains where something came from. It never performs.
 
 - Tokens: [`tokens/base.json`](../../tokens/base.json) → `motion`, [`tokens/tokens.css`](../../tokens/tokens.css)
+- Motion inside flows: [Userflow](userflow.md) · over static compositions: [Layout & presentation](layout.md)
 - Live specimen: reference site → **05 / Motion**
 
 ## Durations
