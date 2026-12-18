@@ -11,7 +11,7 @@ Fast, precise, quiet. Motion confirms a state change or explains where something
 | Token | Value | Used for |
 |---|---|---|
 | `--duration-instant` | 90ms | Press feedback, inversions, active states |
-| `--duration-fast` | 140ms | Hover, border/color changes, exits |
+| `--duration-fast` | 140ms | Step-in, Wipe reveal, hover, border/color changes, exits |
 | `--duration-base` | 220ms | **Rule draw**, small state transitions, expand/collapse |
 | `--duration-slow` | 320ms | Small block reveals, overlays, dialogs |
 | `--duration-deliberate` | 480ms | Large block reveals, hero moments — used sparingly |
@@ -31,7 +31,7 @@ No spring physics, no bounce, no elastic, no custom easing curves beyond these u
 
 ## Signature moves
 
-Only two. They are the only "animations" that belong to the brand.
+The signature vocabulary is **open and documented**, not a closed pair. A move earns its place when it clarifies a state change, stays brief and quiet, and fits the motion tokens. Current moves:
 
 ### 1 · Rule draw
 
@@ -58,9 +58,39 @@ A block unveils by clipping upward, revealing its content in place — the way a
 transition: clip-path var(--duration-deliberate) var(--ease-out); /* --duration-slow for small blocks */
 ```
 
-- Use for: display statements on load, media and specimen panels, dialogs/overlays (`--duration-slow`), menu panels.
+- Use for: display statements on load, media and specimen panels, dialogs/overlays (`--duration-slow`), cover titles, menu panels.
 - No scale, no fade, no blur, no slide offset. The element stays put; only the clip moves.
 - Stagger only direct siblings, 60–80ms apart, maximum 4–5 elements.
+
+### 3 · Step-in
+
+A small panel or question enters with a short lift and fade.
+
+```css
+/* before */ opacity: 0; transform: translateY(6px);
+/* after  */ opacity: 1; transform: none;
+animation: step-in var(--duration-fast) var(--ease-out) both;
+```
+
+- Use for: advancing a question or step in a task workspace, swapping a compact panel in place.
+- 4–8px only; no scale, no bounce. Keep the element inside its final layout space so nothing below shifts.
+
+### 4 · Wipe reveal
+
+A feedback or status block sweeps in from its leading edge with a soft fade.
+
+```css
+/* before */ opacity: 0; clip-path: inset(0 100% 0 0);
+/* after  */ opacity: 1; clip-path: inset(0);
+animation: wipe-reveal var(--duration-fast) var(--ease-out) both;
+```
+
+- Use for: quiz feedback, save/status lines, compact confirmation blocks that appear after an action.
+- Horizontal clip only, `--duration-fast`; keep the block inside its reserved space or a scrollable pane so the layout stays stable.
+
+### Adding a move
+
+Playroom is encouraged: when a product state change reads more clearly with a brief new move, name it, build it from motion tokens, animate only the allowed properties, and document purpose, duration, properties and reduced-motion behavior in this file + [vocabulary.md](../vocabulary.md) (plus an ADR if it is brand-level). One signature move per element; never stack moves.
 
 ## State transitions (not "animations")
 
@@ -76,7 +106,7 @@ transition: clip-path var(--duration-deliberate) var(--ease-out); /* --duration-
 - No scroll-jacking, no parallax, no cursor followers, no infinite decorative loops, no animated gradients (atmosphere fields are static scenery), no noise animation.
 - Hover may move only the 4px arrow glyph of a link/button, never the whole target.
 - Only animate compositor-friendly properties: `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate `width`, `height`, `top`, `left`, or `box-shadow` (there are no shadows anyway).
-- One signature move per element. A rule-drawn header does not also block-reveal.
+- One signature move per element. A rule-drawn header does not also block-reveal; a step-in panel does not also wipe in.
 
 ## Reduced motion (required)
 

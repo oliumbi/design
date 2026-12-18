@@ -26,6 +26,7 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | Term | Meaning |
 |---|---|
 | **Surface** | A card or panel resting on the canvas (`--surface`). |
+| **Base-layer screen** | A task or product screen built directly on `--bg` with space, type weight and hairline rules; raised/tinted surfaces stay reserved for true overlays, menus, dialogs and standalone cards. |
 | **Raised surface** | Overlay, menu, or dialog layer (`--surface-raised`) — solid fill + strong line + `--radius-md`, never a shadow. |
 | **Hairline** | 1px line (`--line`) for quiet separation. |
 | **Rule / Strong rule** | 2px line (`--line-strong` or solid ink) for emphasis, active indicators, status callouts. "Heavy rule" (4px) is rare and editorial. |
@@ -66,7 +67,9 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Lifecycle label** | Quiet mono metadata for progress/metadata states (scaffolded, draft, review, ready, archived, found/missing) — text tone only, no pill and no semantic status hue. |
 | **Paper mode** | The `@media print` token layer in `tokens.css` that re-points the light/paper formulas for every theme, so dark-first products print dark ink on paper. |
 | **Print artifact** | A physical print output such as an exam cheatsheet: millimetre A4 geometry, monochrome print values and possibly an exam-mandated font, scoped to the sheet content only. Efficiency-first and not bound to screen spacing/tokens; screen chrome around it still uses tokens. Only intended artifacts are printed. |
-| **Product component** | A purpose-built local component for a workflow with no honest documentation/CRUD analog (module picker, study reader, quiz workspace, cheatsheet artifact). Built from semantic tokens, documented in the product ADR/readme, not forced into a system page template. |
+| **Product component** | A purpose-built local component for a workflow with no honest documentation/CRUD analog (module index, study reader, quiz workspace, cheatsheet artifact). Built from semantic tokens, documented in the product ADR/readme, not forced into a system page template. |
+| **Module index** | The home module picker as a typographic index of full-width hairline row links — code, display title, mono counts, arrow — with full-row inversion hover; no tile grid, hero, stats or search. |
+| **Stable action dock** | The reserved bottom action slot of a task workspace: fixed minimum height, stable primary-button footprint, content scrolling above; state changes never move the button. On mobile it becomes a sticky dock in normal page scroll. |
 | **Task header** | Compact header for doing screens (quiz, picker, tool) so the task sits in the first viewport; display/editorial type stays for reading and cover moments. |
 | **Dark-only product** | A deliberately always-dark product: fixed `data-theme="dark"`, dark tokens only, no switch, storage or light branches; recorded in its ADR/readme. |
 | **Question navigator** | The persistent grid/rail of question buttons in a learning workspace: shows current and answered states (status color + geometric glyph + accessible label), lets the learner jump to any question and review answered ones. |
@@ -80,8 +83,11 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 
 | Term | Meaning |
 |---|---|
-| **Rule draw** | Signature move #1: a 1–2px rule reveals left → right via `scaleX(0→1)`, `--duration-base`, `--ease-out`. |
-| **Block reveal** | Signature move #2: an element unveils in place via `clip-path: inset(0 0 100% 0 → 0)`, `--duration-slow` or `--duration-deliberate`, `--ease-out`. |
+| **Rule draw** | Signature move: a 1–2px rule reveals left → right via `scaleX(0→1)`, `--duration-base`, `--ease-out`. |
+| **Block reveal** | Signature move: an element unveils in place via `clip-path: inset(0 0 100% 0 → 0)`, `--duration-slow` or `--duration-deliberate`, `--ease-out`. |
+| **Step-in** | Signature move for task steps: `opacity 0→1` with a 6px rise, `--duration-fast`, `--ease-out`; used when advancing a question or compact panel in place. |
+| **Wipe reveal** | Signature move for feedback/status: horizontal `clip-path` sweep from the leading edge + fade, `--duration-fast`, `--ease-out`. |
+| **Signature vocabulary** | The open, documented set of named moves (Rule draw, Block reveal, Step-in, Wipe reveal, …). Add a move when it clarifies a state; document purpose, duration, properties and reduced-motion behavior. One move per element. |
 | **Inversion** | Swapping background and foreground on hover or for emphasis (default button hover, inverse blocks, tiles). The system's only "depth" effect. |
 | **State** | One of default, hover, active, focus-visible, disabled. Every interactive element defines all five. |
 | **Layout stability** | State changes — invalid input, error messages, slider previews, counters, changing button labels — happen inside space reserved for them; nothing around them shifts. |

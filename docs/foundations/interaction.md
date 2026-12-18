@@ -70,6 +70,7 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 - **Source links open in a new tab** (`target="_blank" rel="noopener noreferrer"`, with an accessible new-tab hint) so unfinished quiz state is never destroyed by navigation.
 - Self-assessment (flipcards) uses Default + Ghost actions — no visual bias toward "known".
 - Focus moves deliberately on re-render: prompt/question heading on navigation, feedback after checking, results heading on completion. Controls never silently lose focus to `body`.
+- **Stable action dock:** step-based workspaces reserve a bottom action slot with fixed minimum height and a stable primary-button footprint. Selecting an option, checking, showing feedback and advancing change only the content above; the button never jumps or scrolls away. On desktop the workspace spans available width and fills the viewport with the content pane scrolling internally in short windows; on mobile the dock is sticky in normal page scroll. Base-layer first: no wrapper cards around options, feedback or content.
 - Bars animate `transform: scaleX()` with `--ease-out`; cards reserve a minimum stage height so advancing does not jump the footer. Results offer retry-wrong (Signal when wrong answers exist), restart and a clear exit, plus a review list that links back to every question.
 
 ## Code blocks & copy control
@@ -130,4 +131,4 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 - [ ] State changes (errors, validation, readouts, changing labels) never shift the layout
 - [ ] Selection is neutral; correctness pairs status color + glyph + label + text; code copy controls are always visible, 44px and fixed-size; progress uses transform, never width
 - [ ] Disabled filled actions demote to a readable neutral state; control boundaries composite to ≥ 3:1 on their surface
-- [ ] Learning workspaces allow jump/review, shuffle choices with remapped answers, open sources in a new tab, preserve state, move focus deliberately and keep post-answer markers readable
+- [ ] Learning workspaces allow jump/review, shuffle choices with remapped answers, open sources in a new tab, preserve state, move focus deliberately and keep post-answer markers readable; the stable action dock keeps its button footprint across every state and scrolls content above it

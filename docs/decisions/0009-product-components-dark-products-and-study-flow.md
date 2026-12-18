@@ -1,5 +1,7 @@
 # 0009 · Product components, dark-only products, study flow & efficient print artifacts
 
+> **Amended by [0010](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md).** Task screens are base-layer first; the home picker becomes a typographic module index; the module hub carries one static atmosphere cover; the quiz workspace spans width/viewport with a stable action dock; scrollbars stay global; the motion vocabulary is open.
+
 - **Status:** Accepted
 - **Date:** 2026-12-18
 - **Amends:** [0007 · Mark designer workspace, fhnw field test, print mode & content patterns](0007-mark-designer-workspace-and-fhnw-field-test.md)

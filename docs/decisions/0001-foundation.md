@@ -1,6 +1,8 @@
 # 0001 · Foundation
 
 > **Amended by [0002](0002-language-identity-and-derivation.md).** Kept as the historical record of the v0.1 foundation. The working name, token mirror files, square-only rounding, absolute gradient ban, and HTML-only site were superseded.
+>
+> **Amended by [0010](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md).** The signature vocabulary is open and documented; Rule draw and Block reveal are core moves alongside Step-in and Wipe reveal.
 
 - **Status:** Amended (originally accepted as v0.1 foundation)
 - **Date:** 2026-12-18

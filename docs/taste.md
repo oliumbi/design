@@ -63,7 +63,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Do | Don't |
 |---|---|
 | Make feedback instant and precise: 90–140ms states, crisp `--ease-out` reveals. | Use bounce, spring, parallax, scale-on-hover or long intros. |
-| Use the two signature moves — **Rule draw** and **Block reveal** — with restraint. | Animate everything that appears, or animate gradients and noise. |
+| Use the signature vocabulary — **Rule draw**, **Block reveal**, **Step-in**, **Wipe reveal** — with restraint; add a named, documented move when it clarifies a state change. | Animate everything that appears, stack moves on one element, or animate gradients and noise. |
 | Use inversion for hover and emphasis; it is the only depth effect. | Add elevation to fake depth. |
 | Keep changing states in place: reserve space for errors, validation, readouts, counters and status labels before they appear. | Let error messages, invalid input or a slider preview push content around — layout shift breaks calm. |
 | Prefer playful, discoverable interactions where they add clarity: the mark designer tab, the generator, the document timeline, the wordmark that changes voice. | Settle for generic repeated patterns (e.g. the same prev/next cards as every documentation site). |
@@ -114,11 +114,14 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 
 | Do | Don't |
 |---|---|
-| Design purpose-built components from semantic tokens when a workflow has no honest analog in documentation or CRUD (module picker, study reader, quiz workspace, cheatsheet artifact); document the local component in the product ADR/readme. | Force every screen into the same hero, card or documentation anatomy. |
+| Design purpose-built components from semantic tokens when a workflow has no honest analog in documentation or CRUD (module index, study reader, quiz workspace, cheatsheet artifact); document the local component in the product ADR/readme. | Force every screen into the same hero, card or documentation anatomy. |
 | Give task screens compact headers so the task sits in the first viewport; reserve display type for reading and cover moments. | Put a showpiece masthead above a quiz, picker or working tool. |
 | Order navigation by the workflow and give sections unequal priority (summaries primary, practice contextual, reference quiet). | Give every content layer equal weight in one flat sidebar. |
 | Commit a focused personal product to **always dark** deliberately: fixed dark tokens, no switch, no light branches. | Ship a fake theme switch or half-maintained light mode nobody uses. |
 | Run product chrome in one language (for example English) while content keeps its source language; keep layer names consistent across chrome, notes and URLs. | Half-translate chrome labels or translate source content away from its exam language. |
+| Build task screens on the base layer: space, weight and hairlines carry structure; raised surfaces only for true overlays or standalone cards. | Wrap rows, options, feedback or code in tinted cards and nested boxes. |
+| Span task workspaces across available width and fill the desktop viewport; dock step actions in a stable action slot whose button never jumps or scrolls away, with content scrolling above. | Leave half the desktop empty, jump the primary button on state change, or let it disappear while reading feedback. |
+| Let the module index use width and rhythm (full-width rows, large titles, mono counts, inversion hover) and give the module hub one static atmosphere cover. | Compress modules into cramped equal tile cards or put atmosphere behind every screen. |
 | Keep disabled filled actions readable: demote a disabled Signal button to a neutral, legible state at full opacity. | Fade a Signal fill to muddy low-contrast text. |
 | Let quizzes jump to and review any question, shuffle choice options while remapping answers, open sources in a new tab and keep post-answer states readable. | Force a linear locked quiz, leave answers in authored order, or navigate away from unfinished work. |
 | Treat cheatsheets as efficiency-first print artifacts: dense typography, owned margins, page counter, monochrome; only intended artifacts are printed. | Apply screen spacing, cards or design-token rituals to paper, or print every screen. |
@@ -128,6 +131,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Do | Don't |
 |---|---|
 | Style every detail with the same care: scrollbars, focus rings, empty states, loading labels, editor feedback, copy buttons. | Leave browser-default controls, raw colors or unstyled scrollbars in the experience. |
+| Keep one global token-built scrollbar: same track, thumb and width on the page and every scrolling pane. | Override a sidebar or pane with `thin`/custom scrollbar styles so it disagrees with the page. |
 | Design each state at its longest before it appears (error messages, long titles, copied labels). | Measure only the happy path and let the layout jump when real content or errors arrive. |
 | Use real states: hover, active, focus-visible, disabled, pending, error, success. | Fake interactivity with static pictures of controls. |
 | Let empty space and small details do the work (a mono index, a hairline, a square). | Over-decorate with badges, dividers and chrome. |

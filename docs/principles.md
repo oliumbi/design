@@ -95,7 +95,7 @@ Interaction feels fast, precise, and quiet — a Linear-like snap, not a show. M
 
 **In practice**
 - Durations stay within 90–480ms, using the duration tokens. Crisp `--ease-out` is the default.
-- Two signature moves: **Rule draw** and **Block reveal**. Everything else is a state transition (color, inversion, 1px press).
+- Signature moves are an open, documented vocabulary — **Rule draw**, **Block reveal**, **Step-in**, **Wipe reveal** — not a closed pair. Everything else is a state transition (color, inversion, 1px press).
 - Hover and press feedback are instant: `--duration-instant` or `--duration-fast`.
 - Reduced motion is honored everywhere. State changes still happen — instantly.
 - No bounce, no elastic, no scale-on-hover, no parallax, no scroll-jacking, no looping decoration, no animated gradients.

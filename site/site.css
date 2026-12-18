@@ -549,7 +549,6 @@ body[data-view="designer"] .layout {
   min-height: 0;
   overflow-y: auto;
   padding-right: var(--space-2);
-  scrollbar-width: thin;
 }
 
 .toc-title {
@@ -2021,6 +2020,34 @@ body[data-view="designer"] .layout {
   font-weight: var(--weight-semibold);
   line-height: 1.2;
   letter-spacing: -0.015em;
+}
+
+.demo-step,
+.demo-wipe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-left: var(--stroke-strong) solid var(--line-strong);
+  background: transparent;
+}
+
+.demo.is-playing .demo-step {
+  animation: step-in var(--duration-fast) var(--ease-out) both;
+}
+
+.demo.is-playing .demo-wipe {
+  animation: wipe-reveal var(--duration-fast) var(--ease-out) both;
+}
+
+.demo-step-line,
+.demo-wipe-line {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--fg);
 }
 
 .demo-stage-invert {
@@ -4218,6 +4245,28 @@ body[data-view="designer"] .layout {
   }
 }
 
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wipe-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -4537,7 +4586,16 @@ body[data-view="designer"] .layout {
 
   /* Motion */
   .demo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .demo {
+    grid-column: span 2;
+  }
+
+  .demo[data-demo="step"],
+  .demo[data-demo="wipe"] {
+    grid-column: span 3;
   }
 
   .motion-reference {
@@ -4880,6 +4938,18 @@ body[data-view="designer"] .layout {
   .demo-block,
   .demo.is-playing .demo-block {
     clip-path: inset(0 0 0 0);
+  }
+
+  .demo-step,
+  .demo.is-playing .demo-step {
+    opacity: 1;
+    transform: none;
+  }
+
+  .demo-wipe,
+  .demo.is-playing .demo-wipe {
+    opacity: 1;
+    clip-path: inset(0);
   }
 }
 
