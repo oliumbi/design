@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Raster — a design language for consistent, calm, angular interfaces. Living specification and reference specimens. Version 0.1, working draft.">
+  <title>Raster — Design Language · v0.1</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <script>
+    try {
+      var stored = localStorage.getItem("raster-theme");
+      if (stored === "light" || stored === "dark") document.documentElement.dataset.theme = stored;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="../tokens/fonts.css">
+  <link rel="stylesheet" href="../tokens/tokens.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body id="top" data-grid="off">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Grid inspection overlay — hidden by default. The quiet grid is felt, not seen. -->
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="frame grid-overlay-inner">
+      <div class="grid-overlay-spacer"></div>
+      <div class="grid-overlay-cols">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <a class="brand" href="#top" aria-label="Raster — back to top">
+        <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false">
+          <rect width="8" height="8" fill="currentColor"/>
+          <rect x="10" width="8" height="8" fill="currentColor"/>
+          <rect y="10" width="8" height="8" fill="currentColor"/>
+          <rect x="10" y="10" width="8" height="8" fill="var(--accent)"/>
+        </svg>
+        <span class="brand-name">Raster</span>
+        <span class="brand-version">v0.1</span>
+      </a>
+
+      <div class="topbar-controls">
+        <button class="control" type="button" data-toggle-grid aria-pressed="false">
+          <span class="control-dot" aria-hidden="true"></span>Grid
+        </button>
+        <div class="segmented" role="group" aria-label="Color theme">
+          <button class="segmented-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+          <button class="segmented-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="frame layout">
+    <!-- Sidebar index -->
+    <aside class="sidebar">
+      <nav class="toc" aria-label="Index">
+        <p class="label toc-title">Index</p>
+        <ol class="toc-list">
+          <li><a class="toc-link" href="#principles"><span class="toc-num">01</span><span class="toc-text">Principles</span></a></li>
+          <li><a class="toc-link" href="#color"><span class="toc-num">02</span><span class="toc-text">Color</span></a></li>
+          <li><a class="toc-link" href="#typography"><span class="toc-num">03</span><span class="toc-text">Typography</span></a></li>
+          <li><a class="toc-link" href="#grid"><span class="toc-num">04</span><span class="toc-text">Grid &amp; Space</span></a></li>
+          <li><a class="toc-link" href="#motion"><span class="toc-num">05</span><span class="toc-text">Motion</span></a></li>
+          <li><a class="toc-link" href="#interaction"><span class="toc-num">06</span><span class="toc-text">Interaction</span></a></li>
+          <li><a class="toc-link" href="#voice"><span class="toc-num">07</span><span class="toc-text">Voice</span></a></li>
+          <li><a class="toc-link" href="#draft"><span class="toc-num">08</span><span class="toc-text">Working Draft</span></a></li>
+        </ol>
+      </nav>
+      <dl class="sidebar-meta">
+        <div><dt class="label">Mode</dt><dd data-mode-label>Dark</dd></div>
+        <div><dt class="label">Grid</dt><dd>12 / Quiet</dd></div>
+        <div><dt class="label">Signal</dt><dd>#f75800</dd></div>
+      </dl>
+    </aside>
+
+    <main class="main" id="main">
+      <!-- ============================================================ HERO -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-meta">
+          <p class="label">Raster — Design language</p>
+          <p class="label">Working draft · v0.1 · Foundation</p>
+        </div>
+
+        <div class="hero-main">
+          <h1 class="hero-title" id="hero-title">
+            <span class="hero-line"><span class="hero-line-inner">Quiet grid.</span></span>
+            <span class="hero-line"><span class="hero-line-inner hero-line-delay">One <em>signal.</em></span></span>
+          </h1>
+
+          <div class="hero-aside">
+            <div class="hero-square" aria-hidden="true"></div>
+            <p class="hero-lede">A design language for consistent, calm, angular interfaces — one shared reference for people and AI systems.</p>
+            <p class="label hero-footnote">Not a component library</p>
+          </div>
+        </div>
+
+        <div class="hero-facts">
+          <div class="fact">
+            <span class="label">Mode</span>
+            <span class="fact-value">Dark first</span>
+          </div>
+          <div class="fact">
+            <span class="label">Grid</span>
+            <span class="fact-value">12 columns, quiet</span>
+          </div>
+          <div class="fact">
+            <span class="label">Type</span>
+            <span class="fact-value">Geist · Mono · Serif</span>
+          </div>
+          <div class="fact">
+            <span class="label">Accent</span>
+            <span class="fact-value">One signal, every derivative</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== 01 PRINCIPLES -->
+      <section class="section" id="principles" aria-labelledby="principles-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">01 / Principles</span>
+          </p>
+          <h2 class="section-title" id="principles-title">Six ideas that settle the rest.</h2>
+          <p class="section-intro">When a decision is unclear, walk down this list. Structure wins over expression, and clarity wins over both.</p>
+        </header>
+
+        <ol class="principles-list">
+          <li class="principle">
+            <span class="principle-num label">01</span>
+            <h3 class="principle-title">Grid first</h3>
+            <p class="principle-text">The 12-column grid aligns and orders elements before any styling. It is felt more than seen — whitespace is the default separator, not boxes or lines.</p>
+          </li>
+          <li class="principle">
+            <span class="principle-num label">02</span>
+            <h3 class="principle-title">Monochrome, then signal</h3>
+            <p class="principle-text">Black, white and warm neutrals carry at least 95% of every screen. One accent marks the single most important action or state. Status color only when clarity demands it — with glyph, label and words.</p>
+          </li>
+          <li class="principle">
+            <span class="principle-num label">03</span>
+            <h3 class="principle-title">Edges, not effects</h3>
+            <p class="principle-text">Flat surfaces, square corners, solid fills, hairlines. No shadows, gradients, blur or ornament. Depth comes from contrast, rule weight and layering — or inversion.</p>
+          </li>
+          <li class="principle">
+            <span class="principle-num label">04</span>
+            <h3 class="principle-title">Bold, simple type</h3>
+            <p class="principle-text">One grotesk, set large and bold with tight tracking and a lot of air, is the main interface material. Mono handles labels and metadata. Serif is a second, editorial voice — never product chrome.</p>
+          </li>
+          <li class="principle">
+            <span class="principle-num label">05</span>
+            <h3 class="principle-title">Motion with intent</h3>
+            <p class="principle-text">Fast, precise, quiet: 90–480ms, crisp ease-out, instant feedback. Two signature moves — Rule draw and Block reveal — explain change. Nothing moves for decoration, and reduced motion is always honored.</p>
+          </li>
+          <li class="principle">
+            <span class="principle-num label">06</span>
+            <h3 class="principle-title">One vocabulary</h3>
+            <p class="principle-text">People and AI share the same named principles, tokens and patterns. Every value traces to a token; every new need becomes a proposal, not a one-off.</p>
+          </li>
+        </ol>
+
+        <blockquote class="interlude">
+          <p class="label interlude-label">Editorial voice · Newsreader 300 italic</p>
+          <p class="interlude-quote">Whitespace is not empty. It is the room a decision needs to be seen.</p>
+          <footer class="interlude-footer">
+            <span class="label">Serif + mono</span>
+            <span class="label">Interface stays sans</span>
+          </footer>
+        </blockquote>
+      </section>
+
+      <!-- =========================================================== 02 COLOR -->
+      <section class="section" id="color" aria-labelledby="color-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">02 / Color</span>
+          </p>
+          <h2 class="section-title" id="color-title">Monochrome first. One signal.</h2>
+          <p class="section-intro">Dark is the default canvas. Light is a re-mapping of the same semantic tokens. The swatches below are live — switch the theme in the top bar.</p>
+        </header>
+
+        <div class="swatch-head">
+          <h3 class="subhead">Semantic surfaces &amp; text</h3>
+          <p class="label">Live values · CSS custom properties</p>
+        </div>
+        <div class="swatch-grid">
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--bg)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Canvas</span>
+              <span class="swatch-line"><code>--bg</code><span class="swatch-value" data-color="--bg">#0c0b0a</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--bg-subtle)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Subtle canvas</span>
+              <span class="swatch-line"><code>--bg-subtle</code><span class="swatch-value" data-color="--bg-subtle">#11100f</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--surface)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Surface</span>
+              <span class="swatch-line"><code>--surface</code><span class="swatch-value" data-color="--surface">#161513</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--surface-raised)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Raised surface</span>
+              <span class="swatch-line"><code>--surface-raised</code><span class="swatch-value" data-color="--surface-raised">#232120</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--fg)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Text primary</span>
+              <span class="swatch-line"><code>--fg</code><span class="swatch-value" data-color="--fg">#f6f4f1</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--fg-muted)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Text muted</span>
+              <span class="swatch-line"><code>--fg-muted</code><span class="swatch-value" data-color="--fg-muted">#a29f9b</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--fg-subtle)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Text subtle</span>
+              <span class="swatch-line"><code>--fg-subtle</code><span class="swatch-value" data-color="--fg-subtle">#807c78</span></span>
+            </div>
+          </article>
+          <article class="swatch">
+            <div class="swatch-chip" style="background: var(--inverse-bg)"></div>
+            <div class="swatch-meta">
+              <span class="swatch-name">Inverse block</span>
+              <span class="swatch-line"><code>--inverse-bg</code><span class="swatch-value" data-color="--inverse-bg">#f6f4f1</span></span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Signal -->
+        <div class="signal-feature">
+          <div class="signal-block">
+            <div class="signal-block-top">
+              <span class="label">Signal</span>
+              <span class="label">accent-500 · root</span>
+            </div>
+            <span class="signal-glyph" aria-hidden="true">Aa</span>
+            <div class="signal-block-bottom">
+              <span class="mono-strong">#f75800</span>
+              <span class="label">Ink on signal · 5.95:1</span>
+            </div>
+          </div>
+
+          <div class="signal-copy">
+            <h3 class="subhead">One accent. Every derivative.</h3>
+            <p class="prose">Signal is the only accent hue in the system. It marks the single most important thing in a view — the primary action, the active state, the focus ring, or one key data point. Every accent token is a derivative of the same root.</p>
+
+            <ol class="signal-ramp" aria-label="Accent derivatives">
+              <li><span class="ramp-chip" style="background: var(--accent-50)"></span><span class="label">50</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-100)"></span><span class="label">100</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-200)"></span><span class="label">200</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-300)"></span><span class="label">300</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-400)"></span><span class="label">400</span></li>
+              <li class="is-root"><span class="ramp-chip" style="background: var(--accent-500)"></span><span class="label">500</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-600)"></span><span class="label">600</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-700)"></span><span class="label">700</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-800)"></span><span class="label">800</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-900)"></span><span class="label">900</span></li>
+              <li><span class="ramp-chip" style="background: var(--accent-950)"></span><span class="label">950</span></li>
+            </ol>
+
+            <dl class="signal-notes">
+              <div>
+                <dt class="label">Marks</dt>
+                <dd>Primary action, active state, focus ring, selection, one key data point, the brand mark.</dd>
+              </div>
+              <div>
+                <dt class="label">Never</dt>
+                <dd>Decoration, static headings, gradients, multiple accents in one view, status, or white text on signal.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Status -->
+        <div class="sub-block">
+          <div class="swatch-head">
+            <h3 class="subhead">Status — only when clarity demands it</h3>
+            <p class="label">Glyph + label + words · never color alone</p>
+          </div>
+          <div class="status-grid">
+            <article class="status-card status-success">
+              <div class="status-head">
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg>
+                <span class="label">Success</span>
+              </div>
+              <p class="status-text">Changes saved.</p>
+              <p class="status-tokens"><code>--success</code> <span data-color="--success">#6cd092</span> · <code>--success-subtle</code> <span data-color="--success-subtle">#0b2516</span></p>
+            </article>
+            <article class="status-card status-warning">
+              <div class="status-head">
+                <svg viewBox="0 0 14 12" width="14" height="12" aria-hidden="true" focusable="false"><path d="M7 0 14 12H0Z" fill="currentColor"/></svg>
+                <span class="label">Warning</span>
+              </div>
+              <p class="status-text">Usage is at 82% of the monthly limit.</p>
+              <p class="status-tokens"><code>--warning</code> <span data-color="--warning">#e6bf5d</span> · <code>--warning-subtle</code> <span data-color="--warning-subtle">#2a2009</span></p>
+            </article>
+            <article class="status-card status-danger">
+              <div class="status-head">
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><rect width="12" height="12" fill="currentColor"/></svg>
+                <span class="label">Danger</span>
+              </div>
+              <p class="status-text">Could not save changes. Check your connection and try again.</p>
+              <p class="status-tokens"><code>--danger</code> <span data-color="--danger">#fd7273</span> · <code>--danger-subtle</code> <span data-color="--danger-subtle">#351313</span></p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Contrast -->
+        <div class="sub-block">
+          <div class="swatch-head">
+            <h3 class="subhead">Contrast — measured live</h3>
+            <p class="label">WCAG 2.x · recomputed per mode</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="contrast-table" role="table" aria-label="Contrast pairs, measured per mode">
+              <thead>
+                <tr role="row">
+                  <th scope="col" role="columnheader">Pair</th>
+                  <th scope="col" role="columnheader" class="col-num">Ratio</th>
+                  <th scope="col" role="columnheader">Level</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr role="row" data-fg="--fg" data-bg="--bg">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>17.91</td>
+                  <td role="cell" data-level>AAA</td>
+                </tr>
+                <tr role="row" data-fg="--fg-muted" data-bg="--bg">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>7.46</td>
+                  <td role="cell" data-level>AAA</td>
+                </tr>
+                <tr role="row" data-fg="--fg-subtle" data-bg="--bg">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-subtle</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>4.75</td>
+                  <td role="cell" data-level>AA</td>
+                </tr>
+                <tr role="row" data-fg="--accent-fg" data-bg="--accent">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--accent</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>5.95</td>
+                  <td role="cell" data-level>AA</td>
+                </tr>
+                <tr role="row" data-fg="--accent-text" data-bg="--bg">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-text</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>8.05</td>
+                  <td role="cell" data-level>AAA</td>
+                </tr>
+                <tr role="row" data-fg="--success" data-bg="--success-subtle">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--success</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--success-subtle</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>8.58</td>
+                  <td role="cell" data-level>AAA</td>
+                </tr>
+                <tr role="row" data-fg="--warning" data-bg="--warning-subtle">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--warning</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--warning-subtle</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>9.15</td>
+                  <td role="cell" data-level>AAA</td>
+                </tr>
+                <tr role="row" data-fg="--danger" data-bg="--danger-subtle">
+                  <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--danger</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--danger-subtle</code></span></td>
+                  <td role="cell" class="col-num" data-ratio>6.25</td>
+                  <td role="cell" data-level>AA</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================== 03 TYPOGRAPHY -->
+      <section class="section" id="typography" aria-labelledby="typography-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">03 / Typography</span>
+          </p>
+          <h2 class="section-title" id="typography-title">Bold, simple type. Two voices.</h2>
+          <p class="section-intro">Geist and Geist Mono are the interface voice. Newsreader joins Geist Mono for the editorial voice — essays, quotes, long-form. Same grid, same air, different register.</p>
+        </header>
+
+        <div class="type-specimens">
+          <div class="type-specimen">
+            <div class="specimen-meta">
+              <span class="label">Sans — Interface voice</span>
+              <span class="label">Geist · 400–700</span>
+            </div>
+            <p class="specimen-word specimen-sans" aria-hidden="true">Geist</p>
+          </div>
+          <div class="type-specimen">
+            <div class="specimen-meta">
+              <span class="label">Serif — Editorial voice</span>
+              <span class="label">Newsreader · 300 / 420 · Italic</span>
+            </div>
+            <p class="specimen-word specimen-serif" aria-hidden="true">Newsreader</p>
+          </div>
+          <div class="type-specimen type-specimen-mono">
+            <div class="specimen-meta">
+              <span class="label">Mono — Labels, metadata, code</span>
+              <span class="label">Geist Mono · 400–500</span>
+            </div>
+            <p class="specimen-mono-line" aria-hidden="true">01 / INDEX — Aa Bb Cc 0123456789 — var(--token) — 220ms →</p>
+          </div>
+        </div>
+
+        <div class="voices-grid">
+          <article class="voice-card">
+            <p class="label">Interface voice</p>
+            <h3 class="voice-heading">Order and signal.</h3>
+            <p class="voice-body">Bold, plain grotesk for hierarchy. Mono for the machinery around it: labels, counters, timestamps, versions. Everything in product UI speaks this voice — no serif in buttons, inputs, tables or navigation.</p>
+            <p class="voice-tags"><code>--font-sans</code><code>--font-mono</code></p>
+          </article>
+          <article class="voice-card">
+            <p class="label">Editorial voice</p>
+            <p class="voice-serif-display">A slower, considered register.</p>
+            <p class="voice-serif-body">For essays, long-form, pull quotes and manifesto lines — moments that should feel written rather than shipped. Newsreader carries the sentence; Geist Mono carries the label. Pair them; never mix the serif into dense UI.</p>
+            <p class="voice-tags"><code>--font-serif</code><code>--font-mono</code></p>
+          </article>
+        </div>
+
+        <div class="scale-table" role="table" aria-label="Type scale">
+          <div class="scale-row scale-row-head" role="row">
+            <div class="scale-meta" role="columnheader"><span class="label">Token</span></div>
+            <div class="scale-specimen" role="columnheader"><span class="label">Specimen</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-display</code>
+              <span class="scale-spec">fluid · 600 · 0.92 · −0.04em</span>
+              <span class="scale-use">Poster statement — one per page</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-display">Raster</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-4xl</code>
+              <span class="scale-spec">3.5rem / 56px · 600 · 1.0</span>
+              <span class="scale-use">Page title</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-4xl">Structure</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-3xl</code>
+              <span class="scale-spec">2.5rem / 40px · 600 · 1.1</span>
+              <span class="scale-use">Section heading</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-3xl">Order and signal</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-2xl</code>
+              <span class="scale-spec">2rem / 32px · 600 · 1.15</span>
+              <span class="scale-use">Subsection / serif display</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-2xl">Whitespace</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-xl</code>
+              <span class="scale-spec">1.5rem / 24px · 500 · 1.25</span>
+              <span class="scale-use">Subheading, pull quote</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-xl">Bold, simple type</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-lg</code>
+              <span class="scale-spec">1.25rem / 20px · 400 · 1.45</span>
+              <span class="scale-use">Lead paragraph</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-lg">The quiet grid aligns what matters.</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-base</code>
+              <span class="scale-spec">1rem / 16px · 400 · 1.55</span>
+              <span class="scale-use">Body, UI default</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-base">The quick brown fox jumps over the lazy dog.</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-sm</code>
+              <span class="scale-spec">0.875rem / 14px · 400–500</span>
+              <span class="scale-use">Secondary UI, buttons, inputs</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-sm">Secondary text and controls.</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-xs</code>
+              <span class="scale-spec">0.75rem / 12px · mono · 0.08em</span>
+              <span class="scale-use">Index labels, metadata</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-xs">Index label — 04 / Motion</span></div>
+          </div>
+          <div class="scale-row" role="row">
+            <div class="scale-meta" role="cell">
+              <code>--text-2xs</code>
+              <span class="scale-spec">0.6875rem / 11px · mono · 0.08em</span>
+              <span class="scale-use">Smallest mono label only</span>
+            </div>
+            <div class="scale-specimen" role="cell"><span class="t-2xs">Smallest mono label</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================== 04 GRID & SPACE -->
+      <section class="section" id="grid" aria-labelledby="grid-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">04 / Grid &amp; Space</span>
+          </p>
+          <h2 class="section-title" id="grid-title">The grid aligns. Space explains.</h2>
+          <p class="section-intro">Twelve columns, fluid gutters, generous margins. The grid orders and aligns; whitespace separates and groups. Reveal the columns only when you want to inspect them.</p>
+        </header>
+
+        <div class="grid-toolbar">
+          <p class="label">12 columns · gutter clamp(16–24px) · margin clamp(20–64px)</p>
+          <button class="control" type="button" data-toggle-grid aria-pressed="false">
+            <span class="control-dot" aria-hidden="true"></span>Show grid overlay
+          </button>
+        </div>
+
+        <div class="grid-demo" aria-hidden="true">
+          <div class="grid-demo-cols">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="grid-demo-labels">
+            <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+            <span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="swatch-head">
+            <h3 class="subhead">Spans are decisions</h3>
+            <p class="label">8 / 4 · 7 / 5 · 4 / 4 / 4 · 3 · 6 with air</p>
+          </div>
+          <div class="span-demo" aria-hidden="true">
+            <div class="span-block span-7 span-ink">
+              <span class="label">A — 7 cols · statement</span>
+              <span class="span-title">Quiet grid.</span>
+            </div>
+            <div class="span-block span-5 span-surface">
+              <span class="label">B — 5 cols · support</span>
+              <span class="span-text">Structure first. Whitespace does the separating.</span>
+            </div>
+            <div class="span-block span-4 span-outline">
+              <span class="label">01</span>
+              <span class="span-num">01</span>
+            </div>
+            <div class="span-block span-4 span-signal">
+              <span class="label">Signal — 4 cols</span>
+              <span class="span-text">The one thing that matters now.</span>
+            </div>
+            <div class="span-block span-4 span-surface">
+              <span class="label">02</span>
+              <span class="span-num">02</span>
+            </div>
+            <div class="span-block span-3 span-subtle">
+              <span class="label">3 cols</span>
+              <span class="span-text">Order.</span>
+            </div>
+            <div class="span-block span-6-start span-surface">
+              <span class="label">6 cols · starts column 5</span>
+              <span class="span-serif">Whitespace is structure.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="swatch-head">
+            <h3 class="subhead">Space scale</h3>
+            <p class="label">4px base · smallest step that groups clearly</p>
+          </div>
+          <div class="space-scale">
+            <div class="space-row"><span class="space-meta"><code>--space-1</code><span>4px</span></span><span class="space-bar" style="width: var(--space-1)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-2</code><span>8px</span></span><span class="space-bar" style="width: var(--space-2)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-3</code><span>12px</span></span><span class="space-bar" style="width: var(--space-3)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-4</code><span>16px</span></span><span class="space-bar" style="width: var(--space-4)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-5</code><span>24px</span></span><span class="space-bar" style="width: var(--space-5)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-6</code><span>32px</span></span><span class="space-bar" style="width: var(--space-6)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-7</code><span>48px</span></span><span class="space-bar" style="width: var(--space-7)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-8</code><span>64px</span></span><span class="space-bar" style="width: var(--space-8)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-9</code><span>96px</span></span><span class="space-bar" style="width: var(--space-9)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-10</code><span>128px</span></span><span class="space-bar" style="width: var(--space-10)"></span></div>
+            <div class="space-row"><span class="space-meta"><code>--space-11</code><span>192px</span></span><span class="space-bar" style="width: var(--space-11)"></span></div>
+          </div>
+        </div>
+
+        <div class="sub-block">
+          <div class="swatch-head">
+            <h3 class="subhead">Edges, rules, no effects</h3>
+            <p class="label">Square corners · circles as marks · no shadows</p>
+          </div>
+          <div class="shape-grid">
+            <article class="shape-card">
+              <div class="shape-stage"><span class="shape-square" aria-hidden="true"></span></div>
+              <span class="shape-name">Square corners</span>
+              <span class="shape-token"><code>--radius-none</code> · 0px</span>
+            </article>
+            <article class="shape-card">
+              <div class="shape-stage"><span class="shape-circle" aria-hidden="true"></span></div>
+              <span class="shape-name">Circles as marks</span>
+              <span class="shape-token"><code>--radius-full</code> · dots only</span>
+            </article>
+            <article class="shape-card">
+              <div class="shape-stage"><span class="shape-hairline" aria-hidden="true"></span></div>
+              <span class="shape-name">Hairline</span>
+              <span class="shape-token"><code>--stroke-hairline</code> · 1px</span>
+            </article>
+            <article class="shape-card">
+              <div class="shape-stage"><span class="shape-rule" aria-hidden="true"></span></div>
+              <span class="shape-name">Strong rule</span>
+              <span class="shape-token"><code>--stroke-strong</code> · 2px</span>
+            </article>
+          </div>
+          <p class="note-line">No shadows, no elevation, no gradients. Depth is value layering — <code>--bg</code> → <code>--bg-subtle</code> → <code>--surface</code> → <code>--surface-raised</code> — plus a strong line and a scrim, or a full <strong>inversion</strong>.</p>
+        </div>
+      </section>
+
+      <!-- ========================================================== 05 MOTION -->
+      <section class="section" id="motion" aria-labelledby="motion-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">05 / Motion</span>
+          </p>
+          <h2 class="section-title" id="motion-title">Fast, precise, quiet.</h2>
+          <p class="section-intro">Motion confirms a state change or explains where something came from. Two signature moves, nothing decorative, nothing longer than 480ms — and everything instant under reduced motion.</p>
+        </header>
+
+        <div class="demo-grid">
+          <article class="demo" data-demo="rule">
+            <header class="demo-head">
+              <span class="label">01 / Rule draw</span>
+              <span class="label">220ms · ease-out</span>
+            </header>
+            <div class="demo-stage demo-stage-rule">
+              <div class="demo-rule">
+                <span class="demo-rule-line"></span>
+              </div>
+              <span class="demo-caption">Section openers, nav underlines, progress.</span>
+            </div>
+            <p class="demo-desc">A rule draws left to right along the grid. Hover the specimen or replay it.</p>
+            <button class="demo-replay" type="button" data-replay aria-label="Replay rule draw">
+              <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+              Replay
+            </button>
+          </article>
+
+          <article class="demo" data-demo="block">
+            <header class="demo-head">
+              <span class="label">02 / Block reveal</span>
+              <span class="label">480ms · ease-out</span>
+            </header>
+            <div class="demo-stage">
+              <div class="demo-block">
+                <span class="label">Block reveal</span>
+                <span class="demo-block-line">Revealed in place.</span>
+              </div>
+            </div>
+            <p class="demo-desc">A block unveils by clipping upward — no scale, no fade, no slide. For display lines, panels, dialogs.</p>
+            <button class="demo-replay" type="button" data-replay aria-label="Replay block reveal">
+              <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+              Replay
+            </button>
+          </article>
+
+          <article class="demo" data-demo="invert">
+            <header class="demo-head">
+              <span class="label">03 / Inversion</span>
+              <span class="label">140ms · state</span>
+            </header>
+            <div class="demo-stage demo-stage-invert">
+              <button class="btn btn-default" type="button" data-invert>Hover to invert</button>
+              <span class="demo-caption">A Default button on hover.</span>
+            </div>
+            <p class="demo-desc">Hover swaps background and text instantly. The system's only depth effect is a full value flip.</p>
+            <button class="demo-replay" type="button" data-replay aria-label="Replay inversion">
+              <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+              Replay
+            </button>
+          </article>
+        </div>
+
+        <div class="motion-reference">
+          <div class="motion-durations">
+            <div class="swatch-head">
+              <h3 class="subhead">Durations</h3>
+              <p class="label">Nothing exceeds 480ms</p>
+            </div>
+            <div class="duration-list">
+              <div class="duration-row">
+                <code>--duration-instant</code><span class="duration-val">90ms</span><span class="duration-use">Press, inversion, active</span>
+              </div>
+              <div class="duration-row">
+                <code>--duration-fast</code><span class="duration-val">140ms</span><span class="duration-use">Hover, border, color, exits</span>
+              </div>
+              <div class="duration-row">
+                <code>--duration-base</code><span class="duration-val">220ms</span><span class="duration-use">Rule draw, small transitions</span>
+              </div>
+              <div class="duration-row">
+                <code>--duration-slow</code><span class="duration-val">320ms</span><span class="duration-use">Small block reveals, overlays</span>
+              </div>
+              <div class="duration-row">
+                <code>--duration-deliberate</code><span class="duration-val">480ms</span><span class="duration-use">Large reveals — used sparingly</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="motion-easings">
+            <div class="swatch-head">
+              <h3 class="subhead">Easings</h3>
+              <p class="label">Crisp settle, no bounce</p>
+            </div>
+            <div class="easing-grid">
+              <article class="easing-card">
+                <svg class="easing-curve is-accent" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 C 16 0, 30 0, 100 0" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                <span class="easing-name">ease-out · signature</span>
+                <code>cubic-bezier(0.16, 1, 0.3, 1)</code>
+              </article>
+              <article class="easing-card">
+                <svg class="easing-curve" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 C 65 60, 35 0, 100 0" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                <span class="easing-name">ease-in-out</span>
+                <code>cubic-bezier(0.65, 0, 0.35, 1)</code>
+              </article>
+              <article class="easing-card">
+                <svg class="easing-curve" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 C 50 60, 75 60, 100 0" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                <span class="easing-name">ease-in · exits</span>
+                <code>cubic-bezier(0.5, 0, 0.75, 0)</code>
+              </article>
+              <article class="easing-card">
+                <svg class="easing-curve" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 60 L100 0" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+                <span class="easing-name">linear</span>
+                <code>linear</code>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="label note-label">Reduced motion · required</span>
+          <p class="note-text">Under <code>prefers-reduced-motion: reduce</code>, every reveal and transition becomes instant. State changes still happen — background, color, border and content update immediately. No exceptions.</p>
+        </div>
+      </section>
+
+      <!-- ===================================================== 06 INTERACTION -->
+      <section class="section" id="interaction" aria-labelledby="interaction-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">06 / Interaction</span>
+          </p>
+          <h2 class="section-title" id="interaction-title">Specimens, not components.</h2>
+          <p class="section-intro">How the language behaves under the hand. Hover, tab and click these — then implement them in your own stack using the same states and tokens.</p>
+        </header>
+
+        <div class="specimen-panel">
+          <div class="specimen-controls">
+            <p class="label">Buttons — one state each</p>
+            <div class="button-row">
+              <button class="btn btn-signal" type="button">Start a project</button>
+              <button class="btn btn-default" type="button">View details</button>
+              <button class="btn btn-ghost" type="button">Dismiss</button>
+              <button class="btn btn-default" type="button" disabled>Unavailable</button>
+            </div>
+
+            <div class="form-specimen">
+              <p class="label">Inputs</p>
+              <div class="field">
+                <label class="field-label" for="demo-email">Email address</label>
+                <input class="input" id="demo-email" name="demo-email" type="email" autocomplete="off" placeholder="name@company.com" aria-describedby="demo-email-help">
+                <p class="field-help" id="demo-email-help">We only use this for project updates.</p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="demo-slug">Workspace slug</label>
+                <input class="input is-invalid" id="demo-slug" name="demo-slug" type="text" value="my workspace!" autocomplete="off" aria-invalid="true" aria-describedby="demo-slug-error">
+                <p class="field-error" id="demo-slug-error">
+                  <svg viewBox="0 0 12 12" width="9" height="9" aria-hidden="true" focusable="false"><rect width="12" height="12" fill="currentColor"/></svg>
+                  Use lowercase letters and hyphens only.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="specimen-rules">
+            <p class="label">Rules</p>
+            <ol class="rule-list">
+              <li><span class="rule-num label">01</span><span><strong>Five states first.</strong> Default, hover, active, focus-visible, disabled — defined before anything ships.</span></li>
+              <li><span class="rule-num label">02</span><span><strong>Focus is an outline.</strong> <code>2px solid var(--focus)</code>, offset 2px, instant, never removed.</span></li>
+              <li><span class="rule-num label">03</span><span><strong>44px targets.</strong> Never shrink a control below <code>--control-height</code>; keep 8px between targets.</span></li>
+              <li><span class="rule-num label">04</span><span><strong>One Signal button.</strong> If two actions compete for it, one becomes a Default button.</span></li>
+              <li><span class="rule-num label">05</span><span><strong>Press is 1px.</strong> <code>translateY(1px)</code> plus <code>--opacity-active</code>. No scale, no spring.</span></li>
+              <li><span class="rule-num label">06</span><span><strong>Errors are actionable.</strong> Border, glyph, label and a sentence that says what to do next.</span></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== 07 VOICE -->
+      <section class="section" id="voice" aria-labelledby="voice-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">07 / Voice</span>
+          </p>
+          <h2 class="section-title" id="voice-title">Say it plainly. Use the same words.</h2>
+          <p class="section-intro">Copy sounds the way the interface looks: plain, exact, quiet, sentence case. And people and AI describe the design with one shared vocabulary.</p>
+        </header>
+
+        <div class="voice-layout">
+          <div class="say-plainly">
+            <h3 class="subhead">Say it plainly</h3>
+            <div class="say-list">
+              <div class="say-pair">
+                <p class="say-do"><span class="label">Do</span><span>Save changes</span></p>
+                <p class="say-dont"><span class="label">Don't</span><span>Submit</span></p>
+              </div>
+              <div class="say-pair">
+                <p class="say-do"><span class="label">Do</span><span>No projects yet. Create your first project to get started.</span></p>
+                <p class="say-dont"><span class="label">Don't</span><span>Oops! Looks like there's nothing here :(</span></p>
+              </div>
+              <div class="say-pair">
+                <p class="say-do"><span class="label">Do</span><span>Card expired. Enter a new card to continue.</span></p>
+                <p class="say-dont"><span class="label">Don't</span><span>Something went wrong.</span></p>
+              </div>
+              <div class="say-pair">
+                <p class="say-do"><span class="label">Do</span><span>Delete 3 files — this cannot be undone.</span></p>
+                <p class="say-dont"><span class="label">Don't</span><span>Are you sure you want to proceed?</span></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="vocab">
+            <h3 class="subhead">The same words</h3>
+            <dl class="vocab-grid">
+              <div><dt>Signal</dt><dd>The one accent — marks the single most important action or state in a view.</dd></div>
+              <div><dt>Quiet grid</dt><dd>The 12-column structure that aligns and orders without showing itself.</dd></div>
+              <div><dt>Hairline</dt><dd>1px line for quiet separation.</dd></div>
+              <div><dt>Block</dt><dd>A solid rectangular region used to structure or punctuate a layout.</dd></div>
+              <div><dt>Inverse block</dt><dd>A block that flips the mode's contrast — paper on ink, ink on paper.</dd></div>
+              <div><dt>Index label</dt><dd>Mono, uppercase, tracked, numbered metadata: <code>04 / MOTION</code>.</dd></div>
+              <div><dt>Rule draw</dt><dd>Signature move: a rule reveals left to right along the grid.</dd></div>
+              <div><dt>Block reveal</dt><dd>Signature move: a block unveils in place by clipping upward.</dd></div>
+              <div><dt>Inversion</dt><dd>Swapping background and foreground — hover or emphasis. The only depth effect.</dd></div>
+              <div><dt>Specimen</dt><dd>A demonstration of the language's behavior; not a component to import.</dd></div>
+              <div><dt>Token</dt><dd>Named value. Semantic tokens carry roles and are the only ones product code uses.</dd></div>
+              <div><dt>ADR</dt><dd>A short decision record: context, decision, consequences, open questions.</dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================== 08 DRAFT -->
+      <section class="section" id="draft" aria-labelledby="draft-title">
+        <header class="section-head">
+          <p class="section-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">08 / Working Draft</span>
+          </p>
+          <h2 class="section-title" id="draft-title">Built to change.</h2>
+          <p class="section-intro">This is v0.1 — a foundation, not a finished system. Three layers keep people and AI aligned, and nine questions stay deliberately open.</p>
+        </header>
+
+        <div class="use-grid">
+          <article class="use-card">
+            <span class="label">AGENTS.md</span>
+            <h3 class="use-title">The AI contract</h3>
+            <p class="use-text">Normative rules for agents and humans: read order, hard rules, playbooks and a definition of done. If a rule is impossible, propose an ADR — never silently deviate.</p>
+            <pre class="code-block"><code>Never introduce a raw
+value. Use semantic
+tokens.</code></pre>
+          </article>
+          <article class="use-card">
+            <span class="label">tokens/</span>
+            <h3 class="use-title">Values that travel</h3>
+            <p class="use-text">JSON source for primitives and both modes, mirrored by a hand-synced CSS file. Framework-neutral, zero build. Product code consumes semantic tokens only.</p>
+            <pre class="code-block"><code>--accent: #f75800;
+--duration-fast: 140ms;
+--radius-none: 0px;</code></pre>
+          </article>
+          <article class="use-card">
+            <span class="label">docs/decisions/</span>
+            <h3 class="use-title">Decisions on record</h3>
+            <p class="use-text">Short ADRs capture what was decided and why, and what stays open. Docs, tokens and this site move together in one change.</p>
+            <pre class="code-block"><code>0001-foundation.md
+Status: provisional
+9 open questions</code></pre>
+          </article>
+        </div>
+
+        <div class="open-questions">
+          <div class="swatch-head">
+            <h3 class="subhead">Open questions</h3>
+            <p class="label">Open — not finalized yet</p>
+          </div>
+          <ul class="open-list">
+            <li><span class="open-letter label">A</span><span class="open-q">Final name and brand mark</span><span class="open-note">“Raster” is a codename. Mark direction: geometric grid with one signal square.</span></li>
+            <li><span class="open-letter label">B</span><span class="open-q">Accent hue</span><span class="open-note">#f75800 is a proposal, isolated in accent-500 and the mode mappings — easy to swap after real use.</span></li>
+            <li><span class="open-letter label">C</span><span class="open-q">Build step</span><span class="open-note">Generate CSS from JSON? Validate token sync in CI? Stay hand-maintained?</span></li>
+            <li><span class="open-letter label">D</span><span class="open-q">Stack adapters</span><span class="open-note">Tailwind v4 theme, React primitives, Figma variables — which, when, and where do they live?</span></li>
+            <li><span class="open-letter label">E</span><span class="open-q">Icon language</span><span class="open-note">Line icons at 1.5–2px stroke? Which base set? Custom geometric glyphs?</span></li>
+            <li><span class="open-letter label">F</span><span class="open-q">Data visualization</span><span class="open-note">Monochrome series plus one accent series — chart primitives, tables, sparklines?</span></li>
+            <li><span class="open-letter label">G</span><span class="open-q">Imagery</span><span class="open-note">Illustration and photography rules; is there a duotone or halftone treatment?</span></li>
+            <li><span class="open-letter label">H</span><span class="open-q">Pattern documentation scope</span><span class="open-note">How much pattern guidance (dialogs, tables, toasts) belongs here versus in consuming projects?</span></li>
+            <li><span class="open-letter label">I</span><span class="open-q">Light-mode status tuning</span><span class="open-note">Validate status subtle pairs in real screens; current values pass AA on subtle surfaces.</span></li>
+          </ul>
+        </div>
+
+        <footer class="footer">
+          <div class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false">
+              <rect width="8" height="8" fill="currentColor"/>
+              <rect x="10" width="8" height="8" fill="currentColor"/>
+              <rect y="10" width="8" height="8" fill="currentColor"/>
+              <rect x="10" y="10" width="8" height="8" fill="var(--accent)"/>
+            </svg>
+            <span class="footer-word">Raster</span>
+            <span class="footer-serif">A quiet grid. One signal.</span>
+          </div>
+          <div class="footer-meta">
+            <span class="label">v0.1 · Foundation</span>
+            <span class="label">Dark first · Quiet grid · One signal</span>
+            <span class="label">Built to change</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="site.js"></script>
+</body>
+</html>

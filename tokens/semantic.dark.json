@@ -1,0 +1,33 @@
+{
+  "$description": "Raster — semantic tokens, dark mode (default). Product code consumes only these names (via tokens.css), never primitives directly.",
+  "color": {
+    "$type": "color",
+    "bg": { "$value": "{color.neutral.950}", "$description": "Canvas" },
+    "bg-subtle": { "$value": "{color.neutral.925}", "$description": "Secondary canvas, code blocks, inset bands" },
+    "surface": { "$value": "{color.neutral.900}", "$description": "Cards and panels resting on the canvas" },
+    "surface-raised": { "$value": "{color.neutral.850}", "$description": "Overlays, menus, popovers" },
+    "fg": { "$value": "{color.neutral.50}" },
+    "fg-muted": { "$value": "{color.neutral.400}" },
+    "fg-subtle": { "$value": "{color.neutral.500}" },
+    "fg-on-accent": { "$value": "{color.neutral.950}", "$description": "Ink on signal — never white" },
+    "inverse-bg": { "$value": "{color.neutral.50}" },
+    "inverse-fg": { "$value": "{color.neutral.950}" },
+    "line": { "$value": "rgba(246, 244, 241, 0.12)", "$description": "Hairline" },
+    "line-strong": { "$value": "rgba(246, 244, 241, 0.26)", "$description": "Input borders, emphasized dividers" },
+    "accent": { "$value": "{color.accent.500}" },
+    "accent-hover": { "$value": "{color.accent.400}" },
+    "accent-text": { "$value": "{color.accent.400}", "$description": "Readable accent for text/icons on canvas" },
+    "accent-subtle": { "$value": "{color.accent.950}" },
+    "accent-fg": { "$value": "{color.neutral.950}", "$description": "Text on accent" },
+    "success": { "$value": "#6cd092" },
+    "success-subtle": { "$value": "#0b2516" },
+    "warning": { "$value": "#e6bf5d" },
+    "warning-subtle": { "$value": "#2a2009" },
+    "danger": { "$value": "#fd7273" },
+    "danger-subtle": { "$value": "#351313" },
+    "focus": { "$value": "{color.accent.400}" },
+    "scrim": { "$value": "rgba(0, 0, 0, 0.62)" },
+    "selection-bg": { "$value": "{color.accent.500}" },
+    "selection-fg": { "$value": "{color.neutral.950}" }
+  }
+}

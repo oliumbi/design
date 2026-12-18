@@ -1,0 +1,95 @@
+# Interaction
+
+Raster is not a component library, but it does prescribe how interactive elements behave. These rules are the contract any component implementation should satisfy in any stack.
+
+- Live specimens: reference site → **06 / Interaction**
+
+## States come first
+
+Every interactive element must define all five states before it is considered done:
+
+| State | Visual behavior | Motion |
+|---|---|---|
+| **Default** | Resting appearance from semantic tokens | — |
+| **Hover** | Inversion, one token step, or underline thickens | `--duration-fast` (140ms) |
+| **Active (pressed)** | `translateY(1px)` + opacity `--opacity-active` (0.85) | `--duration-instant` (90ms) |
+| **Focus-visible** | `outline: 2px solid var(--focus); outline-offset: 2px` | Instant — never animated |
+| **Disabled** | opacity `--opacity-disabled` (0.4), no hover response | — |
+
+- Focus rings use **outline**, never `box-shadow`, never `border`. They are always visible on keyboard focus. Never set `outline: none` without an equivalent replacement.
+- Hover styles never apply on touch-only devices in a way that sticks. Use `@media (hover: hover)` when a hover style is essential.
+- Disabled controls keep readable labels and use `disabled` / `aria-disabled`, not just a muted color.
+
+## Targets
+
+- Minimum interactive height: `--control-height` (44px / 2.75rem). Width follows content with at least 16px horizontal padding.
+- Minimum spacing between adjacent targets: `--space-2` (8px).
+- Never shrink a target below 44px to fit a layout — restructure the layout.
+- Hover may shift a small glyph (for example an arrow, 4px) but never the whole target.
+
+## Buttons
+
+Rectangular, radius 0, sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optional leading/trailing glyph with 8px gap. No pills, no gradients, no shadows, no uppercase labels on buttons.
+
+| Variant | Default | Hover | Use |
+|---|---|---|---|
+| **Signal** | bg `--accent`, text `--accent-fg`, border 1px `--accent` | bg `--accent-hover`, border `--accent-hover` | The single primary action in a view |
+| **Default** | transparent, text `--fg`, border 1px `--line-strong` | **Inversion:** bg `--fg`, text `--bg`, border `--fg` | Secondary actions |
+| **Ghost** | transparent, text `--fg-muted`, no border | bg `--bg-subtle`, text `--fg` | Tertiary / low-emphasis actions |
+| **Disabled** | any variant at 40% opacity | none | Unavailable action |
+
+- **One Signal button per view.** If a view seems to need two, one of them is a Default button.
+- Destructive actions are Default-style buttons with `--danger` text/border (or a danger callout confirmation) — they never use Signal.
+- Button labels are verbs + objects: "Save changes", "Create project", "Delete 3 items".
+- Icons are optional and line-based, 16px, currentColor. No icon-only buttons without an accessible name and a tooltip.
+
+## Links
+
+- Inline links: color `--accent-text`, underline with `text-decoration-thickness: 1px; text-underline-offset: 0.2em`.
+- Hover: underline thickness becomes `2px` (or a Rule draw underline for navigation lists). Color stays `--accent-text`.
+- Visited links keep the same color — state is communicated by context, not hue.
+- Navigation links are sans or mono, `--fg-muted`, hover/active `--fg`, with a **Rule draw** underline in accent for the active item.
+
+## Inputs & forms
+
+- Label **above** the field: mono, uppercase, `--text-xs`, tracked, `--fg-muted`. Placeholders are not labels.
+- Field: height 44px, background transparent or `--surface`, 1px solid `--line-strong`, radius 0, text 15–16px sans `--fg`, padding-inline 12px.
+- Hover: border `--fg-subtle`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
+- Placeholder: `--fg-subtle`. Helper text: 13–14px, `--fg-muted`, below the field.
+- Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone.
+- Every field has a visible label or an accessible name. Required/optional is stated in text, not just an asterisk.
+- Group fields with `--space-5`; group label + field + helper tightly with `--space-2`–`--space-3`.
+
+## Status callouts
+
+The only sanctioned use of status color surfaces:
+
+```
+[2px status rule]  [glyph]  MONO LABEL
+                   Sentence in --fg explaining what happened and what to do next.
+```
+
+- Background `--{status}-subtle`, left rule `2px solid var(--{status})`, glyph + label in `--{status}`, body text `--fg`.
+- Glyphs: success = circle, warning = triangle, danger = square. Always include the label ("SUCCESS", "WARNING", "ERROR").
+- Use for: form-level errors, save confirmations, limits, destructive warnings. Do not use callouts for ordinary information — plain text is enough.
+
+## Inversion blocks
+
+Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, and high-contrast moments (paper block on dark canvas, ink block on paper). Inversion is the system's only "depth" effect — embrace it.
+
+## Overlays, menus, dialogs
+
+- Panel: `--surface-raised`, `1px solid var(--line-strong)`, radius 0, **no shadow**.
+- Scrim: `--scrim`. Enter with **Block reveal** (`--duration-slow`, 320ms) from the bottom edge or the triggering edge; exit with `--duration-fast` (140ms).
+- Dialogs trap focus, close on `Escape`, restore focus to the trigger, and use `aria-modal` / proper roles. Menus support arrow keys and close on outside click.
+- Never animate the scrim with blur or a soft glow. It simply appears.
+
+## Interaction checklist
+
+- [ ] All five states defined and visibly distinct
+- [ ] Focus-visible outline shows on keyboard navigation, in both modes
+- [ ] Targets ≥ 44px, ≥ 8px apart
+- [ ] One Signal element per view
+- [ ] Labels are verbs + objects; status includes glyph + label + text
+- [ ] Motion uses duration/easing tokens; reduced motion honored
+- [ ] Works in dark and light without mode-specific hacks

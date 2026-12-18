@@ -1,0 +1,102 @@
+# Typography
+
+Type does most of the work in Raster. Three families, two voices, a small scale, and a lot of whitespace.
+
+- Tokens: [`tokens/base.json`](../../tokens/base.json) → `typography`, [`tokens/tokens.css`](../../tokens/tokens.css)
+- Fonts: [`tokens/fonts.css`](../../tokens/fonts.css), files in [`fonts/`](../../fonts/)
+- Live specimen: reference site → **03 / Typography**
+
+## Families
+
+| Family | Role | Weights | Where it lives |
+|---|---|---|---|
+| **Geist** (sans) | Interface voice — headings, UI, body | 400 · 500 · 600 · 700 | Default for everything in product UI |
+| **Geist Mono** (mono) | Labels, metadata, index numbers, code, tabular figures | 400 · 500 | Uppercase tracked labels; mono metadata lines; code |
+| **Newsreader** (serif) | Editorial voice — essays, pull quotes, long-form | 300 (display) · 420 (text) + italic | Editorial surfaces only, always near a mono label |
+
+All three are variable fonts, self-hosted, latin subset, SIL OFL 1.1. Do not add a fourth family without an ADR.
+
+## Two voices
+
+**Interface voice = Geist + Geist Mono.**
+The default. Bold, simple grotesk for hierarchy, mono for the machinery around it (labels, counters, timestamps, versions). No serif here.
+
+**Editorial voice = Newsreader + Geist Mono.**
+A slower, considered register for moments that should feel written rather than shipped: an essay, a pull quote, a manifesto line, a changelog opener, a long-form reading surface. Serif carries the sentence; mono carries the label or attribution. Never put the serif in buttons, inputs, tables, navigation, or dense product chrome.
+
+Both voices obey the same grid, the same whitespace, and the same monochrome palette. The serif changes the *voice*, not the *system*.
+
+## Scale
+
+`rem` at a 16px root. Each step has one obvious job — avoid inventing sizes in between.
+
+| Token | Size | Leading | Tracking | Weight | Use |
+|---|---|---|---|---|---|
+| `--text-display` | `clamp(3.5rem, 9vw, 8.5rem)` | `--leading-display` 0.92 | `--tracking-display` −0.04em | 600 | Poster display. One per page. |
+| `--text-5xl` | 5rem (80px) | 0.95 | −0.04em | 600 | Fixed display when fluid is wrong |
+| `--text-4xl` | 3.5rem (56px) | 1.0 | −0.03em | 600 | Page title / hero secondary |
+| `--text-3xl` | 2.5rem (40px) | `--leading-tight` 1.1 | −0.02em | 600 | Section heading (h2) |
+| `--text-2xl` | 2rem (32px) | 1.15 | −0.02em | 600 | Subsection / h3, serif display accent |
+| `--text-xl` | 1.5rem (24px) | 1.25 | −0.01em | 500–600 | h4, serif pull quote small |
+| `--text-lg` | 1.25rem (20px) | 1.45 | 0 | 400 | Lead paragraph, serif text large |
+| `--text-base` | 1rem (16px) | `--leading-body` 1.55 | 0 | 400 | Body, UI defaults |
+| `--text-sm` | 0.875rem (14px) | 1.5 | 0 | 400–500 | Secondary UI, buttons, inputs, captions |
+| `--text-xs` | 0.75rem (12px) | 1.4 | 0 / `--tracking-label` | 400–500 | Mono labels, mono metadata |
+| `--text-2xs` | 0.6875rem (11px) | 1.4 | `--tracking-label` 0.08em | 500 | Smallest mono label only |
+
+## Recipes
+
+**Mono index label** — the signature metadata voice.
+```
+font-family: var(--font-mono);
+font-size: var(--text-xs);        /* 11px for dense UI (--text-2xs) */
+font-weight: var(--weight-medium);
+text-transform: uppercase;
+letter-spacing: var(--tracking-label);
+color: var(--fg-subtle);          /* or --fg-muted when it must be read */
+```
+Use `01 / COLOR` style indexes for sections and specimens. Keep labels to ≤ 3 words.
+
+**Display statement**
+```
+font-family: var(--font-sans);
+font-size: var(--text-display);
+font-weight: var(--weight-semibold);
+line-height: var(--leading-display);
+letter-spacing: var(--tracking-display);
+max-width: 14ch–20ch;             /* force deliberate line breaks */
+```
+One statement per page. Give it air (`--space-7` minimum around it). Optionally swap one phrase into Newsreader italic to introduce the editorial voice — once, not twice.
+
+**Body**
+```
+font-family: var(--font-sans);
+font-size: var(--text-base);
+line-height: var(--leading-body);
+max-width: var(--layout-measure);  /* 68ch */
+```
+Lead paragraphs: `--text-lg`, `--fg-muted`, same measure.
+
+**Editorial serif**
+```
+font-family: var(--font-serif);
+font-optical-sizing: auto;
+font-weight: var(--weight-serif-display); /* 300 for display, 420 for text */
+font-style: italic;                       /* emphasis, pull quotes */
+line-height: var(--leading-snug);         /* 1.3 display, 1.65 for reading */
+max-width: var(--layout-prose);           /* 42rem */
+```
+Pair every serif moment with a mono label or attribution. Display serif is never smaller than `--text-xl`; reading serif is never smaller than `--text-lg`.
+
+**Numbers and tabular data**
+Use `--font-mono` with `font-variant-numeric: tabular-nums` for counters, metrics, timestamps, and table columns. Right-align numeric columns.
+
+## Rules
+
+- Left-align text, always, except short standalone statements.
+- One accent phrase in serif italic per display statement, at most.
+- Uppercase only for mono labels (≤ 3 words) and single-letter glyphs. Never write sentences in caps.
+- Headings are never underlined, never colored accent, never serif in product UI.
+- Weights: sans 400 / 500 / 600 / 700; mono 400 / 500; serif 300 / 420 + italic. No 800–900 black, no synthetic bold.
+- Minimum readable size is 12px for sans body-adjacent text (11px only for mono labels). Never set paragraphs in `--fg-subtle` at 11px.
+- No text shadows, no letter-spacing on lowercase display type beyond the negative display tracking.

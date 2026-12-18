@@ -1,0 +1,53 @@
+# Voice
+
+Raster sounds the way it looks: plain, exact, quiet, and confident. Interface copy is written like a good technical editor would write it — every word earns its place.
+
+## Tone
+
+- **Plain.** Short sentences, common words, active verbs. No jargon unless the user's domain requires it.
+- **Exact.** Say what happened, what it affects, and what to do next. No vagueness, no "something went wrong".
+- **Quiet.** No exclamation marks, no emoji, no jokes, no hype words ("magical", "seamless", "revolutionary", "blazing"). Confidence is calm.
+- **Sentence case.** Everywhere: headings, buttons, labels, menu items, callouts. Uppercase is reserved for mono index labels (≤ 3 words, e.g. `WARNING`, `NEW PROJECT`, `03 / TYPOGRAPHY`).
+
+## Microcopy patterns
+
+| Situation | Pattern | Example |
+|---|---|---|
+| Button | Verb + object | "Save changes", "Create project", "Invite member" |
+| Destructive button | Verb + exact object/count | "Delete 3 files", "Remove member" |
+| Link / navigation | Noun phrase | "Billing settings", "View changelog" |
+| Title | Noun phrase, no punctuation | "Project settings", "Usage this month" |
+| Empty state | What this is + one next action | "No projects yet. Create your first project to get started." |
+| Error | What happened + next step | "Could not save changes. Check your connection and try again." |
+| Field error | What is wrong + how to fix it | "Enter a work email address, like name@company.com." |
+| Loading | Present participle + ellipsis | "Saving…", "Loading projects…" |
+| Confirmation | State the consequence, then the action | "This deletes the project and its 14 files. This cannot be undone." |
+| Success | Past tense, short | "Changes saved." |
+| Metadata / label | 1–3 words, mono uppercase | `LAST UPDATED`, `3 ITEMS`, `OPEN` |
+
+Avoid "Please", "Oops", "Whoops", "Successfully", "Are you sure?", "Submit", "OK", "Click here", "Learn more" (use the actual destination).
+
+## Do / Don't
+
+| Do | Don't |
+|---|---|
+| "Save changes" | "Submit" |
+| "No projects yet. Create your first project to get started." | "Oops! Looks like there's nothing here :(" |
+| "Card expired. Enter a new card to continue." | "Something went wrong." |
+| "Delete project" → "This deletes the project and its 14 files. This cannot be undone." | "Are you sure you want to proceed?" |
+| "Changes saved." | "Successfully saved your changes!" |
+| "3 of 10 seats used" | "You've only used 30% of your seats — nice!" |
+| `USAGE THIS MONTH` | `Usage this month` in tracked uppercase sans |
+
+## Numbers, time, units
+
+- Numbers in metadata, counters, metrics, and tables use `--font-mono` with tabular figures.
+- Write units tight in technical specs (`44px`, `220ms`, `1.5rem`) and with a space in prose for counts and durations (`3 files`, `14 days`, `2 minutes`).
+- Dates: `18 Dec 2026` in interface copy; `2026-12-18` in logs and data.
+- Percentages: `82%`. Ranges: `4–8 items` (en dash).
+
+## Writing for people and AI
+
+- Write copy that can be pasted into a prompt as a constraint: short, imperative, unambiguous.
+- Prefer the system's vocabulary ([vocabulary.md](../vocabulary.md)) when talking *about* the design: "block reveal", "signal", "hairline", "index label".
+- When a UI string carries a design decision (e.g. an error that must pair with a glyph), note it in the feature's spec or PR rather than hiding it in code.

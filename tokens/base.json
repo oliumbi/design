@@ -1,0 +1,159 @@
+{
+  "$description": "Raster — primitive tokens. Mode-independent values. DTCG-inspired (not validated against a specific draft). These are the only raw values in the system; semantic tokens and product code must reference them.",
+  "color": {
+    "$type": "color",
+    "$description": "Warm-neutral ramp (OKLCH-generated, hue ~70) + single accent root with its derivatives. Status hues live in semantic files because they are tuned per mode.",
+    "neutral": {
+      "0": { "$value": "#ffffff" },
+      "50": { "$value": "#f6f4f1", "$description": "Paper — light canvas" },
+      "100": { "$value": "#edebe7" },
+      "200": { "$value": "#dddad6" },
+      "300": { "$value": "#c4c1bd" },
+      "400": { "$value": "#a29f9b" },
+      "500": { "$value": "#807c78" },
+      "600": { "$value": "#605c58" },
+      "700": { "$value": "#484441" },
+      "800": { "$value": "#302d2b" },
+      "850": { "$value": "#232120" },
+      "900": { "$value": "#161513" },
+      "925": { "$value": "#11100f" },
+      "950": { "$value": "#0c0b0a", "$description": "Ink — dark canvas" },
+      "1000": { "$value": "#000000" }
+    },
+    "accent": {
+      "$description": "One accent. accent.500 is the root; every derivative is derived from it and nothing else introduces a second accent hue.",
+      "50": { "$value": "#fef0e9" },
+      "100": { "$value": "#ffdccb" },
+      "200": { "$value": "#fec1a5" },
+      "300": { "$value": "#ffa37a" },
+      "400": { "$value": "#ff834b" },
+      "500": { "$value": "#f75800", "$description": "Signal — accent root" },
+      "600": { "$value": "#e04b00" },
+      "700": { "$value": "#b73000" },
+      "800": { "$value": "#8c1f00" },
+      "900": { "$value": "#5b1907" },
+      "950": { "$value": "#310e05" }
+    }
+  },
+  "typography": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": { "$value": ["Geist", "Inter", "Helvetica Neue", "Helvetica", "Arial", "sans-serif"] },
+      "mono": { "$value": ["Geist Mono", "ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"] },
+      "serif": { "$value": ["Newsreader", "Iowan Old Style", "Palatino Linotype", "Palatino", "Georgia", "serif"] }
+    },
+    "size": {
+      "$type": "dimension",
+      "2xs": { "$value": "0.6875rem", "$description": "11px — mono labels only" },
+      "xs": { "$value": "0.75rem", "$description": "12px — labels, captions" },
+      "sm": { "$value": "0.875rem", "$description": "14px — secondary UI, buttons" },
+      "base": { "$value": "1rem", "$description": "16px — body" },
+      "lg": { "$value": "1.25rem", "$description": "20px — lead paragraph" },
+      "xl": { "$value": "1.5rem", "$description": "24px — h4 / serif lead" },
+      "2xl": { "$value": "2rem", "$description": "32px — h3" },
+      "3xl": { "$value": "2.5rem", "$description": "40px — h2" },
+      "4xl": { "$value": "3.5rem", "$description": "56px — h1" },
+      "5xl": { "$value": "5rem", "$description": "80px — display, fixed" },
+      "display": { "$value": "clamp(3.5rem, 9vw, 8.5rem)", "$description": "Fluid poster display — one per page" }
+    },
+    "leading": {
+      "$type": "number",
+      "display": { "$value": 0.92 },
+      "tight": { "$value": 1.1 },
+      "snug": { "$value": 1.3 },
+      "body": { "$value": 1.55 },
+      "relaxed": { "$value": 1.65, "$description": "Serif reading contexts" }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "display": { "$value": "-0.04em" },
+      "tight": { "$value": "-0.015em" },
+      "normal": { "$value": "0em" },
+      "label": { "$value": "0.08em", "$description": "Uppercase mono labels" }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 },
+      "serifDisplay": { "$value": 300, "$description": "Newsreader only, large sizes" },
+      "serifText": { "$value": 420, "$description": "Newsreader body/prose" }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "4px base. Use the smallest step that creates clear grouping, then stop.",
+    "1": { "$value": "0.25rem" },
+    "2": { "$value": "0.5rem" },
+    "3": { "$value": "0.75rem" },
+    "4": { "$value": "1rem" },
+    "5": { "$value": "1.5rem" },
+    "6": { "$value": "2rem" },
+    "7": { "$value": "3rem" },
+    "8": { "$value": "4rem" },
+    "9": { "$value": "6rem" },
+    "10": { "$value": "8rem" },
+    "11": { "$value": "12rem" },
+    "section": { "$value": "clamp(6rem, 11vw, 11rem)", "$description": "Vertical rhythm between major page sections" }
+  },
+  "layout": {
+    "max": { "$type": "dimension", "$value": "90rem", "$description": "1440px page frame" },
+    "prose": { "$type": "dimension", "$value": "42rem", "$description": "~68ch reading column" },
+    "measure": { "$type": "dimension", "$value": "68ch" },
+    "gridColumns": { "$type": "number", "$value": 12 },
+    "gridGutter": { "$type": "dimension", "$value": "clamp(1rem, 1.8vw, 1.5rem)" },
+    "gridMargin": { "$type": "dimension", "$value": "clamp(1.25rem, 4vw, 4rem)" },
+    "controlHeight": { "$type": "dimension", "$value": "2.75rem", "$description": "44px minimum target for interactive controls" },
+    "breakpoints": {
+      "$description": "Media-query thresholds. CSS custom properties cannot be used inside @media, so these are documented here and in docs/foundations/grid-and-space.md.",
+      "sm": { "$value": "40rem", "$description": "640px" },
+      "md": { "$value": "60rem", "$description": "960px" },
+      "lg": { "$value": "80rem", "$description": "1280px" }
+    }
+  },
+  "shape": {
+    "stroke": {
+      "$type": "dimension",
+      "hairline": { "$value": "1px" },
+      "strong": { "$value": "2px" },
+      "heavy": { "$value": "4px" }
+    },
+    "radius": {
+      "$type": "dimension",
+      "none": { "$value": "0px", "$description": "Default and only rectangular radius" },
+      "full": { "$value": "9999px", "$description": "Circles only: dots, indicators, geometric marks" }
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": { "$value": "90ms", "$description": "Press feedback, inversions" },
+      "fast": { "$value": "140ms", "$description": "Hover, border and color changes" },
+      "base": { "$value": "220ms", "$description": "Rule draw, small state transitions" },
+      "slow": { "$value": "320ms", "$description": "Small block reveals, overlays" },
+      "deliberate": { "$value": "480ms", "$description": "Large block reveals, hero moments — used sparingly" }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "out": { "$value": [0.16, 1, 0.3, 1], "$description": "Signature settle — fast start, soft landing" },
+      "inOut": { "$value": [0.65, 0, 0.35, 1] },
+      "in": { "$value": [0.5, 0, 0.75, 0] },
+      "linear": { "$value": [0, 0, 1, 1] }
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": { "$value": 0.4 },
+    "active": { "$value": 0.85 }
+  },
+  "z": {
+    "$type": "number",
+    "base": { "$value": 0 },
+    "sticky": { "$value": 100 },
+    "overlay": { "$value": 200 },
+    "modal": { "$value": 300 },
+    "toast": { "$value": 400 },
+    "tooltip": { "$value": 500 }
+  }
+}

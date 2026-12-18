@@ -1,0 +1,13 @@
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Node / tooling (only if tooling is added later)
+node_modules/
+*.log
+
+# Local env
+.env
+.env.*

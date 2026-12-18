@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Raster — Design Tokens (CSS custom properties)
+   --------------------------------------------------------------------------
+   Hand-maintained mirror of tokens/base.json + semantic.dark/light.json.
+   If you change a value here, change it there too (until a build step exists).
+
+   Usage:
+     <link rel="stylesheet" href="tokens/fonts.css">
+     <link rel="stylesheet" href="tokens/tokens.css">
+
+   Dark is the default. Light is opt-in:
+     <html data-theme="light">
+
+   Consume semantic tokens only (--bg, --fg, --accent, ...).
+   Never reference primitives (--neutral-*, --accent-500) in product code.
+   ========================================================================== */
+
+/* ---------- Primitives · color ------------------------------------------- */
+:root {
+  --neutral-0: #ffffff;
+  --neutral-50: #f6f4f1;
+  --neutral-100: #edebe7;
+  --neutral-200: #dddad6;
+  --neutral-300: #c4c1bd;
+  --neutral-400: #a29f9b;
+  --neutral-500: #807c78;
+  --neutral-600: #605c58;
+  --neutral-700: #484441;
+  --neutral-800: #302d2b;
+  --neutral-850: #232120;
+  --neutral-900: #161513;
+  --neutral-925: #11100f;
+  --neutral-950: #0c0b0a;
+  --neutral-1000: #000000;
+
+  --accent-50: #fef0e9;
+  --accent-100: #ffdccb;
+  --accent-200: #fec1a5;
+  --accent-300: #ffa37a;
+  --accent-400: #ff834b;
+  --accent-500: #f75800; /* Signal — accent root */
+  --accent-600: #e04b00;
+  --accent-700: #b73000;
+  --accent-800: #8c1f00;
+  --accent-900: #5b1907;
+  --accent-950: #310e05;
+}
+
+/* ---------- Typography ---------------------------------------------------- */
+:root {
+  --font-sans: "Geist", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.5rem;
+  --text-5xl: 5rem;
+  --text-display: clamp(3.5rem, 9vw, 8.5rem);
+
+  --leading-display: 0.92;
+  --leading-tight: 1.1;
+  --leading-snug: 1.3;
+  --leading-body: 1.55;
+  --leading-relaxed: 1.65;
+
+  --tracking-display: -0.04em;
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-label: 0.08em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-serif-display: 300;
+  --weight-serif-text: 420;
+}
+
+/* ---------- Space --------------------------------------------------------- */
+:root {
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --space-11: 12rem;
+  --space-section: clamp(6rem, 11vw, 11rem);
+}
+
+/* ---------- Layout · grid ------------------------------------------------- */
+:root {
+  --layout-max: 90rem;
+  --layout-prose: 42rem;
+  --layout-measure: 68ch;
+  --grid-columns: 12;
+  --grid-gutter: clamp(1rem, 1.8vw, 1.5rem);
+  --grid-margin: clamp(1.25rem, 4vw, 4rem);
+  --control-height: 2.75rem;
+}
+
+/* ---------- Shape --------------------------------------------------------- */
+:root {
+  --stroke-hairline: 1px;
+  --stroke-strong: 2px;
+  --stroke-heavy: 4px;
+  --radius-none: 0px;
+  --radius-full: 9999px;
+}
+
+/* ---------- Motion -------------------------------------------------------- */
+:root {
+  --duration-instant: 90ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --duration-deliberate: 480ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+  --ease-linear: linear;
+
+  --opacity-disabled: 0.4;
+  --opacity-active: 0.85;
+}
+
+/* ---------- Layers -------------------------------------------------------- */
+:root {
+  --z-base: 0;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+  --z-tooltip: 500;
+}
+
+/* ---------- Semantic color · dark (default) ------------------------------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: var(--neutral-950);
+  --bg-subtle: var(--neutral-925);
+  --surface: var(--neutral-900);
+  --surface-raised: var(--neutral-850);
+
+  --fg: var(--neutral-50);
+  --fg-muted: var(--neutral-400);
+  --fg-subtle: var(--neutral-500);
+  --fg-on-accent: var(--neutral-950);
+  --inverse-bg: var(--neutral-50);
+  --inverse-fg: var(--neutral-950);
+
+  --line: rgba(246, 244, 241, 0.12);
+  --line-strong: rgba(246, 244, 241, 0.26);
+
+  --accent: var(--accent-500);
+  --accent-hover: var(--accent-400);
+  --accent-text: var(--accent-400);
+  --accent-subtle: var(--accent-950);
+  --accent-fg: var(--neutral-950);
+
+  --success: #6cd092;
+  --success-subtle: #0b2516;
+  --warning: #e6bf5d;
+  --warning-subtle: #2a2009;
+  --danger: #fd7273;
+  --danger-subtle: #351313;
+
+  --focus: var(--accent-400);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --selection-bg: var(--accent-500);
+  --selection-fg: var(--neutral-950);
+}
+
+/* ---------- Semantic color · light (opt-in) ------------------------------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: var(--neutral-50);
+  --bg-subtle: var(--neutral-100);
+  --surface: var(--neutral-0);
+  --surface-raised: var(--neutral-0);
+
+  --fg: var(--neutral-950);
+  --fg-muted: var(--neutral-700);
+  --fg-subtle: var(--neutral-600);
+  --fg-on-accent: var(--neutral-950);
+  --inverse-bg: var(--neutral-950);
+  --inverse-fg: var(--neutral-50);
+
+  --line: rgba(12, 11, 10, 0.12);
+  --line-strong: rgba(12, 11, 10, 0.26);
+
+  --accent: var(--accent-500);
+  --accent-hover: var(--accent-600);
+  --accent-text: var(--accent-700);
+  --accent-subtle: var(--accent-50);
+  --accent-fg: var(--neutral-950);
+
+  --success: #167645;
+  --success-subtle: #e1f4e6;
+  --warning: #926000;
+  --warning-subtle: #fbefd2;
+  --danger: #b3222b;
+  --danger-subtle: #ffe8e6;
+
+  --focus: var(--accent-700);
+  --scrim: rgba(12, 11, 10, 0.42);
+  --selection-bg: var(--accent-500);
+  --selection-fg: var(--neutral-950);
+}
