@@ -1,6 +1,6 @@
 # Interaction
 
-Raster is not a component library, but it does prescribe how interactive elements behave. These rules are the contract any component implementation should satisfy in any stack.
+`design.oliumbi` is not a component library, but it does prescribe how interactive elements behave. These rules are the contract any component implementation should satisfy in any stack.
 
 - Live specimens: reference site → **06 / Interaction**
 
@@ -22,14 +22,14 @@ Every interactive element must define all five states before it is considered do
 
 ## Targets
 
-- Minimum interactive height: `--control-height` (44px / 2.75rem). Width follows content with at least 16px horizontal padding.
-- Minimum spacing between adjacent targets: `--space-2` (8px).
-- Never shrink a target below 44px to fit a layout — restructure the layout.
+- Controls — buttons, inputs, selects, menu items, toggles — have a minimum height of `--control-height` (44px / 2.75rem). Width follows content with at least 16px horizontal padding.
+- Minimum spacing between adjacent targets: `--space-2` (8px). Never shrink a control below 44px to fit a layout — restructure the layout.
+- **Exemption:** inline text links and links inside dense index/navigation lists (sidebars, tables of contents, doc navigation) are exempt from the 44px height; give them clear block padding (≥ 4–8px), visible hover/focus states, and generous spacing so targets never crowd.
 - Hover may shift a small glyph (for example an arrow, 4px) but never the whole target.
 
 ## Buttons
 
-Rectangular, radius 0, sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optional leading/trailing glyph with 8px gap. No pills, no gradients, no shadows, no uppercase labels on buttons.
+Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optional leading/trailing glyph with 8px gap. Corner radius `--radius-sm` (4px) — small and consistent, never a pill, never square-edged like a block. No gradients, no shadows, no uppercase labels.
 
 | Variant | Default | Hover | Use |
 |---|---|---|---|
@@ -53,7 +53,7 @@ Rectangular, radius 0, sans 14px / weight 500, sentence case, height 44px, paddi
 ## Inputs & forms
 
 - Label **above** the field: mono, uppercase, `--text-xs`, tracked, `--fg-muted`. Placeholders are not labels.
-- Field: height 44px, background transparent or `--surface`, 1px solid `--line-strong`, radius 0, text 15–16px sans `--fg`, padding-inline 12px.
+- Field: height 44px, background transparent or `--surface`, 1px solid `--line-strong`, radius `--radius-sm` (4px), text 15–16px sans `--fg`, padding-inline 12px.
 - Hover: border `--fg-subtle`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
 - Placeholder: `--fg-subtle`. Helper text: 13–14px, `--fg-muted`, below the field.
 - Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone.
@@ -69,20 +69,25 @@ The only sanctioned use of status color surfaces:
                    Sentence in --fg explaining what happened and what to do next.
 ```
 
-- Background `--{status}-subtle`, left rule `2px solid var(--{status})`, glyph + label in `--{status}`, body text `--fg`.
+- Background `--{status}-subtle`, left rule `2px solid var(--{status})`, glyph + label in `--{status}`, body text `--fg`. The left rule anchors the shape, so callouts keep square corners (`--radius-none`) or round only their right corners — never both.
 - Glyphs: success = circle, warning = triangle, danger = square. Always include the label ("SUCCESS", "WARNING", "ERROR").
 - Use for: form-level errors, save confirmations, limits, destructive warnings. Do not use callouts for ordinary information — plain text is enough.
 
 ## Inversion blocks
 
-Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, and high-contrast moments (paper block on dark canvas, ink block on paper). Inversion is the system's only "depth" effect — embrace it.
+Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks/tiles, and high-contrast moments (paper block on dark canvas, ink block on paper). Inversion is the system's only "depth" effect — embrace it.
 
 ## Overlays, menus, dialogs
 
-- Panel: `--surface-raised`, `1px solid var(--line-strong)`, radius 0, **no shadow**.
+- Panel: `--surface-raised`, `1px solid var(--line-strong)`, radius `--radius-md` (8px), **no shadow**.
 - Scrim: `--scrim`. Enter with **Block reveal** (`--duration-slow`, 320ms) from the bottom edge or the triggering edge; exit with `--duration-fast` (140ms).
 - Dialogs trap focus, close on `Escape`, restore focus to the trigger, and use `aria-modal` / proper roles. Menus support arrow keys and close on outside click.
 - Never animate the scrim with blur or a soft glow. It simply appears.
+
+## Atmosphere fields & interaction
+
+- An atmosphere field is scenery, never an interactive surface. Controls do not sit directly on it; place forms and buttons on a solid `--bg` or `--surface` panel ([Atmosphere](atmosphere.md)).
+- Nothing on or in an atmosphere field animates, including on hover.
 
 ## Interaction checklist
 
@@ -91,5 +96,6 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, and h
 - [ ] Targets ≥ 44px, ≥ 8px apart
 - [ ] One Signal element per view
 - [ ] Labels are verbs + objects; status includes glyph + label + text
+- [ ] Radii correct: 4px controls, 8px panels, 0 for structural blocks/callouts
 - [ ] Motion uses duration/easing tokens; reduced motion honored
 - [ ] Works in dark and light without mode-specific hacks

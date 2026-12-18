@@ -1,6 +1,6 @@
 # Motion
 
-Fast, precise, quiet. Motion in Raster confirms a state change or explains where something came from. It never performs.
+Fast, precise, quiet. Motion confirms a state change or explains where something came from. It never performs.
 
 - Tokens: [`tokens/base.json`](../../tokens/base.json) → `motion`, [`tokens/tokens.css`](../../tokens/tokens.css)
 - Live specimen: reference site → **05 / Motion**
@@ -15,7 +15,7 @@ Fast, precise, quiet. Motion in Raster confirms a state change or explains where
 | `--duration-slow` | 320ms | Small block reveals, overlays, dialogs |
 | `--duration-deliberate` | 480ms | Large block reveals, hero moments — used sparingly |
 
-Nothing in Raster runs longer than 480ms. If a transition feels like it needs more time, the choreography is wrong.
+Nothing in `design.oliumbi` runs longer than 480ms. If a transition feels like it needs more time, the choreography is wrong.
 
 ## Easings
 
@@ -72,14 +72,14 @@ transition: clip-path var(--duration-deliberate) var(--ease-out); /* --duration-
 ## Choreography rules
 
 - Motion must not delay reading or interaction. Content is visible and interactive at frame 0.
-- No scroll-jacking, no parallax, no cursor followers, no infinite decorative loops, no animated gradients or noise.
+- No scroll-jacking, no parallax, no cursor followers, no infinite decorative loops, no animated gradients (atmosphere fields are static scenery), no noise animation.
 - Hover may move only the 4px arrow glyph of a link/button, never the whole target.
 - Only animate compositor-friendly properties: `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate `width`, `height`, `top`, `left`, or `box-shadow` (there are no shadows anyway).
 - One signature move per element. A rule-drawn header does not also block-reveal.
 
 ## Reduced motion (required)
 
-Every implementation must honor `prefers-reduced-motion: reduce`: reveals become immediate, durations collapse to `0.01ms`, and transitions are removed. State changes still occur — background, color, border and content update instantly.
+Every implementation must honor `prefers-reduced-motion: reduce`: reveals become immediate, durations collapse to `0.01ms`, and transitions are removed. State changes still occur — background, color, border and content update instantly. Static specimens show their final state instead of waiting to be replayed.
 
 ```css
 @media (prefers-reduced-motion: reduce) {

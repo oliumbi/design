@@ -1,58 +1,74 @@
-# AGENTS.md — Raster AI Contract
+# AGENTS.md — design.oliumbi AI Contract
 
-You are working in **Raster**, a design language for consistent, calm, angular interfaces. This file is the normative contract for any AI agent (or human) producing or reviewing UI, docs, or tokens in this repo or in projects that adopt it.
+You are working in **design.oliumbi**, a design language for all kinds of design — web UI first, but the same principles cover documentation, slides, print, naming, and code. It is calm, angular, essence-first, and deliberately unfinished in places.
 
-Raster is a **living spec**, not a component library. It is deliberately unfinished in places; open decisions are listed in the latest ADR and on the reference site.
+This file is the normative contract for any AI agent (or human) producing or reviewing UI, docs, tokens, or identity in this repo or in projects that adopt it. `design.oliumbi` is a **living spec**, not a component library.
 
 ## Read order
 
 1. This file.
-2. [`docs/principles.md`](docs/principles.md) — the six ideas that settle most debates.
+2. [`docs/principles.md`](docs/principles.md) — seven ideas, starting with **Essence first**.
 3. The relevant foundation doc:
    - Color → [`docs/foundations/color.md`](docs/foundations/color.md)
    - Typography → [`docs/foundations/typography.md`](docs/foundations/typography.md)
    - Grid & space → [`docs/foundations/grid-and-space.md`](docs/foundations/grid-and-space.md)
    - Motion → [`docs/foundations/motion.md`](docs/foundations/motion.md)
    - Interaction → [`docs/foundations/interaction.md`](docs/foundations/interaction.md)
-   - Voice/copy → [`docs/foundations/voice.md`](docs/foundations/voice.md)
+   - Voice / copy → [`docs/foundations/voice.md`](docs/foundations/voice.md)
+   - Naming / language → [`docs/foundations/naming.md`](docs/foundations/naming.md)
+   - Marks → [`docs/foundations/identity.md`](docs/foundations/identity.md)
+   - Noisy gradients → [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md)
 4. [`docs/vocabulary.md`](docs/vocabulary.md) — the shared words.
-5. [`tokens/tokens.css`](tokens/tokens.css) — the values you may actually use.
-6. Latest decision record in [`docs/decisions/`](docs/decisions/).
+5. [`tokens/tokens.css`](tokens/tokens.css) — the semantic values you may actually use.
+6. Latest decision record: [`docs/decisions/0002-language-identity-and-derivation.md`](docs/decisions/0002-language-identity-and-derivation.md).
 
 ## Source of truth & precedence
 
 | Layer | File | Authority |
 |---|---|---|
-| Values | `tokens/base.json`, `semantic.dark.json`, `semantic.light.json` | Raw values and token graph |
-| Runtime | `tokens/tokens.css`, `tokens/fonts.css` | What code consumes (hand-synced mirror of JSON) |
+| Roots & scales | `tokens/base.json` | Three color roots + few non-color scales |
+| Runtime tokens | `tokens/tokens.css` | Semantic tokens as OKLCH formulas on the roots (normative for code) |
+| Atmosphere | `tokens/atmosphere.css` | Optional recipe for atmosphere fields |
+| Identity | `identity/marks/*.svg`, `docs/foundations/identity.md` | Marks and logo rules |
 | Intent | `docs/` | Meaning, rules, rationale |
 | Contract | `AGENTS.md` | Normative summary for AI |
-| Proof | `site/` | Living visual specimen — illustrative, not an API |
+| Proof + docs | `site/` | Showcase and Markdown docs rendered in-design |
 
-If layers disagree, **stop and fix the disagreement in the same change** (or record an ADR if it is a real decision). Never quietly pick one.
+If layers disagree, **stop and fix the disagreement in the same change** (or record an ADR if it is a real decision). Never quietly pick one. Docs stay Markdown and are the single source for the Docs view; do not duplicate them into HTML.
 
 ## Non-negotiable rules
 
-### Tokens
+### Tokens & derivation
+- **Three color roots only:** `--ink` (`#0c0b0a`), `--paper` (`#f6f4f1`), `--signal` (`#f75800`). There are no fixed intermediate colors.
 - **NEVER** hardcode a color, font, size, spacing, radius, duration, easing, or z-index in UI code. Use semantic tokens from `tokens/tokens.css`.
-- **NEVER** use primitives (`--neutral-*`, `--accent-50…950`) directly in product code. Semantic tokens only: `--bg`, `--fg`, `--accent`, `--line`, etc.
-- Typography, spacing, layout, shape, and motion tokens may be used directly (`--text-base`, `--space-5`, `--duration-fast`, `--ease-out`).
-- If no token fits, that is a design proposal. Add the token to **all** layers (`base.json`/`semantic.*.json`, `tokens.css`, relevant doc, site if visible) in one change — or ask first.
-- Every new or changed value must be checked against WCAG contrast in **both** modes (text ≥ 4.5:1, non-text UI ≥ 3:1).
+- **NEVER** use roots (`--ink`, `--paper`, `--signal`) directly in product UI. Use semantic tokens: `--bg`, `--fg`, `--accent`, `--line`, … (Typography, spacing, layout, shape, and motion tokens are used directly.)
+- **Derive, don't add.** A new color need is a formula on a root in OKLCH relative color, e.g. `oklch(from var(--signal) calc(l - 0.06) calc(c * 0.9) calc(h + 8))`. Add it in `tokens/tokens.css` (both mode blocks when it is mode-dependent), document the formula in the foundation doc, and verify contrast in both modes. Never add a hex/oklch constant.
+- Every new or changed value must pass WCAG in **both** modes (text ≥ 4.5:1, non-text UI ≥ 3:1).
+- **No build step:** `tokens.css` is runtime-derived CSS. Do not introduce a token build pipeline without an ADR.
 
 ### Color
 - Dark is the default mode. Every UI must work in dark **and** light using the same semantic names. Never write `[data-theme]` branches in product code.
-- Monochrome first. **One Signal element per view**: primary action, active state, selection, focus ring, or one key data point. If two things claim Signal, demote one.
-- Signal = `--accent` (`#f75800`). Text on Signal = `--accent-fg` (ink). **Never white on Signal.**
-- Status color (`--success`, `--warning`, `--danger`) only when clarity requires it, and always with **geometric glyph + label + text**: success = circle, warning = triangle, danger = square. Never color alone, never decorative.
-- Forbidden: gradients, glows, colored shadows, glass/transparency effects, extra hues, accent on static headings, status colors as brand color, pure `#000`/`#fff` text on canvas.
+- Monochrome first. **One Signal element per view**: primary action, active state, selection, focus ring, one key data point, or the fixed Signal module of a mark. If two things claim Signal, demote one.
+- Signal = `--accent` (`#f75800`). Text on Signal = `--accent-fg` (ink). **Never white on Signal** (3.31:1 fails; ink is 5.95:1).
+- Status color (`--success`, `--warning`, `--danger`) only when clarity requires it, and always with **geometric glyph + label + text**: success = circle, warning = triangle, danger = square. Never color alone, never decorative. Status hues are derived by rotating Signal (+114/115° success, +47° warning, −17/−19° danger) — never hand-picked.
+- Forbidden: smooth/glossy decorative gradients, glows, colored shadows, glass/transparency effects, extra hue families, accent on static headings, status colors as brand color, pure `#000`/`#fff` text on canvas.
+
+### Atmosphere fields (the one gradient exception)
+- A noisy gradient is allowed **only** as an atmosphere field following [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md) and `tokens/atmosphere.css`: Signal-derived color pools in OKLCH + blur + grain overlay.
+- Static only — never animated. At most **one** field per view. Scenery at thresholds, covers, empty/celebration states, login panels only.
+- **Never** behind body copy, in tables/forms/dense UI, on buttons/inputs/navigation, or as focus/border/status color. Controls that must sit over scenery go on a solid `--bg` or `--surface` panel.
+- Text over a field: short, large display statements in `--paper` only, contrast verified against the lightest pool directly behind the text. No new preset colors outside Signal hue rotations.
 
 ### Grid, space, shape
 - Use the **quiet grid**: 12 columns, `--grid-gutter`, `--grid-margin`, `--layout-max`. Align and order elements; empty columns are intentional whitespace. Left-align text (center only short standalone statements).
-- Lots of whitespace. Space first, hairline second, box last. Use `--space-section` between major sections; never crowd.
-- Rectangles have **radius 0** (`--radius-none`). `--radius-full` is only for circles (dots, indicators, glyph marks).
-- **No `box-shadow`.** No elevation. Depth = value layering (`--bg` → `--bg-subtle` → `--surface` → `--surface-raised`) + `--line-strong` + `--scrim`, or **inversion** (`--inverse-bg`/`--inverse-fg`).
-- Rules: 1px `--line` (hairline), 2px `--line-strong` or ink (strong rule). No decorative backgrounds or grid lines on the surface (grid overlays only as an explicit inspection tool).
+- Essence first: space is the primary separator; remove before adding. Use `--space-section` between major sections; never crowd.
+- **Radius is a tactile signal:**
+  - `--radius-none` (0): structural blocks, tiles/marks, lattice grids, signal blocks, status callouts, rules, grid cells.
+  - `--radius-sm` (0.25rem / 4px): controls — buttons, inputs, tags, chips, small controls.
+  - `--radius-md` (0.5rem / 8px): cards, panels, popovers, dialogs, media, code blocks.
+  - `--radius-full`: circles only (dots, indicators, glyph marks). **Never pills, never large radii.**
+- **No `box-shadow`. No elevation.** Depth = value layering (`--bg` → `--bg-subtle` → `--surface` → `--surface-raised`) + `--line-strong` + `--scrim`, or **inversion** (`--inverse-bg`/`--inverse-fg`).
+- Rules: 1px `--line` (hairline), 2px `--line-strong` or ink (strong rule). No decorative grid lines on the surface (grid overlays only as an explicit inspection tool; optional 25% registration lines over an atmosphere field are the one exception).
 
 ### Typography
 - **Interface voice** = Geist (sans) + Geist Mono. **Editorial voice** = Newsreader (serif) + Geist Mono. Never put serif in product UI (buttons, inputs, tables, nav, chrome).
@@ -64,63 +80,79 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 ### Motion
 - Durations only from tokens: 90 / 140 / 220 / 320 / 480ms. Default easing `--ease-out`. Nothing longer than 480ms.
 - Only two signature animations: **Rule draw** (rule reveals left → right, `scaleX`, `--duration-base`) and **Block reveal** (element unveils in place with `clip-path: inset(0 0 100% 0 → 0)`, `--duration-slow` or `--duration-deliberate`). One signature move per element.
-- Hover/press feedback is instant (90–140ms): inversion or token step; active = `translateY(1px)` + `--opacity-active`. No scale, bounce, spring, parallax, scroll-jacking, cursor followers, looping decoration.
+- Hover/press feedback is instant (90–140ms): inversion or token step; active = `translateY(1px)` + `--opacity-active`. No scale, bounce, spring, parallax, scroll-jacking, cursor followers, looping decoration, animated gradients.
 - Animate only `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate layout properties.
-- **Reduced motion is mandatory**: under `prefers-reduced-motion: reduce`, reveals/motion become instant.
+- **Reduced motion is mandatory**: under `prefers-reduced-motion: reduce`, reveals/motion become instant; static specimens show their final state.
 
 ### Interaction
 - Every interactive element defines all five states: default, hover, active, focus-visible, disabled.
 - Focus-visible = `outline: 2px solid var(--focus); outline-offset: 2px;` — instant, always visible, never `box-shadow`, never removed without equivalent.
-- Targets ≥ `--control-height` (44px), ≥ 8px apart.
-- Buttons: radius 0, sans 14px/500, sentence case. Variants: **Signal** (accent fill; one per view), **Default** (outlined; hover inverts to `--fg`/`--bg`), **Ghost** (no border; hover `--bg-subtle`). Disabled = 40% opacity, no hover.
-- Inputs: mono uppercase label above, 44px height, 1px `--line-strong`, focus outline + accent border, placeholder `--fg-subtle`. Errors: `--danger` border + glyph + label + actionable message.
-- Callouts: `--{status}-subtle` bg + 2px status left rule + glyph + mono label + `--fg` sentence.
-- Overlays: `--surface-raised` + 1px `--line-strong` + `--scrim`, radius 0, no shadow, Block reveal enter (`--duration-slow`), fast exit (140ms).
+- Controls (buttons, inputs, selects, menu items, toggles) ≥ `--control-height` (44px), ≥ 8px apart. Inline links and dense index/navigation lists are exempt from 44px height but keep clear padding, hover/focus states, and spacing.
+- Buttons: `--radius-sm` (4px), sans 14px/500, sentence case. Variants: **Signal** (accent fill; one per view), **Default** (outlined; hover inverts to `--fg`/`--bg`), **Ghost** (no border; hover `--bg-subtle`). Disabled = 40% opacity, no hover.
+- Inputs: `--radius-sm`, mono uppercase label above, 44px height, 1px `--line-strong`, focus outline + accent border, placeholder `--fg-subtle`. Errors: `--danger` border + glyph + label + actionable message.
+- Callouts: `--{status}-subtle` bg + 2px status left rule + glyph + mono label + `--fg` sentence; square corners (`--radius-none`) because the rule anchors them.
+- Overlays: `--surface-raised` + 1px `--line-strong` + `--radius-md` + `--scrim`, no shadow, Block reveal enter (`--duration-slow`), fast exit (140ms).
 
-### Copy / voice
-- Plain, exact, quiet. Sentence case everywhere (except mono labels). No exclamation marks, emoji, jokes, hype, "Please", "Oops", "Submit", "OK".
-- Buttons = verb + object ("Save changes"). Titles = noun phrase. Empty states = what this is + one next action. Errors = what happened + next step. Loading = present participle + ellipsis ("Saving…").
-- Use the shared vocabulary in designs, issues, prompts, and code comments ([`docs/vocabulary.md`](docs/vocabulary.md)): signal, quiet grid, hairline, rule, block, inverse block, index label, rule draw, block reveal, inversion, specimen, token, ADR.
+### Naming & language
+- **Products follow `<name>.oliumbi`** — lowercase, one word, no hyphens: `design.oliumbi`, `apps.oliumbi`, `fhnw.oliumbi`. Repositories use the bare name (`design`, `apps`, `fhnw`). Never insert a space before `.oliumbi`; never invent nested namespaces.
+- **One concept, one word.** Use the vocabulary terms everywhere. If one thing has two names, pick one. New concepts are added to `docs/vocabulary.md` first.
+- **Code naming:** files/folders kebab-case; components/types PascalCase nouns; functions verbs (pure helpers named after their result); booleans `is`/`has`/`can`/`should`; events past tense, handlers imperative; CSS custom properties kebab-case `--category-role` (role, never appearance); ADRs `NNNN-short-title.md`.
+- **UI copy:** plain, exact, quiet. Sentence case everywhere (except mono labels). No exclamation marks, emoji, jokes, hype, "Please", "Oops", "Submit", "OK". Buttons = verb + object ("Save changes"). Titles = noun phrase. Empty states = what this is + one next action. Errors = what happened + next step. Loading = present participle + ellipsis ("Saving…").
+- See [`docs/foundations/naming.md`](docs/foundations/naming.md) and [`docs/foundations/voice.md`](docs/foundations/voice.md).
+
+### Identity & marks
+- Every mark is the **32-unit tile** (`rx="4"`, 6-unit margin, 2×2 modules of 9 with 2-unit gaps) with a **fixed Signal module at `(17,17)`** bottom-right. Never move, resize, recolor, or remove the Signal module.
+- The tile behaves as an **inverse block**: paper tile + ink glyph on dark, ink tile + paper glyph on light. Standalone SVGs in `identity/marks/` are the light-canvas variant. Marks contain no other colors, gradients, noise, shadows, outlines, or extra shapes.
+- Glyphs compose the other three modules (or a simple shape across them) in ink/paper only: `design.oliumbi` = complete grid, `apps.oliumbi` = header band + pane, `fhnw.oliumbi` = angular check.
+- Wordmark: Geist 600 product name lowercase + `.oliumbi` Geist 400 in `--fg-muted`; lockup = mark left, text right, gap ≈ 0.4× tile, text ≈ 0.625× tile. Never uppercase, never bold the suffix, never add a space before the dot.
+- New project marks follow [`docs/foundations/identity.md`](docs/foundations/identity.md), export `identity/marks/<name>.oliumbi.svg`, and update `identity/README.md` + the identity doc.
 
 ## Task playbooks
 
 **Before building any UI surface**
 1. Name the view's single Signal element (or decide there is none).
-2. Lay out the 12-column structure (spans + whitespace) before styling.
-3. List the semantic tokens you will use. If one is missing, propose it.
+2. Lay out the 12-column structure (spans + whitespace) before styling; write the copy first if possible.
+3. List the semantic tokens you will use. If one is missing, derive it as a formula and document it.
 4. Define all five states for every interactive element.
 5. Check both modes and reduced motion. Run the Definition of Done.
 
 **Changing or adding a token**
 1. Check whether an existing semantic token already covers the need.
-2. Add/adjust in `tokens/base.json` (primitives) or `semantic.dark.json` + `semantic.light.json` (roles).
-3. Mirror in `tokens/tokens.css` (both mode blocks when semantic).
-4. Update the foundation doc and `site/` if the token is shown.
-5. Verify contrast in both modes.
+2. Non-color scale value → `tokens/base.json` + `tokens/tokens.css`.
+3. Color → **formula on a root** in `tokens/tokens.css` (dark and/or light blocks); never a fixed hex. Document the formula in `docs/foundations/color.md`.
+4. Update the relevant doc and the Showcase if the token is shown.
+5. Verify contrast in both modes (the site's live contrast table is the quick check).
 6. For a real design decision, add an ADR in `docs/decisions/NNNN-title.md`.
+
+**Adding or editing documentation**
+- Edit the Markdown file itself (`README.md`, `docs/**`, `AGENTS.md`). The Docs view reads these files at runtime — no HTML copy exists.
+- New documents must be registered in the `DOCS` list in `site/site.js` (id, title, group, path, description) so they appear in the Docs navigation and links resolve.
+- Keep relative Markdown links working; they are rewritten to in-app doc routes.
 
 **Proposing a new pattern or deviating from a rule**
 - Do not silently deviate. Write an ADR: Context → Decision → Consequences → Open questions. Keep it short. A human accepts it.
 - If a rule is impossible in your stack, implement the closest honest version and state the gap explicitly in your response.
 
 **Reviewing UI**
-- Run the checklist below; cite the specific principle or token for every finding.
-- Prefer the quieter option when in doubt.
+- Run the checklist below; cite the specific principle or token for every finding. Prefer the quieter option when in doubt.
 
 ## Definition of Done
 
-- [ ] Only semantic tokens (and type/space/motion tokens) — zero raw values
+- [ ] Only semantic tokens (and type/space/layout/shape/motion tokens) — zero raw values
+- [ ] Any new color is an OKLCH formula on a root; no fixed intermediate colors added
 - [ ] Dark and light both verified; contrast ≥ 4.5:1 text, ≥ 3:1 UI
 - [ ] At most one Signal element in the view; Signal text uses `--accent-fg`
 - [ ] Status uses glyph + label + text, never color alone
 - [ ] Elements aligned to the 12-column quiet grid; generous whitespace; text left-aligned
-- [ ] Radius 0 rectangles, circles only as marks, no shadows, no gradients
+- [ ] Radii correct: 0 for structural blocks/callouts, 4px controls, 8px cards/panels/overlays, circles only for marks — no pills, no shadows, no glossy gradients
+- [ ] Any gradient is a compliant atmosphere field (static, Signal-derived, max one per view, not behind body copy or on controls)
 - [ ] Interface voice vs editorial voice respected; labels mono uppercase ≤ 3 words
 - [ ] All five interaction states; focus-visible outline present; targets ≥ 44px
 - [ ] Motion uses duration/easing tokens, max one signature move per element, reduced motion honored
-- [ ] Copy follows voice rules; buttons are verb + object
-- [ ] Docs, tokens, and reference site updated together
+- [ ] Copy follows voice rules; names follow the `.oliumbi` grammar; buttons are verb + object
+- [ ] Marks use the tile system; the Signal module is untouched
+- [ ] Docs, tokens, identity, and reference site updated together
 
 ## Never do (quick list)
 
-Raw hex · raw px/rem/ms values in UI · primitives in product code · second accent · white text on Signal · colored status without glyph and label · shadows · gradients · blur/glass · rounded rectangles · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · removing focus outlines · theme-specific hacks in product code · changing the site without the tokens (or vice versa).
+Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · pills or large radii · square-edged buttons or rounded structural blocks · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · animated gradients · atmosphere fields behind body copy or on controls · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal module · spaces around `.oliumbi` · changing the site without the tokens or the docs without the site.

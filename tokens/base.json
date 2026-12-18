@@ -1,38 +1,18 @@
 {
-  "$description": "Raster — primitive tokens. Mode-independent values. DTCG-inspired (not validated against a specific draft). These are the only raw values in the system; semantic tokens and product code must reference them.",
+  "$description": "design.oliumbi — root tokens. Three color roots plus the few non-color scales. Everything else is derived in tokens/tokens.css: semantic colors via OKLCH relative color (lightness / chroma / hue math), mode roles by re-pointing the same names. Do not add fixed colors here.",
   "color": {
     "$type": "color",
-    "$description": "Warm-neutral ramp (OKLCH-generated, hue ~70) + single accent root with its derivatives. Status hues live in semantic files because they are tuned per mode.",
-    "neutral": {
-      "0": { "$value": "#ffffff" },
-      "50": { "$value": "#f6f4f1", "$description": "Paper — light canvas" },
-      "100": { "$value": "#edebe7" },
-      "200": { "$value": "#dddad6" },
-      "300": { "$value": "#c4c1bd" },
-      "400": { "$value": "#a29f9b" },
-      "500": { "$value": "#807c78" },
-      "600": { "$value": "#605c58" },
-      "700": { "$value": "#484441" },
-      "800": { "$value": "#302d2b" },
-      "850": { "$value": "#232120" },
-      "900": { "$value": "#161513" },
-      "925": { "$value": "#11100f" },
-      "950": { "$value": "#0c0b0a", "$description": "Ink — dark canvas" },
-      "1000": { "$value": "#000000" }
+    "ink": {
+      "$value": "#0c0b0a",
+      "$description": "Dark root — canvas and surfaces in dark mode, text in light mode, text on Signal."
     },
-    "accent": {
-      "$description": "One accent. accent.500 is the root; every derivative is derived from it and nothing else introduces a second accent hue.",
-      "50": { "$value": "#fef0e9" },
-      "100": { "$value": "#ffdccb" },
-      "200": { "$value": "#fec1a5" },
-      "300": { "$value": "#ffa37a" },
-      "400": { "$value": "#ff834b" },
-      "500": { "$value": "#f75800", "$description": "Signal — accent root" },
-      "600": { "$value": "#e04b00" },
-      "700": { "$value": "#b73000" },
-      "800": { "$value": "#8c1f00" },
-      "900": { "$value": "#5b1907" },
-      "950": { "$value": "#310e05" }
+    "paper": {
+      "$value": "#f6f4f1",
+      "$description": "Light root — canvas in light mode, text in dark mode."
+    },
+    "signal": {
+      "$value": "#f75800",
+      "$description": "Accent root. Every other hue — status colors included — is derived from it by OKLCH hue rotation and lightness/chroma scaling."
     }
   },
   "typography": {
@@ -52,8 +32,7 @@
       "xl": { "$value": "1.5rem", "$description": "24px — h4 / serif lead" },
       "2xl": { "$value": "2rem", "$description": "32px — h3" },
       "3xl": { "$value": "2.5rem", "$description": "40px — h2" },
-      "4xl": { "$value": "3.5rem", "$description": "56px — h1" },
-      "5xl": { "$value": "5rem", "$description": "80px — display, fixed" },
+      "4xl": { "$value": "3.5rem", "$description": "56px — page title" },
       "display": { "$value": "clamp(3.5rem, 9vw, 8.5rem)", "$description": "Fluid poster display — one per page" }
     },
     "leading": {
@@ -83,7 +62,7 @@
   },
   "space": {
     "$type": "dimension",
-    "$description": "4px base. Use the smallest step that creates clear grouping, then stop.",
+    "$description": "4px base. Use the smallest step that creates clear grouping, then stop. Space is the primary separator.",
     "1": { "$value": "0.25rem" },
     "2": { "$value": "0.5rem" },
     "3": { "$value": "0.75rem" },
@@ -121,8 +100,10 @@
     },
     "radius": {
       "$type": "dimension",
-      "none": { "$value": "0px", "$description": "Default and only rectangular radius" },
-      "full": { "$value": "9999px", "$description": "Circles only: dots, indicators, geometric marks" }
+      "none": { "$value": "0px", "$description": "Structural blocks, rules, tiles, grids, callouts" },
+      "sm": { "$value": "0.25rem", "$description": "4px — controls: buttons, inputs, tags, small chips" },
+      "md": { "$value": "0.5rem", "$description": "8px — cards, panels, popovers, dialogs, media" },
+      "full": { "$value": "9999px", "$description": "Circles only: dots, geometric marks, indicators — never pills" }
     }
   },
   "motion": {

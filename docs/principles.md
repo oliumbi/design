@@ -1,14 +1,29 @@
 # Principles
 
-Six ideas hold Raster together. When a decision is unclear, walk down this list — the first principle that applies usually decides it. When two principles conflict, structure wins over expression, and clarity wins over both.
+Seven ideas hold `design.oliumbi` together. This is a system for all kinds of design — web UI first, but the same ideas apply to documentation, slides, print, naming, and code. When a decision is unclear, walk down this list; the first principle that applies usually decides it. Structure wins over expression, and clarity wins over both.
 
 ---
 
-## 01 · Grid first
+## 01 · Essence first
+
+Strip until only what matters remains. Every element must justify itself through function, meaning, or deliberate space. If removing something does not hurt it, remove it.
+
+**In practice**
+- Start with words and hierarchy. Only then add layout, lines, color, or motion.
+- One idea per view, one job per section, one Signal per view.
+- Say it in the fewest words that stay exact (see [Voice](foundations/voice.md)); name things after what they are ([Naming](foundations/naming.md)).
+- Space is not leftover — it is the first material. Give the essential thing room and let the rest fall away.
+- Prefer one strong move over three weak ones.
+
+**Anti-pattern:** decoration covering a weak structure, options added "just in case", paragraphs that restate the heading, layouts that fill space because it exists.
+
+---
+
+## 02 · Grid first
 
 The grid is how elements are aligned and ordered. It comes before styling, before color, before content polish.
 
-The grid is **quiet**: it is always present in the layout, but only visible on the surface when seeing it clarifies something — a table, a calendar, a specimen overlay. Whitespace is the default separator, not borders, cards, or boxes.
+The grid is **quiet**: always present in the layout, visible on the surface only when seeing it clarifies something — a table, a calendar, a specimen overlay. Whitespace is the default separator, not borders, cards, or boxes.
 
 **In practice**
 - Place every element on the 12-column grid and pick its span deliberately: 8 / 4, 7 / 5, 6 / 6, 5 / 7, 4 / 4 / 4.
@@ -20,45 +35,49 @@ The grid is **quiet**: it is always present in the layout, but only visible on t
 
 ---
 
-## 02 · Monochrome, then signal
+## 03 · Monochrome, then signal
 
 Black, white, and warm neutrals carry at least 95% of every screen. Color is information, not atmosphere.
 
-There is exactly **one accent** — Signal, rooted at `accent.500` (`#F75800`). It marks the single most important interaction or state in a view: the primary action, the active item, the focus ring, one key data point. Its derivatives exist only to make the root usable in dark and light modes.
+There is exactly **one accent** — Signal, rooted at `--signal` (`#f75800`). It marks the single most important interaction or state in a view: the primary action, the active item, the focus ring, one key data point, the signal module of a mark. Every accent and status color is *derived* from this root in OKLCH.
 
-Status colors — success, warning, danger — appear only when clarity genuinely demands them, and never carry meaning alone. They are always paired with a shape and a label.
+Status colors — success, warning, danger — appear only when clarity genuinely demands them, and never carry meaning alone. They are hue rotations of Signal, always paired with a shape and a label.
+
+The one sanctioned exception is an **atmosphere field**: a noisy gradient used as scenery at a threshold or celebratory moment ([Atmosphere](foundations/atmosphere.md)). It never competes with Signal for meaning.
 
 **In practice**
-- Dark is the default mode. Light is a re-mapping of the same semantic tokens.
+- Dark is the default mode. Light is a re-pointing of the same semantic names.
 - Text on Signal is always ink (`--accent-fg`), never white.
-- One primary signal element per view. If two things compete for it, one of them is not primary.
+- One Signal element per view. If two things compete for it, one of them is not primary.
 - Status color = subtle background + colored rule + geometric glyph + label + plain text.
 
-**Anti-pattern:** second accent hues, gradients, glows, colored decoration, accent on static headings, status colors used as brand color.
+**Anti-pattern:** second accent hues, smooth decorative gradients, glows, colored decoration, accent on static headings, status colors used as brand color.
 
 ---
 
-## 03 · Edges, not effects
+## 04 · Edges first, not effects
 
-Surfaces are flat. Corners are square. Fills are solid. Structure is drawn with hairlines, strong rules, and type.
+Structure is flat, solid, and mostly square. Structure is drawn with hairlines, strong rules, blocks, and type.
 
-Depth comes from contrast, rule weight, and layering — never from shadows, blur, or transparency tricks. A circle is allowed only as a geometric mark: a dot, an indicator.
+Rounding is a tactile signal, not a style: corners stay square for structure, get a **little** rounding where a person touches or where a surface holds content — `--radius-sm` (4px) for controls, `--radius-md` (8px) for cards, panels, and overlays. A circle is allowed only as a geometric mark: a dot, an indicator.
+
+Depth comes from contrast, rule weight, layering, and inversion — never from shadows, blur, or transparency tricks.
 
 **In practice**
-- `--radius-none` is the default and only rectangular radius. `--radius-full` is for circles only.
+- `--radius-none` for blocks, rules, tiles, lattice grids, callouts; `--radius-sm` for buttons, inputs, tags; `--radius-md` for panels and cards; `--radius-full` only for circles. No pills, no large rounding.
 - No `box-shadow`. Focus is an outline. Overlays are `--surface-raised` + `--line-strong` + `--scrim`.
 - 1px hairline (`--line`) for quiet separation; 2px strong rule (`--line-strong` or solid ink) for emphasis.
-- Solid blocks of ink, paper, or signal are the only "graphic" device you need.
+- Solid blocks of ink, paper, or Signal are the main graphic device. Noisy gradient fields are the single allowed exception, used sparingly as atmosphere.
 
-**Anti-pattern:** drop shadows, glassmorphism, glossy gradients, pill-shaped buttons, decorative rounded cards.
+**Anti-pattern:** drop shadows, glassmorphism, glossy gradients, fully rounded everything, large border radii, decorative blur.
 
 ---
 
-## 04 · Bold, simple type
+## 05 · Bold, simple type
 
 Typography is the primary interface material. One grotesk, used boldly and simply, does most of the work: large sizes, tight tracking, heavy whitespace.
 
-Geist is the interface voice. Geist Mono carries labels, metadata, index numbers, and code. Newsreader is a second, **editorial** voice — serif paired with mono for essays, quotes, and long-form moments. The serif never enters dense product UI.
+Geist is the interface voice. Geist Mono carries labels, metadata, index numbers, code. Newsreader is a second, **editorial** voice — serif paired with mono for essays, quotes, and long-form moments. The serif never enters dense product UI.
 
 **In practice**
 - Display statements are sans, weight 600, tight tracking, 2–3 lines maximum, one per page.
@@ -70,7 +89,7 @@ Geist is the interface voice. Geist Mono carries labels, metadata, index numbers
 
 ---
 
-## 05 · Motion with intent
+## 06 · Motion with intent
 
 Interaction feels fast, precise, and quiet — a Linear-like snap, not a show. Motion exists to explain a change of state or where something came from. Nothing moves for decoration.
 
@@ -79,28 +98,28 @@ Interaction feels fast, precise, and quiet — a Linear-like snap, not a show. M
 - Two signature moves: **Rule draw** and **Block reveal**. Everything else is a state transition (color, inversion, 1px press).
 - Hover and press feedback are instant: `--duration-instant` or `--duration-fast`.
 - Reduced motion is honored everywhere. State changes still happen — instantly.
-- No bounce, no elastic, no scale-on-hover, no parallax, no scroll-jacking, no looping decoration.
+- No bounce, no elastic, no scale-on-hover, no parallax, no scroll-jacking, no looping decoration, no animated gradients.
 
 **Anti-pattern:** animated gradients, floating blobs, long staggered intros, springy overshoot, motion that delays reading or interaction.
 
 ---
 
-## 06 · One vocabulary
+## 07 · One vocabulary
 
-People and AI systems must talk about the design with the same words. That means named principles, named tokens, and named patterns — one shared language, written down.
+People and AI systems must talk about the design with the same words. That means named principles, named tokens, and named patterns — one shared language, written down. Naming is design: products, files, code, and concepts follow the same grammar ([Naming](foundations/naming.md), [Vocabulary](vocabulary.md)).
 
-Every visual value comes from a token. If the token you need does not exist, that is a design decision to make out loud: propose it, record why, and add it everywhere in one change. No silent one-offs.
+Every visual value comes from a token. If the token you need does not exist, that is a design decision to make out loud: propose it, derive it from the roots if it is a color, record why, and add it everywhere in one change. No silent one-offs.
 
 **In practice**
-- Code consumes **semantic tokens only** (`--bg`, `--fg`, `--accent`, `--space-4`, `--duration-fast`), never primitives or raw values.
-- Shared terms are defined in [vocabulary.md](vocabulary.md).
-- System changes are proposed and recorded in `docs/decisions/`.
-- `tokens/base.json`, `semantic.*.json`, `tokens.css`, the docs, and the reference site move together.
+- Code consumes **semantic tokens only** (`--bg`, `--fg`, `--accent`, `--space-4`, `--duration-fast`), never raw values.
+- Colors come from the three roots (`--ink`, `--paper`, `--signal`) through formulas in `tokens/tokens.css`; never add a fixed color.
+- Shared terms are defined in [vocabulary.md](vocabulary.md); system changes are proposed and recorded in `docs/decisions/`.
+- `tokens/base.json`, `tokens/tokens.css`, the docs, and the reference site move together.
 
-**Anti-pattern:** magic numbers, hardcoded hex values, "make it pop", changing the site without changing the tokens.
+**Anti-pattern:** magic numbers, hardcoded hex values, "make it pop", synonyms for system concepts, changing the site without changing the tokens.
 
 ---
 
 ## The feel, in one paragraph
 
-Calm and exact, like a technical journal that happens to be interactive. A dark, warm canvas. A lot of air. One bold sentence set in a simple grotesk, aligned to a grid you sense more than see. Mono index labels in the margins. A serif italic line where the voice turns editorial. And then — one orange square, one orange button, one orange rule — pointing at the only thing that matters right now.
+Calm and exact, like a technical journal that happens to be interactive. A dark, warm canvas. A lot of air. One bold sentence set in a simple grotesk, aligned to a grid you sense more than see. Mono index labels in the margins. A serif italic line where the voice turns editorial. One orange square, one orange button, one orange rule — pointing at the only thing that matters right now. And every so often, at a threshold or a moment worth marking: a soft field of color under grain, the one place the system lets itself play.

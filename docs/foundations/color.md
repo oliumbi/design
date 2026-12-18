@@ -1,104 +1,149 @@
 # Color
 
-A monochrome system with one accent and three reluctant status colors. Dark mode is the primary canvas; light mode is an equal citizen built from the same semantic names.
+Three roots. Everything else is calculated. One accent, three reluctant status hues, and a monochrome surface system that flips cleanly between dark (default) and light.
 
-- Token definitions: [`tokens/base.json`](../../tokens/base.json), [`tokens/semantic.dark.json`](../../tokens/semantic.dark.json), [`tokens/semantic.light.json`](../../tokens/semantic.light.json)
-- CSS: [`tokens/tokens.css`](../../tokens/tokens.css)
-- Live specimen: reference site → **02 / Color**
+- Roots & scales: [`tokens/base.json`](../../tokens/base.json), [`tokens/tokens.css`](../../tokens/tokens.css)
+- Live specimen: reference site → **02 / Color** (values and contrast ratios are computed live from the formulas)
 
-## How the color model works
+## Three roots
 
+| Root | Value | OKLCH | Role |
+|---|---|---|---|
+| `--ink` | `#0c0b0a` | `L 0.15 · C 0.003 · H 67` | Dark root — canvas and surface base, text in light mode, text on Signal |
+| `--paper` | `#f6f4f1` | `L 0.97 · C 0.005 · H 78` | Light root — canvas in light mode, text in dark mode |
+| `--signal` | `#f75800` | `L 0.67 · C 0.21 · H 40` | Accent root — every accent and status hue derives from it |
+
+There are no fixed intermediate colors in the system. No neutral ramp, no accent ramp, no hex values in product code.
+
+## How derivation works
+
+Every semantic token in `tokens/tokens.css` is an **OKLCH relative color formula** on a root:
+
+```css
+/* dark */
+--surface-raised: oklch(from var(--ink) calc(l + 0.10) c h);          /* ink, lifted          */
+--fg-muted:       oklch(from var(--paper) calc(l - 0.264) c h);      /* paper, dimmed        */
+--accent-hover:   oklch(from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3));
+--line:           oklch(from var(--paper) l c h / 0.12);             /* paper at 12% alpha   */
+
+/* light */
+--surface:        oklch(from var(--paper) calc(l + 0.04) calc(c * 0) h);   /* paper lifted to white */
+--accent-text:    oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5));
 ```
-primitives          semantic                 modes
-──────────          ────────                 ─────
-neutral.50   ──▶    --bg         ──▶       dark  (default)
-accent.500   ──▶    --accent     ──▶       light ([data-theme="light"])
-```
 
-Product code uses **semantic tokens only**. A semantic token always means the same *role* in every mode; its value is re-pointed per mode.
+- `l` = perceived lightness, `c` = chroma, `h` = hue. `calc(l + x)` lifts, `calc(c * x)` scales intensity, `calc(h ± x)` rotates hue. Alpha goes after the slash.
+- Because tokens reference the roots, **changing `--signal` re-derives hover, text, subtle, focus, scrim-independent accents and all status colors**. Changing `--ink` / `--paper` re-derives every neutral in both modes.
+- Relative color syntax ships in Chrome 119+, Safari 16.4+, Firefox 128+. No build step is needed. For non-CSS media, resolve the formulas once (the reference site shows computed values live).
 
 ## Semantic tokens
 
-| Token | Role | Dark | Light |
+Each role has one name in both modes. The formulas below are the source of truth; reference values (≈) are what the formulas currently evaluate to.
+
+### Dark (default)
+
+> Surfaces are ink lifted. Text is paper dimmed. Accent is Signal tuned. Status hues are Signal rotated.
+
+| Token | Role | Formula | ≈ |
 |---|---|---|---|
-| `--bg` | Canvas | `#0c0b0a` | `#f6f4f1` |
-| `--bg-subtle` | Secondary canvas, inset bands, code | `#11100f` | `#edebe7` |
-| `--surface` | Cards, panels resting on canvas | `#161513` | `#ffffff` |
-| `--surface-raised` | Menus, dialogs, overlays | `#232120` | `#ffffff` |
-| `--fg` | Primary text, icons | `#f6f4f1` | `#0c0b0a` |
-| `--fg-muted` | Secondary text | `#a29f9b` | `#484441` |
-| `--fg-subtle` | Tertiary text, metadata, placeholders | `#807c78` | `#605c58` |
-| `--fg-on-accent` | Text on accent fills | `#0c0b0a` | `#0c0b0a` |
-| `--inverse-bg` / `--inverse-fg` | High-contrast emphasis blocks | `#f6f4f1` / `#0c0b0a` | `#0c0b0a` / `#f6f4f1` |
-| `--line` | Hairline | `rgba(246,244,241,.12)` | `rgba(12,11,10,.12)` |
-| `--line-strong` | Input borders, emphasized rules | `rgba(246,244,241,.26)` | `rgba(12,11,10,.26)` |
-| `--accent` | Signal root | `#f75800` | `#f75800` |
-| `--accent-hover` | Signal hover | `#ff834b` | `#e04b00` |
-| `--accent-text` | Accent-colored text/icons on canvas | `#ff834b` | `#b73000` |
-| `--accent-subtle` | Tinted accent surface | `#310e05` | `#fef0e9` |
-| `--accent-fg` | Ink on Signal | `#0c0b0a` | `#0c0b0a` |
-| `--focus` | Focus outline | `#ff834b` | `#b73000` |
-| `--scrim` | Overlay dim | `rgba(0,0,0,.62)` | `rgba(12,11,10,.42)` |
-| `--success` / `--success-subtle` | Positive status | `#6cd092` / `#0b2516` | `#167645` / `#e1f4e6` |
-| `--warning` / `--warning-subtle` | Caution status | `#e6bf5d` / `#2a2009` | `#926000` / `#fbefd2` |
-| `--danger` / `--danger-subtle` | Error / destructive status | `#fd7273` / `#351313` | `#b3222b` / `#ffe8e6` |
+| `--bg` | Canvas | `--ink` | `#0c0b0a` |
+| `--bg-subtle` | Secondary canvas, inset bands | ink `l + 0.024` | `#11100f` |
+| `--surface` | Cards, panels | ink `l + 0.046` | `#161514` |
+| `--surface-raised` | Menus, dialogs, overlays | ink `l + 0.10` | `#232120` |
+| `--fg` | Primary text, icons | `--paper` | `#f6f4f1` |
+| `--fg-muted` | Secondary text | paper `l − 0.264` | `#a19f9c` |
+| `--fg-subtle` | Tertiary text, metadata, placeholders | paper `l − 0.379` | `#7e7d7a` |
+| `--inverse-bg` / `--inverse-fg` | High-contrast emphasis blocks | paper / ink | `#f6f4f1` / `#0c0b0a` |
+| `--line` | Hairline | paper at 12% | — |
+| `--line-strong` | Input borders, emphasized rules | paper at 26% | — |
+| `--accent` | Signal root | `--signal` | `#f75800` |
+| `--accent-hover` | Signal hover (and accent text on dark) | signal `l + 0.075, c × 0.80, h + 3` | `#ff834c` |
+| `--accent-text` | Accent text, links, icons | `--accent-hover` | `#ff834c` |
+| `--accent-subtle` | Tinted accent surface | signal `l − 0.446, c × 0.29, h − 4` | `#310e05` |
+| `--accent-fg` | Ink on Signal | `--ink` | `#0c0b0a` |
+| `--focus` | Focus outline | `--accent-text` | `#ff834c` |
+| `--success` / `--success-subtle` | Positive status | signal `l + 0.115, c × 0.625, h + 114` / `l − 0.427, c × 0.21, h + 115` | `#6ed092` / `#0b2516` |
+| `--warning` / `--warning-subtle` | Caution status | signal `l + 0.154, c × 0.6, h + 47` / `l − 0.416, c × 0.19, h + 45` | `#e7bf5d` / `#2a2009` |
+| `--danger` / `--danger-subtle` | Error, destructive | signal `l + 0.053, c × 0.82, h − 19` / `l − 0.426, c × 0.26, h − 18` | `#fd7274` / `#351313` |
+| `--scrim` | Overlay dim | ink at 62% | — |
 
-Primitives (`--neutral-*`, `--accent-50…950`) exist only to derive semantics. Do not use them directly in product code.
+### Light (opt-in via `[data-theme="light"]`)
 
-## The accent: one signal, many derivatives
+> Surfaces are paper lifted toward white. Text is paper dimmed toward ink. Accent is Signal darkened.
 
-There is one accent hue. The root is **Signal** `accent.500` (`#f75800`) — a warm international orange, sitting at the same point between red and yellow as a Swiss poster dot and an industrial safety mark. Every accent token is a derivative of this root:
+| Token | Role | Formula | ≈ |
+|---|---|---|---|
+| `--bg` | Canvas (paper) | `--paper` | `#f6f4f1` |
+| `--bg-subtle` | Secondary canvas | paper `l − 0.028` | `#edebe8` |
+| `--surface` | Cards, panels | paper `l + 0.04, c × 0` (white) | `#ffffff` |
+| `--surface-raised` | Overlays | `--surface` | `#ffffff` |
+| `--fg` | Primary text | `--ink` | `#0c0b0a` |
+| `--fg-muted` | Secondary text | paper `l − 0.578` | `#464542` |
+| `--fg-subtle` | Tertiary text | paper `l − 0.491` | `#5e5c5a` |
+| `--inverse-bg` / `--inverse-fg` | Emphasis blocks | ink / paper | `#0c0b0a` / `#f6f4f1` |
+| `--line` / `--line-strong` | Hairline / strong border | ink at 12% / 26% | — |
+| `--accent` | Signal root | `--signal` | `#f75800` |
+| `--accent-hover` | Signal hover | signal `l − 0.052, c × 0.94, h − 1` | `#e04b00` |
+| `--accent-text` | Accent text, links, icons | signal `l − 0.15, c × 0.855, h − 4.5` | `#b73000` |
+| `--accent-subtle` | Tinted accent surface | signal `l + 0.298, c × 0.087, h + 8` | `#fef0e9` |
+| `--accent-fg` | Ink on Signal | `--ink` | `#0c0b0a` |
+| `--focus` | Focus outline | `--accent-text` | `#b73000` |
+| `--success` / `--success-subtle` | Positive status | signal `l − 0.166, c × 0.55, h + 115` / `l + 0.283, c × 0.13, h + 114` | `#177646` / `#e1f4e6` |
+| `--warning` / `--warning-subtle` | Caution status | signal `l − 0.136, c × 0.54, h + 47` / `l + 0.288, c × 0.19, h + 47` | `#876700` / `#fbefd3` |
+| `--danger` / `--danger-subtle` | Error, destructive | signal `l − 0.166, c × 0.865, h − 17` / `l + 0.283, c × 0.12, h − 17` | `#b3222d` / `#ffe8e6` |
+| `--scrim` | Overlay dim | ink at 42% | — |
 
-| Step | Value | Used for |
-|---|---|---|
-| `accent.50` / `accent.950` | `#fef0e9` / `#310e05` | Subtle tinted surfaces per mode |
-| `accent.300` / `accent.400` | `#ffa37a` / `#ff834b` | Accent text and focus on dark, hover on dark |
-| `accent.500` | `#f75800` | **Root** — solid fills, selection, primary actions |
-| `accent.600` / `accent.700` | `#e04b00` / `#b73000` | Hover on light; accent text and focus on light |
-| `accent.800–950` | `#8c1f00` … `#310e05` | Deep tints, subtle surfaces on dark |
+## The accent: One Signal
+
+Signal (`#f75800`) is a warm international orange sitting between red and yellow — the same point as a Swiss poster dot and an industrial safety mark. Every accent and status color is a derivative of it.
 
 ### Rules of the signal
 
-1. **One per view.** A view has at most one primary signal element: the primary action, the active state, the selected item, the one number that matters. Everything else is monochrome.
-2. **Ink on Signal, never white.** `#f6f4f1` on `#f75800` is 3.31:1 — it fails. Ink (`--accent-fg`) is 5.95:1 and passes.
-3. **Small, precise marks.** Solid accent fills are for primary actions, focus outlines, selection, small geometric marks, and one data point. Large accent fields need a deliberate editorial reason, not default chrome.
+1. **One per view.** A view has at most one primary signal element: the primary action, the active state, the selected item, the one number that matters, or the fixed Signal module of a mark. Everything else is monochrome.
+2. **Ink on Signal, never white.** Paper (`#f6f4f1`) on Signal is 3.31:1 — it fails. Ink (`--accent-fg`) is 5.95:1 and passes.
+3. **Small, precise marks.** Solid accent fills are for primary actions, focus outlines, selection, small geometric marks, one data point, and the Signal module. Large Signal fields need a deliberate editorial reason, not default chrome.
 4. **Not decoration.** Static headings, icons, borders, chart series, and section backgrounds are monochrome unless the accent carries the "one thing that matters" meaning.
-5. **Status is not signal.** Never use accent for errors or warnings, and never use danger red as a brand accent.
+5. **Status is not signal.** Never use accent for errors or warnings, and never use danger red as a brand accent. Status hues exist only because the Signal root has been rotated in hue, desaturated, and re-lit for legibility.
+
+To see a lightness ladder derived from Signal, see the reference site: the accent specimen shows the root and its `ΔL` steps computed in the browser.
 
 ## Status colors
 
 Status colors are a last resort, not a palette. Reach for them only when words, shape, and position are not enough — and then still say it in words.
 
 - Always combine **three channels**: geometric glyph + text label + color.
-  - `success` → circle
-  - `warning` → triangle
-  - `danger` → square
+  - `success` → circle (hue ≈ +115° from Signal)
+  - `warning` → triangle (hue ≈ +47°)
+  - `danger` → square (hue ≈ −18°)
 - Use the `-subtle` token as background, the base token for the 2px rule, glyph, and uppercase label; body copy stays `--fg`.
 - A form field error uses `--danger` for the 1px border, glyph, and message. The message must state what happened and what to do next.
 - Never rely on color alone. Never use success/warning/danger as decorative colors.
 
 ## Contrast (verified)
 
-All text pairs are measured against WCAG 2.x relative luminance. Ratios below are for the semantic tokens in each mode:
+All text pairs are measured against WCAG 2.x relative luminance, rounded. Values are computed from the formulas above and checked live on the reference site in both modes:
 
 | Pair | Dark | Light | Requirement |
 |---|---|---|---|
 | `--fg` on `--bg` | 17.9 | 17.9 | AA 4.5 · AAA 7 |
 | `--fg-muted` on `--bg` | 7.5 | 8.8 | AA 4.5 · AAA 7 |
 | `--fg-subtle` on `--bg` | 4.8 | 6.0 | AA 4.5 |
-| `--accent-fg` on `--accent` | 5.95 | 5.95 | AA 4.5 |
+| `--accent-fg` on `--accent` | 5.9 | 5.9 | AA 4.5 |
 | `--accent-text` on `--bg` | 8.1 | 5.6 | AA 4.5 |
 | `--success` on `--success-subtle` | 8.6 | 4.9 | AA 4.5 |
-| `--warning` on `--warning-subtle` | 9.2 | 4.7 | AA 4.5 |
-| `--danger` on `--danger-subtle` | 6.3 | 5.6 | AA 4.5 |
+| `--warning` on `--warning-subtle` | 9.1 | 4.6 | AA 4.5 |
+| `--danger` on `--danger-subtle` | 6.2 | 5.6 | AA 4.5 |
 
-The reference site renders this table **live** from computed CSS values; the figures above are regenerated by hand when tokens change.
+Additional verified pairs (≈): `--accent-fg` on `--accent-hover` 8.1 / 4.8; `--accent-text` on `--accent-subtle` 7.2 / 5.5; `--fg` on surfaces 16.6 / 19.7; `--fg-muted` on surface 6.9 / 9.6. Changing a root or a formula requires re-checking.
+
+## Atmosphere fields (the exception)
+
+Flat monochrome surfaces remain the default. The single allowed gradient is an **atmosphere field** — Signal-derived color pools, blur, and grain used as scenery at threshold moments. It never replaces Signal as a functional color and never sits on controls or behind body copy. Full rules, recipe, and presets: [Atmosphere](atmosphere.md), [`tokens/atmosphere.css`](../../tokens/atmosphere.css).
 
 ## Forbidden
 
-Gradients · glows · colored shadows · extra hues · glass/transparency effects · pure `#000` or `#fff` as text on canvas (use `--fg`) · accent fills behind body copy · status color without glyph + label.
+Fixed colors beyond the three roots · raw hex/oklch values in product code · smooth or glossy decorative gradients (atmosphere fields only) · glows · colored shadows · extra hue families · glass/transparency effects · pure `#000`/`#fff` as text on canvas · accent fills behind body copy · status color without glyph + label.
 
 ## Open
 
-- Accent root hue is a v0.1 proposal — it lives in one primitive (`accent.500`) plus the mode mappings, so it can be swapped after seeing it in real projects.
-- Data-visualization palette is undecided. Expect monochrome series + a single accent series, and nothing more, unless a real need proves otherwise.
+- Data-visualization palette: monochrome series + one Signal series? Undecided.
+- Gradient presets and light-canvas atmosphere fields need refinement in real projects.

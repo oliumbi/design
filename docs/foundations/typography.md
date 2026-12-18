@@ -1,6 +1,6 @@
 # Typography
 
-Type does most of the work in Raster. Three families, two voices, a small scale, and a lot of whitespace.
+Type does most of the work in `design.oliumbi`. Three families, two voices, a small scale, and a lot of whitespace. Type is where [Essence](../principles.md) becomes visible first: one bold sentence, set simply, with room around it.
 
 - Tokens: [`tokens/base.json`](../../tokens/base.json) → `typography`, [`tokens/tokens.css`](../../tokens/tokens.css)
 - Fonts: [`tokens/fonts.css`](../../tokens/fonts.css), files in [`fonts/`](../../fonts/)
@@ -33,7 +33,6 @@ Both voices obey the same grid, the same whitespace, and the same monochrome pal
 | Token | Size | Leading | Tracking | Weight | Use |
 |---|---|---|---|---|---|
 | `--text-display` | `clamp(3.5rem, 9vw, 8.5rem)` | `--leading-display` 0.92 | `--tracking-display` −0.04em | 600 | Poster display. One per page. |
-| `--text-5xl` | 5rem (80px) | 0.95 | −0.04em | 600 | Fixed display when fluid is wrong |
 | `--text-4xl` | 3.5rem (56px) | 1.0 | −0.03em | 600 | Page title / hero secondary |
 | `--text-3xl` | 2.5rem (40px) | `--leading-tight` 1.1 | −0.02em | 600 | Section heading (h2) |
 | `--text-2xl` | 2rem (32px) | 1.15 | −0.02em | 600 | Subsection / h3, serif display accent |
@@ -100,3 +99,4 @@ Use `--font-mono` with `font-variant-numeric: tabular-nums` for counters, metric
 - Weights: sans 400 / 500 / 600 / 700; mono 400 / 500; serif 300 / 420 + italic. No 800–900 black, no synthetic bold.
 - Minimum readable size is 12px for sans body-adjacent text (11px only for mono labels). Never set paragraphs in `--fg-subtle` at 11px.
 - No text shadows, no letter-spacing on lowercase display type beyond the negative display tracking.
+- Names are part of typography: `.oliumbi` wordmarks are lowercase Geist (see [Naming](naming.md) and [Identity](identity.md)).

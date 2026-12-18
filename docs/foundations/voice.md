@@ -1,6 +1,8 @@
 # Voice
 
-Raster sounds the way it looks: plain, exact, quiet, and confident. Interface copy is written like a good technical editor would write it — every word earns its place.
+`design.oliumbi` sounds the way it looks: plain, exact, quiet, and confident. Interface copy is written like a good technical editor would write it — every word earns its place. When in doubt, cut a sentence and see if anything was lost.
+
+Language is half the system. [Naming](naming.md) covers what things are called; this document covers how the interface speaks.
 
 ## Tone
 
@@ -46,8 +48,13 @@ Avoid "Please", "Oops", "Whoops", "Successfully", "Are you sure?", "Submit", "OK
 - Dates: `18 Dec 2026` in interface copy; `2026-12-18` in logs and data.
 - Percentages: `82%`. Ranges: `4–8 items` (en dash).
 
+## Product & document names
+
+- Products are written as their official lowercase name: `design.oliumbi`, `apps.oliumbi`, `fhnw.oliumbi`. Never capitalize, never insert spaces around the dot. See [Naming](naming.md).
+- Features inside a product are common nouns in sentence case ("open Studio", "the cheatsheet") unless they are official product names.
+
 ## Writing for people and AI
 
 - Write copy that can be pasted into a prompt as a constraint: short, imperative, unambiguous.
-- Prefer the system's vocabulary ([vocabulary.md](../vocabulary.md)) when talking *about* the design: "block reveal", "signal", "hairline", "index label".
+- Prefer the system's vocabulary ([vocabulary.md](../vocabulary.md)) when talking *about* the design: "block reveal", "signal", "hairline", "rule", "index label", "atmosphere field".
 - When a UI string carries a design decision (e.g. an error that must pair with a glyph), note it in the feature's spec or PR rather than hiding it in code.

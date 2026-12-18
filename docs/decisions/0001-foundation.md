@@ -1,6 +1,8 @@
 # 0001 · Foundation
 
-- **Status:** Accepted — provisional (v0.1, foundation)
+> **Amended by [0002](0002-language-identity-and-derivation.md).** Kept as the historical record of the v0.1 foundation. The working name, token mirror files, square-only rounding, absolute gradient ban, and HTML-only site were superseded.
+
+- **Status:** Amended (originally accepted as v0.1 foundation)
 - **Date:** 2026-12-18
 - **Deciders:** Oliver + AI (initial dialog)
 - **Supersedes:** —
