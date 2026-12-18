@@ -3,8 +3,9 @@
    Dependency-free orchestration (plus the vendored Markdown parser):
    - theme + quiet-grid overlay + live OKLCH-derived color values
    - showcase scrollspy, section rule draws, specimen replay
-   - hash router: Showcase (#section) and Docs (#/docs/<id>) rendering the
-     repository's Markdown files in-design
+   - mark designer: notation v2 (sqr / tri / arc), clickable grid, copy SVG
+   - hash router: Showcase (#section) and Documentation (#/docs/<id>)
+     rendering the repository's Markdown files in-design
    ========================================================================== */
 (() => {
   "use strict";
@@ -19,23 +20,26 @@
   const DOCS = [
     { id: "overview", title: "Overview", group: "Start", file: "README.md", description: "What design.oliumbi is, what lives in the repository, and how to use it in a project." },
     { id: "principles", title: "Principles", group: "Start", file: "docs/principles.md", description: "Seven ideas that settle the rest — from essence and grid to motion and one vocabulary." },
+    { id: "taste", title: "Taste", group: "Start", file: "docs/taste.md", description: "Dos & Don'ts distilled from feedback — the instincts that decide when a rule is ambiguous." },
 
     { id: "voice", title: "Voice", group: "Language", file: "docs/foundations/voice.md", description: "How the interface sounds: plain, exact, quiet, sentence case, with patterns for microcopy." },
-    { id: "naming", title: "Naming", group: "Language", file: "docs/foundations/naming.md", description: "The .oliumbi namespace, naming as design, and conventions for names in code and documents." },
+    { id: "naming", title: "Naming", group: "Language", file: "docs/foundations/naming.md", description: "The .oliumbi namespace, careful full-word names, and conventions for names in code and documents." },
     { id: "vocabulary", title: "Vocabulary", group: "Language", file: "docs/vocabulary.md", description: "The shared words people and AI use to talk about the design." },
 
     { id: "color", title: "Color", group: "Visual foundations", file: "docs/foundations/color.md", description: "Three roots — ink, paper, signal — and every semantic and status color derived in OKLCH." },
     { id: "atmosphere", title: "Atmosphere", group: "Visual foundations", file: "docs/foundations/atmosphere.md", description: "One Signal-built field: its token derivations, recipe, rules and usage." },
     { id: "typography", title: "Typography", group: "Visual foundations", file: "docs/foundations/typography.md", description: "Geist, Geist Mono and Newsreader in two voices: interface and editorial." },
     { id: "grid", title: "Grid & Space", group: "Visual foundations", file: "docs/foundations/grid-and-space.md", description: "The quiet 12-column grid, whitespace as the first material, and the radius language." },
+    { id: "icons", title: "Icons", group: "Visual foundations", file: "docs/foundations/icons.md", description: "Lucide line icons only: sizes, stroke, usage rules, and what is not an icon." },
     { id: "layout", title: "Layout & presentation", group: "Visual foundations", file: "docs/foundations/layout.md", description: "Composition principles, page anatomy, layout patterns, and rules for decks, documents and print." },
     { id: "userflow", title: "Userflow", group: "Visual foundations", file: "docs/foundations/userflow.md", description: "Entrance → orientation → action → feedback → exit: states, forms, navigation and threshold moments." },
     { id: "motion", title: "Motion", group: "Visual foundations", file: "docs/foundations/motion.md", description: "Fast, precise, quiet: duration tokens, easings, Rule draw and Block reveal." },
     { id: "interaction", title: "Interaction", group: "Visual foundations", file: "docs/foundations/interaction.md", description: "Five states, buttons, inputs, callouts, overlays and the interaction checklist." },
-    { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "Marks are written, not drawn: a 4 × 4 grid, fixed Signal square, five-line notation and six wordmark pairings." },
+    { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "Marks are written, not drawn: a 4 × 4 grid, fixed Signal square, three-letter notation, the Mark designer and six wordmark pairings." },
 
     { id: "agents", title: "AI contract", group: "System", file: "AGENTS.md", description: "AGENTS.md — the normative contract, playbooks and definition of done for AI agents." },
-    { id: "adr-0005", title: "Decision 0005", group: "System", file: "docs/decisions/0005-gutters-and-docs-navigation.md", description: "Mark grid gutters, the redesigned docs navigation and editorial chrome — amends 0004." },
+    { id: "adr-0006", title: "Decision 0006", group: "System", file: "docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md", description: "Notation v2, mark designer, documentation rework, Lucide icons, taste, naming and stable states — amends 0005." },
+    { id: "adr-0005", title: "Decision 0005", group: "System", file: "docs/decisions/0005-gutters-and-docs-navigation.md", description: "Mark grid gutters, the documentation navigation redesign and editorial chrome — amended by 0006." },
     { id: "adr-0004", title: "Decision 0004", group: "System", file: "docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md", description: "4 × 4 mark notation, color tiles, wordmark pairings, scrollbars and flow — amended by 0005." },
     { id: "adr-0003", title: "Decision 0003", group: "System", file: "docs/decisions/0003-atmosphere-kit-and-bolder-surface.md", description: "Atmosphere as token and the bolder surface — amended by 0004." },
     { id: "adr-0002", title: "Decision 0002", group: "System", file: "docs/decisions/0002-language-identity-and-derivation.md", description: "Language, identity and token derivation — amended by 0003." },
@@ -68,6 +72,21 @@
     } catch (err) {
       return clean.replace(/^(\.\.\/)+/, "").replace(/^\.\//, "");
     }
+  }
+
+  /* ---------- Icons — Lucide (24-grid, stroke 2, currentColor) -------------- */
+  const ICON_PATHS = {
+    "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "arrow-left": '<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    shuffle: '<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>',
+    "grid-2x2": '<path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/>',
+  };
+
+  function icon(name, size = 16, extraClass = "") {
+    return `<svg class="icon${extraClass ? ` ${extraClass}` : ""}" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICON_PATHS[name] || ""}</svg>`;
   }
 
   /* ---------- Color resolution (rgb + oklch) & contrast math --------------- */
@@ -222,7 +241,7 @@
 
   document.querySelectorAll("[data-toggle-grid]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (body.dataset.view === "docs") return;
+      if (body.dataset.view !== "showcase") return;
       applyGrid(body.dataset.grid !== "on");
     });
   });
@@ -327,10 +346,11 @@
   });
 
   /* ======================================================================
-     Docs reader + router
+     Documentation reader + router
      ====================================================================== */
   const showcasePanel = document.querySelector('[data-view-panel="showcase"]');
   const docsPanel = document.querySelector('[data-view-panel="docs"]');
+  const designerPanel = document.querySelector('[data-view-panel="designer"]');
   const docArticle = document.getElementById("doc-article");
   const tocNav = document.querySelector('.toc[data-nav="showcase"]');
   const docsNavSidebar = document.querySelector('.docs-nav[data-nav="docs"]');
@@ -376,50 +396,86 @@
     ].join("");
   }
 
+  function revealActiveMobileDoc() {
+    if (!docsMobileNav || docsMobileNav.offsetParent === null) return;
+    const active = docsMobileNav.querySelector('[aria-current="page"]');
+    if (!active) return;
+    const left = active.offsetLeft - (docsMobileNav.clientWidth - active.offsetWidth) / 2;
+    docsMobileNav.scrollTo({ left: Math.max(0, left), behavior: "instant" });
+  }
+
+  function revealActiveSidebarDoc() {
+    const scroll = document.querySelector(".sidebar-scroll");
+    if (!scroll || scroll.offsetParent === null) return;
+    const active = scroll.querySelector('.docs-link[aria-current="page"]');
+    if (!active) return;
+    const rect = active.getBoundingClientRect();
+    const box = scroll.getBoundingClientRect();
+    if (rect.top < box.top + 8 || rect.bottom > box.bottom - 8) {
+      scroll.scrollTop += rect.top - box.top - (box.height - rect.height) / 2;
+    }
+  }
+
   function setActiveDocNav(id) {
     document.querySelectorAll("[data-doc-link]").forEach((link) => {
       if (link.dataset.docLink === id) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
+    if (id) {
+      window.requestAnimationFrame(() => {
+        revealActiveSidebarDoc();
+        revealActiveMobileDoc();
+      });
+    }
   }
 
   function setView(view) {
     body.dataset.view = view;
     showcasePanel.hidden = view !== "showcase";
     docsPanel.hidden = view !== "docs";
+    if (designerPanel) designerPanel.hidden = view !== "designer";
     tocNav.hidden = view !== "showcase";
     docsNavSidebar.hidden = view !== "docs";
     viewLinks.forEach((link) => {
       if (link.dataset.viewLink === view) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });
-    if (view === "docs") applyGrid(false);
+    if (view !== "showcase") applyGrid(false);
   }
 
-  function renderDocsIndex() {
+  function docsBreadcrumb(group, title) {
+    const parts = [`<a href="#/docs">Documentation</a>`];
+    if (group) {
+      parts.push(`<a href="#/docs?group=${slugify(group)}">${escapeHtml(group)}</a>`);
+    }
+    if (title) {
+      parts.push(`<span aria-current="page">${escapeHtml(title)}</span>`);
+    }
+    return `<nav class="doc-breadcrumb" aria-label="Breadcrumb">${parts.join('<span class="doc-breadcrumb-sep" aria-hidden="true">/</span>')}</nav>`;
+  }
+
+  function renderDocsIndex(groupSlug) {
     const groups = groupDocs();
+    const chips = ["Documentation", `${DOCS.length} documents`, "Markdown source"];
     docArticle.innerHTML = `
-      <header class="doc-masthead">
-        <div class="doc-mast-info">
-          <p class="doc-mast-kicker">
-            <span class="signal-mark" aria-hidden="true"></span>
-            <span class="label">Docs / Index</span>
-            <span class="label">Markdown source · rendered in-design</span>
-          </p>
+      <section class="docs-cover atmosphere" aria-labelledby="docs-cover-title">
+        <div class="atmosphere-grid" aria-hidden="true"></div>
+        <div class="docs-cover-inner">
+          <p class="docs-cover-chips">${chips.map((chip) => `<span class="docs-cover-chip">${escapeHtml(chip)}</span>`).join("")}</p>
+          <h1 class="docs-cover-title" id="docs-cover-title">Read the system.</h1>
         </div>
-        <div class="doc-mast-index" aria-hidden="true">
-          <span class="doc-mast-num">${DOC_TOTAL}</span>
-          <span class="label">Documents</span>
-        </div>
-      </header>
-      <h1 class="doc-title">Documentation</h1>
-      <p class="doc-lead">The specification you are looking at. Every page is a Markdown file in this repository, rendered in the design it describes — read it while experiencing it.</p>
+      </section>
+      <p class="docs-cover-lead">The specification you are looking at. Every page is a Markdown file in this repository, rendered in the design it describes — read it while experiencing it.</p>
       <div class="docs-index">
         ${groups
-          .map(
-            (group) => `
-          <section class="docs-index-group" aria-label="${escapeHtml(group.name)}">
-            <h2 class="docs-index-heading"><span class="label">${escapeHtml(group.name)}</span><span class="label docs-group-count">${String(group.docs.length).padStart(2, "0")}</span></h2>
+          .map((group) => {
+            const slug = slugify(group.name);
+            return `
+          <section class="docs-index-group" id="group-${slug}" data-index-group="${slug}" aria-labelledby="group-${slug}-title">
+            <h2 class="docs-index-heading" id="group-${slug}-title">
+              <span class="docs-index-group-name">${escapeHtml(group.name)}</span>
+              <span class="label docs-group-count">${String(group.docs.length).padStart(2, "0")}</span>
+            </h2>
             <div class="docs-index-list">
               ${group.docs
                 .map(
@@ -428,28 +484,31 @@
                   <span class="docs-index-num label">${DOC_NUMBER.get(doc.id)}</span>
                   <span class="docs-index-title">${escapeHtml(doc.title)}</span>
                   <span class="docs-index-desc">${escapeHtml(doc.description)}</span>
-                  <span class="docs-index-go" aria-hidden="true">→</span>
+                  <span class="docs-index-go">${icon("arrow-right", 16)}</span>
                 </a>`
                 )
                 .join("")}
             </div>
-          </section>`
-          )
+          </section>`;
+          })
           .join("")}
       </div>`;
     setActiveDocNav("index");
     document.title = "Documentation — design.oliumbi";
     requestScrollProgress();
+    if (groupSlug) {
+      const target = docArticle.querySelector(`[data-index-group="${groupSlug}"]`);
+      if (target) {
+        window.requestAnimationFrame(() => target.scrollIntoView({ behavior: "instant", block: "start" }));
+      }
+    }
   }
 
   function renderDocError(doc, error) {
     docArticle.innerHTML = `
-      <header class="doc-kicker">
-        <span class="label">Docs / ${escapeHtml(doc.title)}</span>
-        <span class="label doc-kicker-file">${escapeHtml(doc.file)}</span>
-      </header>
+      ${docsBreadcrumb(doc.group, doc.title)}
       <div class="doc-error">
-        <p>Could not load <code>${escapeHtml(doc.file)}</code>. The Docs reader fetches Markdown files, so the repository has to be served over HTTP.</p>
+        <p>Could not load <code>${escapeHtml(doc.file)}</code>. The Documentation reader fetches Markdown files, so the repository has to be served over HTTP.</p>
         <pre><code>npx serve .
 # → http://localhost:3000/site/</code></pre>
         <p class="label">${escapeHtml(String(error))}</p>
@@ -458,12 +517,12 @@
 
   function renderDocNotFound(id) {
     docArticle.innerHTML = `
-      <header class="doc-kicker"><span class="label">Docs / Not found</span></header>
+      ${docsBreadcrumb(null, "Not found")}
       <h1 class="doc-title">No document called “${escapeHtml(id)}”.</h1>
       <p class="doc-lead">The link may be out of date. The index lists every document in this repository.</p>
       <p><a class="inline-link" href="#/docs">Open the documentation index</a></p>`;
     setActiveDocNav(null);
-    document.title = "Not found — design.oliumbi Docs";
+    document.title = "Not found — design.oliumbi Documentation";
   }
 
   function renderMarkdown(markdown, doc) {
@@ -487,7 +546,7 @@
       if (heading.tagName === "H2") tocItems.push({ id, text: heading.textContent.trim() });
     });
 
-    // Links: .md → in-app doc route, repo files → GitHub, external → new tab
+    // Links: .md → in-app document route, repo files → GitHub, external → new tab
     container.querySelectorAll("a[href]").forEach((link) => {
       const href = link.getAttribute("href") || "";
       if (href.startsWith("#")) return;
@@ -515,7 +574,7 @@
       if (/^(https?:|data:)/i.test(src)) return;
       const repoPath = resolveRepoPath(src, doc.file);
       img.setAttribute("src", `../${repoPath}`);
-      img.setAttribute("loading", "lazy");
+      img.setAttribute("loading", "eager");
       if (repoPath.startsWith("identity/")) {
         const chip = document.createElement("span");
         chip.className = repoPath.includes("/kit/") ? "mark-chip mark-chip-sm" : "mark-chip";
@@ -550,18 +609,49 @@
     const index = DOCS.findIndex((entry) => entry.id === doc.id);
     const prev = index > 0 ? DOCS[index - 1] : null;
     const next = index < DOCS.length - 1 ? DOCS[index + 1] : null;
-    const footLink = (entry, direction) =>
-      entry
-        ? `<a class="doc-foot-link doc-foot-${direction}" href="#/docs/${entry.id}"><span class="label doc-foot-label">${direction === "prev" ? "← Previous" : "Next →"} · ${DOC_NUMBER.get(entry.id)}</span><span class="doc-foot-title">${escapeHtml(entry.title)}</span></a>`
-        : '<span class="doc-foot-empty" aria-hidden="true"></span>';
-    const footHtml = `<nav class="doc-foot" aria-label="Document navigation">${footLink(prev, "prev")}${footLink(next, "next")}</nav>`;
+
+    const neighbor = (entry, direction) => {
+      if (!entry) return '<span class="timeline-neighbor timeline-empty" aria-hidden="true"></span>';
+      const arrow = direction === "prev" ? icon("arrow-left", 18) : icon("arrow-right", 18);
+      return `<a class="timeline-neighbor timeline-${direction}" href="#/docs/${entry.id}">
+        ${direction === "prev" ? arrow : ""}
+        <span class="timeline-neighbor-text">
+          <span class="label timeline-neighbor-label">${direction === "prev" ? "Previous" : "Next"} · ${DOC_NUMBER.get(entry.id)}</span>
+          <span class="timeline-neighbor-title">${escapeHtml(entry.title)}</span>
+        </span>
+        ${direction === "next" ? arrow : ""}
+      </a>`;
+    };
+
+    const ticks = DOCS.map((entry, i) => `<span class="${i < index ? "is-past" : i === index ? "is-current" : ""}"></span>`).join("");
+
+    const timelineHtml = `
+      <section class="doc-timeline" aria-labelledby="timeline-label">
+        <div class="timeline-head">
+          <p class="label timeline-label" id="timeline-label">Document timeline</p>
+          <p class="label timeline-count"><span id="timeline-num">${DOC_NUMBER.get(doc.id)}</span> / ${DOC_TOTAL}</p>
+        </div>
+        <div class="timeline-readout">
+          <p class="label timeline-group" id="timeline-group">${escapeHtml(doc.group)}</p>
+          <p class="timeline-title" id="timeline-title">${escapeHtml(doc.title)}</p>
+        </div>
+        <div class="timeline-control">
+          <input class="timeline-range" id="timeline-range" type="range" min="0" max="${DOCS.length - 1}" step="1" value="${index}" aria-label="Document timeline — drag to choose a document" aria-valuetext="${escapeHtml(doc.title)}">
+          <div class="timeline-ticks" id="timeline-ticks" aria-hidden="true">${ticks}</div>
+        </div>
+        <nav class="timeline-neighbors" aria-label="Neighboring documents">
+          ${neighbor(prev, "prev")}
+          ${neighbor(next, "next")}
+        </nav>
+      </section>`;
 
     return `
+      ${docsBreadcrumb(doc.group, doc.title)}
       <header class="doc-masthead">
         <div class="doc-mast-info">
           <p class="doc-mast-kicker">
             <span class="signal-mark" aria-hidden="true"></span>
-            <span class="label">Docs / ${escapeHtml(doc.group)}</span>
+            <span class="label">Chapter ${DOC_NUMBER.get(doc.id)}</span>
             <span class="label doc-mast-file">${escapeHtml(doc.file)}</span>
           </p>
         </div>
@@ -572,8 +662,35 @@
       </header>
       ${tocHtml}
       <div class="doc-body">${container.innerHTML}</div>
-      ${footHtml}`;
+      ${timelineHtml}`;
   }
+
+  function updateTimelinePreview(value) {
+    const entry = DOCS[Number(value)];
+    if (!entry) return;
+    const titleEl = document.getElementById("timeline-title");
+    const groupEl = document.getElementById("timeline-group");
+    const numEl = document.getElementById("timeline-num");
+    const range = document.getElementById("timeline-range");
+    if (titleEl) titleEl.textContent = entry.title;
+    if (groupEl) groupEl.textContent = entry.group;
+    if (numEl) numEl.textContent = DOC_NUMBER.get(entry.id);
+    if (range) range.setAttribute("aria-valuetext", entry.title);
+    document.querySelectorAll("#timeline-ticks span").forEach((tick, i) => {
+      tick.className = i < Number(value) ? "is-past" : i === Number(value) ? "is-current" : "";
+    });
+  }
+
+  docArticle.addEventListener("input", (event) => {
+    if (event.target && event.target.id === "timeline-range") updateTimelinePreview(event.target.value);
+  });
+
+  docArticle.addEventListener("change", (event) => {
+    if (event.target && event.target.id === "timeline-range") {
+      const entry = DOCS[Number(event.target.value)];
+      if (entry && entry.id !== currentDocId) location.hash = `#/docs/${entry.id}`;
+    }
+  });
 
   async function showDoc(id) {
     const doc = DOC_BY_ID.get(id);
@@ -583,19 +700,17 @@
       return;
     }
     setActiveDocNav(id);
-    document.title = `${doc.title} — design.oliumbi Docs`;
+    document.title = `${doc.title} — design.oliumbi Documentation`;
     scrollToTop();
 
     if (docCache.has(id)) {
       docArticle.innerHTML = docCache.get(id);
+      requestScrollProgress();
       return;
     }
 
     docArticle.innerHTML = `
-      <header class="doc-kicker">
-        <span class="label">Docs / ${escapeHtml(doc.title)}</span>
-        <span class="label doc-kicker-file">${escapeHtml(doc.file)}</span>
-      </header>
+      ${docsBreadcrumb(doc.group, doc.title)}
       <p class="doc-loading label">Loading document…</p>`;
 
     try {
@@ -615,9 +730,15 @@
 
   function parseHash() {
     const hash = location.hash || "";
+    if (hash === "#/designer" || hash.startsWith("#/designer/") || hash.startsWith("#/designer?")) {
+      return { view: "designer" };
+    }
     if (hash.startsWith("#/docs")) {
-      const rest = hash.slice("#/docs".length).replace(/^\/+/, "").replace(/\/+$/, "");
-      return { view: "docs", id: rest ? decodeURIComponent(rest) : null };
+      const after = hash.slice("#/docs".length).replace(/^\/+/, "");
+      const [pathPart, queryPart = ""] = after.split("?");
+      const cleanPath = pathPart.replace(/\/+$/, "");
+      const params = new URLSearchParams(queryPart);
+      return { view: "docs", id: cleanPath ? decodeURIComponent(cleanPath) : null, group: params.get("group") };
     }
     return { view: "showcase", anchor: hash && hash !== "#" ? decodeURIComponent(hash.slice(1)) : null };
   }
@@ -649,12 +770,20 @@
 
   async function applyRoute() {
     const route = parseHash();
+    if (route.view === "designer") {
+      setView("designer");
+      currentDocId = null;
+      document.title = "Mark designer — design.oliumbi";
+      scrollToTop();
+      requestScrollProgress();
+      return;
+    }
     if (route.view === "docs") {
       setView("docs");
       if (!route.id) {
         currentDocId = "index";
-        renderDocsIndex();
-        scrollToTop();
+        renderDocsIndex(route.group || null);
+        if (!route.group) scrollToTop();
       } else {
         currentDocId = route.id;
         await showDoc(route.id);
@@ -694,11 +823,16 @@
 
   window.addEventListener("hashchange", applyRoute);
 
-  /* ---------- Showcase: mark notation lab ----------------------------------- */
+  /* ---------- Mark designer (notation v2) ---------------------------------- */
   const NOTATION_CORNERS = { tl: [0, 0], tr: [11, 0], bl: [0, 11], br: [11, 11] };
   const NOTATION_OPPOSITE = { tl: "br", tr: "bl", bl: "tr", br: "tl" };
   const NOTATION_ADJACENT = { tl: ["tr", "bl"], tr: ["tl", "br"], bl: ["tl", "br"], br: ["tr", "bl"] };
-  const KIT_INITIAL = "arc 2-3,1-2 !br\nblock 1,1-2\nblock 1-2,3-4";
+  const NOTATION_PRESETS = {
+    design: "tri 1-2,1-2 !bl\nsqr 1,2\nsqr 3,1\nsqr 3,2\nsqr 4,1-2\narc 1-2,3-4 !tr",
+    apps: "arc 1-2,1-2 !bl\nsqr 3-4,1-2\nsqr 1-2,3-4",
+    fhnw: "sqr 1-4,1\ntri 1-2,3-4 !tr",
+  };
+  const KIT_INITIAL = "arc 2-3,1-2 !br\nsqr 1,1-2\nsqr 1-2,3-4";
 
   // 4 x 4 grid: 4.5-unit cells with 2-unit gutters, 4-unit margin (starts 4, 10.5, 17, 23.5).
   function cellStart(x) {
@@ -748,89 +882,138 @@
 
   function parseNotation(text) {
     const paths = [];
+    const commands = [];
+    const errors = [];
     const cells = new Set();
-    for (const raw of String(text).split(/\n|;/)) {
-      const line = raw.trim();
-      if (!line || line.startsWith("#")) continue;
-      const parts = line.split(/\s+/);
-      const cmd = parts[0];
-      if (cmd === "block") {
-        const m = (parts[1] || "").match(/^(\d)(?:-(\d))?,(\d)(?:-(\d))?$/);
-        if (!m) continue;
-        const x1 = Number(m[1]);
-        const x2 = Number(m[2] || m[1]);
-        const y1 = Number(m[3]);
-        const y2 = Number(m[4] || m[3]);
-        if ([x1, x2, y1, y2].some((v) => v < 1 || v > 4) || x1 > x2 || y1 > y2) continue;
-        paths.push(rectPath(x1, y1, x2, y2));
-        for (let x = x1; x <= x2; x += 1) for (let y = y1; y <= y2; y += 1) cells.add(`${x},${y}`);
-      } else if (cmd === "half") {
-        const c1 = (parts[1] || "").split(",").map(Number);
-        const c2 = (parts[2] || "").split(",").map(Number);
-        if (c1.length !== 2 || c2.length !== 2 || [...c1, ...c2].some((v) => !Number.isInteger(v) || v < 1 || v > 4)) continue;
-        const x1 = Math.min(c1[0], c2[0]);
-        const x2 = Math.max(c1[0], c2[0]);
-        const y1 = Math.min(c1[1], c2[1]);
-        const y2 = Math.max(c1[1], c2[1]);
-        if (x2 - x1 + (y2 - y1) !== 1) continue;
-        paths.push(rectPath(x1, y1, x2, y2));
-        cells.add(c1.join(","));
-        cells.add(c2.join(","));
-      } else if (cmd === "tri" || cmd === "arc") {
-        const m = (parts[1] || "").match(/^(\d)-(\d),(\d)-(\d)$/);
-        const corner = (parts[2] || "").replace("!", "");
-        if (!m || !NOTATION_CORNERS[corner]) continue;
-        const x1 = Number(m[1]);
-        const x2 = Number(m[2]);
-        const y1 = Number(m[3]);
-        const y2 = Number(m[4]);
-        if (x1 < 1 || y1 < 1 || x2 > 4 || y2 > 4 || x2 - x1 !== 1 || y2 - y1 !== 1) continue;
-        const path = regionPath(cmd, x1, y1, corner);
-        if (!path) continue;
-        paths.push(path);
-        const skipped = { tl: [x1, y1], tr: [x2, y1], bl: [x1, y2], br: [x2, y2] }[corner];
-        for (let x = x1; x <= x2; x += 1) {
-          for (let y = y1; y <= y2; y += 1) {
-            if (x === skipped[0] && y === skipped[1]) continue;
-            cells.add(`${x},${y}`);
+    const lines = String(text).split(/\r?\n/);
+    lines.forEach((rawLine, lineIndex) => {
+      rawLine.split(";").forEach((segment) => {
+        const line = segment.trim();
+        if (!line || line.startsWith("#")) return;
+        const parts = line.split(/\s+/);
+        const cmd = parts[0];
+        const fail = (message) => errors.push({ line: lineIndex + 1, message });
+
+        if (cmd === "sqr") {
+          const m = (parts[1] || "").match(/^([1-4])(?:-([1-4]))?,([1-4])(?:-([1-4]))?$/);
+          if (!m || parts.length !== 2) {
+            fail("Expected sqr x,y or sqr x1-x2,y1-y2 (coordinates 1–4).");
+            return;
           }
+          const x1 = Number(m[1]);
+          const x2 = Number(m[2] || m[1]);
+          const y1 = Number(m[3]);
+          const y2 = Number(m[4] || m[3]);
+          if (x1 > x2 || y1 > y2) {
+            fail("Ranges go from low to high, e.g. sqr 1-4,1.");
+            return;
+          }
+          paths.push(rectPath(x1, y1, x2, y2));
+          const covered = [];
+          for (let x = x1; x <= x2; x += 1) {
+            for (let y = y1; y <= y2; y += 1) {
+              const key = `${x},${y}`;
+              cells.add(key);
+              covered.push(key);
+            }
+          }
+          commands.push({ raw: line, line: lineIndex, cmd: "sqr", x1, x2, y1, y2, isSingleCell: x1 === x2 && y1 === y2, cells: covered });
+        } else if (cmd === "tri" || cmd === "arc") {
+          const m = (parts[1] || "").match(/^([1-4])-([1-4]),([1-4])-([1-4])$/);
+          const corner = (parts[2] || "").replace("!", "");
+          if (!m || !NOTATION_CORNERS[corner] || parts.length !== 3) {
+            fail(`Expected ${cmd} x1-x2,y1-y2 !corner (2 × 2 region; tl tr bl br).`);
+            return;
+          }
+          const x1 = Number(m[1]);
+          const x2 = Number(m[2]);
+          const y1 = Number(m[3]);
+          const y2 = Number(m[4]);
+          if (x2 - x1 !== 1 || y2 - y1 !== 1) {
+            fail(`Use a 2 × 2 region, e.g. ${cmd} 1-2,1-2 !br.`);
+            return;
+          }
+          const path = regionPath(cmd, x1, y1, corner);
+          if (!path) {
+            fail("That region could not be drawn.");
+            return;
+          }
+          paths.push(path);
+          const skipped = { tl: [x1, y1], tr: [x2, y1], bl: [x1, y2], br: [x2, y2] }[corner];
+          const covered = [];
+          for (let x = x1; x <= x2; x += 1) {
+            for (let y = y1; y <= y2; y += 1) {
+              if (x === skipped[0] && y === skipped[1]) continue;
+              const key = `${x},${y}`;
+              cells.add(key);
+              covered.push(key);
+            }
+          }
+          commands.push({ raw: line, line: lineIndex, cmd, x1, x2, y1, y2, corner, cells: covered });
+        } else {
+          fail(`Unknown command "${cmd}". Use sqr, tri or arc.`);
         }
-      }
-    }
-    return { d: paths.join(""), cells: [...cells] };
+      });
+    });
+    return { d: paths.join(""), cells: [...cells], commands, errors };
   }
 
-  function notationMarkup(notation) {
-    const { d } = parseNotation(notation);
-    return `<rect width="32" height="32" rx="4" fill="currentColor"/><path fill="var(--bg)" d="${d}"/><rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>`;
+  function notationMarkup(notationOrParsed) {
+    const parsed = typeof notationOrParsed === "string" ? parseNotation(notationOrParsed) : notationOrParsed;
+    return `<rect width="32" height="32" rx="4" fill="currentColor"/><path fill="var(--bg)" d="${parsed.d}"/><rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>`;
   }
 
-  // 68 free-area primitives: 12 blocks, 16 halves, 20 triangles, 20 arcs.
+  function standaloneSvg(parsed) {
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Mark">
+  <rect width="32" height="32" rx="4" fill="#0c0b0a"/>
+  <path d="${parsed.d}" fill="#f6f4f1"/>
+  <rect x="17" y="17" width="11" height="11" fill="#f75800"/>
+</svg>
+`;
+  }
+
+  // 91 free-area primitives: 51 rectangles (12 cells + 39 stretched), 20 triangles, 20 arcs.
   function buildNotationCatalog() {
     const free = (x, y) => x >= 1 && x <= 4 && y >= 1 && y <= 4 && !(x >= 3 && y >= 3);
     const all = [];
-    for (let y = 1; y <= 4; y += 1) {
-      for (let x = 1; x <= 4; x += 1) {
-        if (!free(x, y)) continue;
-        all.push(`block ${x},${y}`);
-        if (free(x + 1, y)) all.push(`half ${x},${y} ${x + 1},${y}`);
-        if (free(x, y + 1)) all.push(`half ${x},${y} ${x},${y + 1}`);
+    for (let y1 = 1; y1 <= 4; y1 += 1) {
+      for (let y2 = y1; y2 <= 4; y2 += 1) {
+        for (let x1 = 1; x1 <= 4; x1 += 1) {
+          for (let x2 = x1; x2 <= 4; x2 += 1) {
+            let ok = true;
+            for (let x = x1; x <= x2 && ok; x += 1) {
+              for (let y = y1; y <= y2; y += 1) {
+                if (!free(x, y)) {
+                  ok = false;
+                  break;
+                }
+              }
+            }
+            if (!ok) continue;
+            const xs = x1 === x2 ? `${x1}` : `${x1}-${x2}`;
+            const ys = y1 === y2 ? `${y1}` : `${y1}-${y2}`;
+            const text = `sqr ${xs},${ys}`;
+            all.push({ text, cells: parseNotation(text).cells });
+          }
+        }
       }
     }
     for (let y = 1; y <= 3; y += 1) {
       for (let x = 1; x <= 3; x += 1) {
         if (![[x, y], [x + 1, y], [x, y + 1], [x + 1, y + 1]].every(([cx, cy]) => free(cx, cy))) continue;
         for (const corner of ["tl", "tr", "bl", "br"]) {
-          all.push(`tri ${x}-${x + 1},${y}-${y + 1} !${corner}`);
-          all.push(`arc ${x}-${x + 1},${y}-${y + 1} !${corner}`);
+          for (const cmd of ["tri", "arc"]) {
+            const text = `${cmd} ${x}-${x + 1},${y}-${y + 1} !${corner}`;
+            all.push({ text, cells: parseNotation(text).cells });
+          }
         }
       }
     }
-    return all.map((text) => ({ text, cells: parseNotation(text).cells }));
+    return all;
   }
 
   function randomNotation(catalog, previousNotation) {
-    for (let attempt = 0; attempt < 80; attempt += 1) {
+    for (let attempt = 0; attempt < 120; attempt += 1) {
       const count = 2 + Math.floor(Math.random() * 3); // 2–4 disjoint shapes
       const chosen = [];
       const used = new Set();
@@ -851,20 +1034,176 @@
     return KIT_INITIAL;
   }
 
-  function setupNotationLab() {
+  function removeSingleSqr(text, x, y) {
+    const lines = String(text).split(/\r?\n/);
+    const out = [];
+    for (const raw of lines) {
+      const segments = raw.split(";").map((segment) => segment.trim()).filter(Boolean);
+      const kept = segments.filter((segment) => {
+        const m = segment.match(/^sqr\s+(\d+)\s*,\s*(\d+)$/);
+        return !(m && Number(m[1]) === x && Number(m[2]) === y);
+      });
+      if (kept.length) out.push(kept.join("; "));
+      else if (!raw.trim()) out.push("");
+    }
+    return out.join("\n").replace(/^\n+|\n+$/g, "");
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    document.execCommand("copy");
+    area.remove();
+  }
+
+  function setupMarkEditor() {
     const preview = document.getElementById("kit-preview-svg");
-    const codeEl = document.getElementById("kit-code");
-    const button = document.getElementById("kit-generate");
-    if (!preview || !codeEl || !button) return;
+    const input = document.getElementById("kit-code");
+    const cellsEl = document.getElementById("editor-cells");
+    const errorsEl = document.getElementById("editor-errors");
+    const statusEl = document.getElementById("editor-status");
+    const generateBtn = document.getElementById("kit-generate");
+    const copyBtn = document.getElementById("kit-copy");
+    const copyLabel = document.getElementById("kit-copy-label");
+    const copyIcon = document.getElementById("kit-copy-icon");
+    if (!preview || !input || !cellsEl) return;
+
     const catalog = buildNotationCatalog();
-    let current = KIT_INITIAL;
-    const render = (notation) => {
-      current = notation;
-      preview.innerHTML = notationMarkup(notation);
-      codeEl.textContent = notation;
-    };
-    render(current);
-    button.addEventListener("click", () => render(randomNotation(catalog, current)));
+    const freeCells = [];
+    for (let y = 1; y <= 4; y += 1) {
+      for (let x = 1; x <= 4; x += 1) {
+        if (!(x >= 3 && y >= 3)) freeCells.push({ x, y });
+      }
+    }
+    cellsEl.innerHTML = freeCells
+      .map(({ x, y }) => {
+        const left = (cellStart(x) / 32) * 100;
+        const top = (cellStart(y) / 32) * 100;
+        const size = (4.5 / 32) * 100;
+        return `<button type="button" class="editor-cell" data-cell="${x},${y}" style="left:${left}%;top:${top}%;width:${size}%;height:${size}%" aria-label="Add sqr ${x},${y}" aria-pressed="false"></button>`;
+      })
+      .join("");
+    const cellButtons = Array.from(cellsEl.querySelectorAll(".editor-cell"));
+    const presetButtons = Array.from(document.querySelectorAll("[data-preset]"));
+
+    function renderEditor() {
+      const parsed = parseNotation(input.value);
+      preview.innerHTML = notationMarkup(parsed);
+      const occupied = new Set(parsed.cells);
+      cellButtons.forEach((btn) => {
+        const key = btn.dataset.cell;
+        const isOccupied = occupied.has(key);
+        const single = parsed.commands.some((c) => c.cmd === "sqr" && c.isSingleCell && `${c.x1},${c.y1}` === key);
+        btn.classList.toggle("is-occupied", isOccupied);
+        btn.classList.toggle("is-single", single);
+        btn.setAttribute("aria-pressed", String(isOccupied));
+        const label = isOccupied ? `Cell ${key.replace(",", ", ")} — ${single ? "single square" : "occupied"}` : `Add sqr ${key.replace(",", ", ")}`;
+        btn.setAttribute("aria-label", label);
+        btn.title = label;
+      });
+      if (errorsEl) {
+        errorsEl.classList.toggle("has-errors", parsed.errors.length > 0);
+        errorsEl.innerHTML = parsed.errors.length
+          ? parsed.errors
+              .map((e) => `<li><span class="editor-error-line">Line ${e.line}</span>${escapeHtml(e.message)}</li>`)
+              .join("")
+          : `<li class="editor-valid">No errors.</li>`;
+      }
+      input.setAttribute("aria-invalid", String(parsed.errors.length > 0));
+      if (statusEl) {
+        const shapeWord = parsed.commands.length === 1 ? "shape" : "shapes";
+        if (parsed.errors.length) {
+          statusEl.textContent = `${parsed.commands.length} ${shapeWord} · ${parsed.errors.length} ${parsed.errors.length === 1 ? "error" : "errors"}`;
+          statusEl.dataset.state = "error";
+        } else {
+          statusEl.textContent = `${parsed.commands.length} ${shapeWord} · valid`;
+          statusEl.dataset.state = "ok";
+        }
+      }
+      presetButtons.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(input.value.trim() === NOTATION_PRESETS[btn.dataset.preset]));
+      });
+      return parsed;
+    }
+
+    input.addEventListener("input", renderEditor);
+
+    cellsEl.addEventListener("click", (event) => {
+      const btn = event.target.closest(".editor-cell");
+      if (!btn) return;
+      const [x, y] = btn.dataset.cell.split(",").map(Number);
+      const parsed = parseNotation(input.value);
+      const single = parsed.commands.some((c) => c.cmd === "sqr" && c.isSingleCell && c.x1 === x && c.y1 === y);
+      if (single) {
+        input.value = removeSingleSqr(input.value, x, y);
+        renderEditor();
+        return;
+      }
+      if (parsed.cells.includes(`${x},${y}`)) {
+        if (statusEl) {
+          statusEl.textContent = `Cell ${x},${y} is occupied.`;
+          statusEl.dataset.state = "info";
+        }
+        return;
+      }
+      const base = input.value.replace(/\s+$/, "");
+      input.value = `${base}${base ? "\n" : ""}sqr ${x},${y}`;
+      renderEditor();
+    });
+
+    presetButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        input.value = NOTATION_PRESETS[btn.dataset.preset];
+        renderEditor();
+      });
+    });
+
+    if (generateBtn) {
+      generateBtn.addEventListener("click", () => {
+        input.value = randomNotation(catalog, input.value);
+        renderEditor();
+      });
+    }
+
+    let copyTimer = 0;
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async () => {
+        const parsed = parseNotation(input.value);
+        try {
+          await copyText(standaloneSvg(parsed));
+          copyBtn.classList.add("is-copied");
+          if (copyLabel) copyLabel.textContent = "Copied";
+          if (copyIcon) copyIcon.innerHTML = ICON_PATHS.check;
+          if (statusEl) {
+            statusEl.textContent = "SVG copied.";
+            statusEl.dataset.state = "ok";
+          }
+          window.clearTimeout(copyTimer);
+          copyTimer = window.setTimeout(() => {
+            copyBtn.classList.remove("is-copied");
+            if (copyLabel) copyLabel.textContent = "Copy SVG";
+            if (copyIcon) copyIcon.innerHTML = ICON_PATHS.copy;
+            renderEditor();
+          }, 1800);
+        } catch (err) {
+          if (statusEl) {
+            statusEl.textContent = "Copy failed.";
+            statusEl.dataset.state = "error";
+          }
+        }
+      });
+    }
+
+    renderEditor();
   }
 
   /* ---------- Showcase: wordmark voices ------------------------------------- */
@@ -879,7 +1218,7 @@
 
   /* ---------- Init ---------------------------------------------------------- */
   buildDocsNav();
-  setupNotationLab();
+  setupMarkEditor();
   setupWordmarks();
   applyTheme(root.dataset.theme === "light" ? "light" : "dark", false);
   applyGrid(body.dataset.grid === "on");

@@ -1,14 +1,14 @@
 # Identity
 
-Marks for the `.oliumbi` family. Every mark is the same 32-unit tile on a **4 × 4 coordinate grid** (4.5-unit cells, 2-unit gutters, 4-unit margin) with a fixed **Signal square** at `x3–4, y3–4` (11 × 11 at `(17,17)`, always drawn last). The glyph is written in a tiny notation and rendered as one paper path.
+Marks for the `.oliumbi` family. Every mark is the same 32-unit tile on a **4 × 4 coordinate grid** (4.5-unit cells, 2-unit gutters, 4-unit margin) with a fixed **Signal square** at `x3–4, y3–4` (11 × 11 at `(17,17)`, always drawn last). The glyph is written in a three-letter notation — `sqr`, `tri`, `arc` — and rendered as one paper path.
 
 ## Marks
 
 | File | Project | Notation | What it says |
 |---|---|---|---|
-| [`marks/design.oliumbi.svg`](marks/design.oliumbi.svg) | design.oliumbi | `block 1-2,1-2` · `arc 3-4,1-2 !br` · `block 1-2,3-4` | Two blocks and a rounded corner — structure with one softened edge |
-| [`marks/apps.oliumbi.svg`](marks/apps.oliumbi.svg) | apps.oliumbi | `half 1,1 1,2` · `half 4,1 4,2` · `block 1-2,3-4` | Two uprights over a base — a workspace / layout |
-| [`marks/fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | `block 1-4,1` · `block 1-2,3-4` | A full-width line above a block — notes, summaries, checks |
+| [`marks/design.oliumbi.svg`](marks/design.oliumbi.svg) | design.oliumbi | `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr` | The whole grid in one mark — triangle, small square, loose cells, bar and a rounded corner |
+| [`marks/apps.oliumbi.svg`](marks/apps.oliumbi.svg) | apps.oliumbi | `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4` | Three modules and one softened corner — a suite of tools |
+| [`marks/fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | `sqr 1-4,1` · `tri 1-2,3-4 !tr` | A full-width line above a sharp turn — notes, summaries, checks |
 
 ## Notation
 
@@ -16,14 +16,16 @@ One command per line (or `;`-separated). `#` starts a comment. `x1…x4` left �
 
 | Command | Meaning | Example tile |
 |---|---|---|
-| `block x,y` or `block x1-x2,y1-y2` | Filled cell (4.5 × 4.5) or bridged rectangle across a coordinate range | [`kit/block.svg`](kit/block.svg) — `block 1,1` |
-| `half x1,y1 x2,y2` | Two orthogonally adjacent coordinates bridged into one 4.5 × 11 bar | [`kit/half.svg`](kit/half.svg) — `half 1,1 2,1` |
-| `tri x1-x2,y1-y2 !corner` | Right triangle in an 11 × 11 region (2 × 2 cells + gutter), ignoring one corner (`tl` `tr` `bl` `br`) | [`kit/tri.svg`](kit/tri.svg) — `tri 1-2,1-2 !br` |
+| `sqr x,y` | One square cell (4.5 × 4.5) | [`kit/sqr.svg`](kit/sqr.svg) — `sqr 1,1` |
+| `sqr x1-x2,y1-y2` | Stretched square — a filled rectangle across any cell range, bridging gutters | `sqr 1-4,1` · `sqr 1,1-2` · `sqr 1-2,3-4` |
+| `tri x1-x2,y1-y2 !corner` | Right triangle in an 11 × 11 region, ignoring one corner (`tl` `tr` `bl` `br`) | [`kit/tri.svg`](kit/tri.svg) — `tri 1-2,1-2 !br` |
 | `arc x1-x2,y1-y2 !corner` | Quarter-disc in an 11 × 11 region, ignoring (rounding) one corner | [`kit/arc.svg`](kit/arc.svg) — `arc 1-2,1-2 !br` |
 
-Single blocks keep the 2-unit gutters; `half` and `block` ranges bridge them into connected shapes; `tri` and `arc` span the whole 11 × 11 region. All commands merge into one paper fill, and the Signal square (11 × 11 at `17,17`) is painted on top. 68 free-area base shapes (12 blocks, 16 halves, 20 triangles, 20 arcs) plus block ranges and combinations.
+Single squares keep the 2-unit gutters; stretched `sqr` ranges bridge them into connected bars, blocks or full-width lines; `tri` and `arc` span the whole 11 × 11 region. All commands merge into one paper fill, and the Signal square (11 × 11 at `17,17`) is painted on top. 91 free-area base shapes: 51 rectangles (12 cells + 39 stretched) + 20 triangles + 20 arcs.
 
 The SVGs are the **light-canvas variant** (ink tile, paper glyph). On dark surfaces use the adaptive inline markup or flip the tile to `--paper` and the glyph to `--ink`; Signal is always `--signal` (`#f75800` at `x17 y17 11×11`).
+
+Try marks in the **Mark designer** tab of the reference site (`#/designer`) — live notation, clickable grid, presets, random generator, Copy SVG.
 
 ## Wordmark pairings
 

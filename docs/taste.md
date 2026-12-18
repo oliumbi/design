@@ -1,0 +1,116 @@
+# Taste — Dos & Don'ts
+
+This document distills the taste behind `design.oliumbi` from the feedback that shaped it. When a rule elsewhere is ambiguous, or when you need to explain *why* something feels off, start here.
+
+The short version: **calm, exact, generous, quietly playful.** Swiss structure, Bauhaus geometry, editorial typography, and a single signal orange — with enough breath and personality that it never feels like a template.
+
+## Character
+
+| Do | Don't |
+|---|---|
+| Be calm, exact and confident. Show one strong idea per view. | Try to impress with many ideas at once. |
+| Let whitespace, scale and alignment carry the composition. | Fill every gap because it looks empty. |
+| Feel designed, authored, deliberate. | Feel like a default UI kit with a theme pasted on. |
+| Keep the system legible to a person and an AI with the same words. | Hide decisions in taste that is nowhere written down. |
+
+## Space & composition
+
+| Do | Don't |
+|---|---|
+| Give everything negative breathing space — margins, gutters, section rhythm (`--space-section`). | Cramp lists, cards or navigation; pack rows edge to edge. |
+| Let the grid align and order the content invisibly (**quiet grid**). | Draw the grid on the surface unless it is content or an inspection tool. |
+| Use generous gutters between coordinates, shapes and panels. | Let shapes touch when they are separate ideas. |
+| Compose with clear spans (8/4, 7/5, 6/6, 4/4/4) and deliberate empty columns. | Stretch a sentence across the full width to fill a row. |
+| Use one bold device per view (atmosphere field, inverse block, oversized display, large Signal block). | Stack bold devices until nothing is bold. |
+| Let a full-width inverse block or atmosphere cover mark a threshold. | Repeat the same card / border pattern for every section. |
+
+## Color & atmosphere
+
+| Do | Don't |
+|---|---|
+| Keep 95% monochrome; let Signal orange mark the one thing that matters. | Use color decoratively, or introduce a second accent hue. |
+| Show colors as flat, borderless, self-labelled fields (large tiles, blocks, panels). | Nest swatch chips inside tinted cards with stiff borders — it looks cheap and amateur. |
+| Derive every color from the roots (`--ink`, `--paper`, `--signal`) in OKLCH. | Add fixed hex values, presets or exceptions outside the tokens. |
+| Use the one Signal-built atmosphere field at threshold moments, covers and logins. | Use gradients as default chrome, behind body copy, on controls, or animate them. |
+| Let Signal be Signal — bold, confident orange with ink text. | Put white on Signal, or tint the orange into something timid. |
+| Use status color only when clarity demands it, with glyph + label + words. | Use success/warning/danger as decoration. |
+
+## Typography & language
+
+| Do | Don't |
+|---|---|
+| Use bold, simple fonts at large sizes with tight tracking and air around them. | Use display type at medium sizes or whisper-thin weights. |
+| Pair serif with mono for editorial moments (essays, quotes, document covers). | Put serif in product chrome, buttons or dense UI. |
+| Make the hierarchy obvious: big section title → clear subsection marker → calm body text. | Let subsection headings and body text blur together in size, weight and spacing. |
+| Use mono for metadata, labels, indices and code — short, uppercase, tracked. | Write sentences in uppercase or letter-space lowercase display type. |
+| Say it in fewer, exact words; one concept, one word. | Use hype, filler, jokes, exclamation marks or synonyms for the same concept. |
+| Name important things fully and carefully: **Documentation**, never "Docs"; navigation, not "nav"; button, not "btn". | Casually abbreviate meaningful words — shortcuts make a system feel careless. |
+| Let the wordmark mix two voices — it represents the system's typography. | Use the same family twice in a wordmark, or uppercase `.oliumbi`. |
+
+## Shape, geometry & marks
+
+| Do | Don't |
+|---|---|
+| Keep structure square; add a little rounding where the hand touches (4px controls, 8px standalone panels). | Round everything into pills or large-radius blobs. |
+| Use hairlines, rules, solid blocks and inversion for depth. | Use shadows, glows, glass or glossy effects. |
+| Compose logos from simple geometric commands (`sqr`, `tri`, `arc`) on the 4 × 4 grid. | Draw one-off logo shapes or mirror well-known logos, letters or checks. |
+| Keep one consistent Signal square in every mark, drawn last, always clear of single cells. | Move, recolor, resize or remove the Signal square. |
+| Stretch, connect and tuck shapes deliberately (stretched `sqr`, ranges, `tri`/`arc`). | Let shapes collide, touch or crowd the tile. |
+| Keep marks abstract, geometric and legible at 16px. | Use literal symbols, pictorial icons or intricate detail. |
+
+## Interaction & motion
+
+| Do | Don't |
+|---|---|
+| Make feedback instant and precise: 90–140ms states, crisp `--ease-out` reveals. | Use bounce, spring, parallax, scale-on-hover or long intros. |
+| Use the two signature moves — **Rule draw** and **Block reveal** — with restraint. | Animate everything that appears, or animate gradients and noise. |
+| Use inversion for hover and emphasis; it is the only depth effect. | Add elevation to fake depth. |
+| Keep changing states in place: reserve space for errors, validation, readouts, counters and status labels before they appear. | Let error messages, invalid input or a slider preview push content around — layout shift breaks calm. |
+| Prefer playful, discoverable interactions where they add clarity: the mark designer tab, the generator, the document timeline, the wordmark that changes voice. | Settle for generic repeated patterns (e.g. the same prev/next cards as every documentation site). |
+| Make controls feel responsive and accessible (focus-visible, reduced motion, keyboard). | Remove focus outlines or animate focus rings. |
+
+## Navigation & documentation
+
+| Do | Don't |
+|---|---|
+| Make breadcrumbs real links that show where you are and actually work. | Show decorative "breadcrumbs" that don't navigate. |
+| Give navigation room: clear group headings, counts, comfortable rows, a visible active marker. | Cramp links in tiny rows; let active and inactive items blur together. |
+| Give the documentation index a designed cover — an atmosphere field, a display line, a clear index. | Make the documentation landing a plain list of links. |
+| Use the timeline slider for document-to-document travel at the end of a doc. | Repeat boilerplate prev/next boxes for every document. |
+| Let Markdown be the source and design the chrome around it: masthead, numbered sections, index numerals. | Rewrite the content into hand-crafted HTML pages that drift from the source. |
+| Keep reading surfaces calm and generous — wide spacing, clear hierarchy, numbered chapters. | Let chrome elements distract from the text while reading. |
+
+## Icons
+
+| Do | Don't |
+|---|---|
+| Use **Lucide** line icons (24-grid, stroke 2, currentColor) at 14–16px inside labels/controls and 20px standalone. | Mix icon sets or draw custom exception icons. |
+| Keep status glyphs as the system's own geometric shapes (circle, triangle, square). | Use Lucide icons as status shapes. |
+| Pair an icon with a label; give icon-only buttons an accessible name and tooltip. | Use filled, multicolor or decorative icon illustrations. |
+
+## Craft & finish
+
+| Do | Don't |
+|---|---|
+| Style every detail with the same care: scrollbars, focus rings, empty states, loading labels, editor feedback, copy buttons. | Leave browser-default controls, raw colors or unstyled scrollbars in the experience. |
+| Design each state at its longest before it appears (error messages, long titles, copied labels). | Measure only the happy path and let the layout jump when real content or errors arrive. |
+| Use real states: hover, active, focus-visible, disabled, pending, error, success. | Fake interactivity with static pictures of controls. |
+| Let empty space and small details do the work (a mono index, a hairline, a square). | Over-decorate with badges, dividers and chrome. |
+| Check both modes, reduced motion, keyboard, 320px width. | Ship only the desktop dark-mode happy path. |
+
+## System & process
+
+| Do | Don't |
+|---|---|
+| Keep tokens few: three color roots, everything else derived (OKLCH). | Add raw values, one-off colors or hand-tuned exceptions. |
+| Record real decisions in ADRs; update tokens, documentation and site in one change. | Change the site without the documentation, or the documentation without the tokens. |
+| Use open-source foundations that fit (Geist, Newsreader, Lucide, marked, OKLCH). | Reinvent standard tooling or copy another system's identity. |
+| Extract feedback into rules — taste that stays written down. | Treat feedback as one-off tweaks that drift back later. |
+
+## Red-flag words
+
+If you catch yourself describing work with any of these, pause and re-read this page:
+
+**cheap · amateur · stiff · cramped · touching · crowded · boring · generic · unclear · monotonous · doesn't work · looks like everything else**
+
+Those are exactly the notes this system was built to prevent.

@@ -21,6 +21,13 @@ Every interactive element must define all five states before it is considered do
 - Hover styles never apply on touch-only devices in a way that sticks. Use `@media (hover: hover)` when a hover style is essential.
 - Disabled controls keep readable labels and use `disabled` / `aria-disabled`, not just a muted color.
 
+## Stable states
+
+- State changes happen in place. Hover, press, focus, loading, validation, errors and updated readouts never shift the layout.
+- Reserve space for the longest state before it appears: a min-height for the error region, a fixed readout height for titles that wrap, tabular figures for counters, a stable width for labels that change ("Copy SVG" → "Copied").
+- The error area belongs to the form whether or not an error is showing. An error message that pushes the field, button or following content down is a defect.
+- Measure the region in its default, invalid and longest-content states; if anything moves, reserve more space or shorten the state.
+
 ## Targets
 
 - Controls — buttons, inputs, selects, menu items, toggles — have a minimum height of `--control-height` (44px / 2.75rem). Width follows content with at least 16px horizontal padding.
@@ -42,7 +49,7 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 - **One Signal button per view.** If a view seems to need two, one of them is a Default button.
 - Destructive actions are Default-style buttons with `--danger` text/border (or a danger callout confirmation) — they never use Signal.
 - Button labels are verbs + objects: "Save changes", "Create project", "Delete 3 items".
-- Icons are optional and line-based, 16px, currentColor. No icon-only buttons without an accessible name and a tooltip.
+- Icons come from **Lucide** only (16px inline, currentColor; see [icons.md](icons.md)). No icon-only buttons without an accessible name and a tooltip.
 
 ## Links
 
@@ -57,7 +64,7 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 - Field: height 44px, background transparent or `--surface`, 1px solid `--line-strong`, radius `--radius-sm` (4px), text 15–16px sans `--fg`, padding-inline 12px.
 - Hover: border `--fg-subtle`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
 - Placeholder: `--fg-subtle`. Helper text: 13–14px, `--fg-muted`, below the field.
-- Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone.
+- Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone. The message area is already reserved, so showing an error never moves the form.
 - Every field has a visible label or an accessible name. Required/optional is stated in text, not just an asterisk.
 - Group fields with `--space-5`; group label + field + helper tightly with `--space-2`–`--space-3`.
 
@@ -100,3 +107,4 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 - [ ] Radii correct: 4px controls, 8px panels, 0 for structural blocks/callouts
 - [ ] Motion uses duration/easing tokens; reduced motion honored
 - [ ] Works in dark and light without mode-specific hacks
+- [ ] State changes (errors, validation, readouts, changing labels) never shift the layout

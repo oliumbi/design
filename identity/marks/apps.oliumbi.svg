@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="apps.oliumbi">
   <rect width="32" height="32" rx="4" fill="#0c0b0a"/>
-  <path d="M4 4H8.5V15H4Z M23.5 4H28V15H23.5Z M4 17H15V28H4Z" fill="#f6f4f1"/>
+  <path d="M4 4A11 11 0 0 0 15 15L15 4Z M17 4H28V15H17Z M4 17H15V28H4Z" fill="#f6f4f1"/>
   <rect x="17" y="17" width="11" height="11" fill="#f75800"/>
 </svg>

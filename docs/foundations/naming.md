@@ -18,11 +18,12 @@ Everything in the family lives at `<name>.oliumbi` — lowercase, one word, no h
 - **The product name is the first word** of every wordmark and lockup (`design` + `.oliumbi`).
 - **`.oliumbi` is the family suffix.** It is always written in the same lowercase, never bold, never separated by a space, never translated.
 - **Features are not sub-brands.** A tool inside `apps.oliumbi` (for example Studio) is a feature of that product until it earns a top-level name. Do not invent nested namespaces like `studio.apps.oliumbi`.
-- **No abbreviations** unless the name itself is an acronym (`fhnw`) or a word people already say (`apps`). Names are short nouns or verbs, pronounceable in the product's language, and free of buzzwords.
+- **No casual abbreviations.** Meaningful names are written in full: **Documentation**, not "Docs"; navigation, not "nav"; button, not "btn". Names are short nouns or verbs, pronounceable in the product's language, and free of buzzwords. Only fixed terms keep short forms: the three-letter mark notation (`sqr`, `tri`, `arc`), standard initialisms (AI, CSS, HTML, URL, OKLCH, WCAG), and technical paths (`docs/`, `#/docs`).
 
 ## One concept, one word
 
-- Every system concept has exactly one name, defined in [vocabulary.md](../vocabulary.md). Use it in docs, code, reviews, tickets, and prompts — no synonyms ("highlight color" → Signal, "border" → hairline or rule, "card" → surface or panel).
+- Every system concept has exactly one name, defined in [vocabulary.md](../vocabulary.md). Use it in documentation, code, reviews, tickets, and prompts — no synonyms ("highlight color" → Signal, "border" → hairline or rule, "card" → surface or panel).
+- Important aspects of a project get names chosen with care: full words, exact meaning, no shorthand that only saves a moment and costs clarity. Write "Documentation" in navigation, breadcrumbs and copy; "Docs" is a file-folder path, not a label.
 - If one thing has two names, pick one and rename the other everywhere in the same change.
 - If two things share a name, rename one.
 - Write about the thing, not the implementation: "the dialog opens" not "the modal state boolean flips".
@@ -49,7 +50,7 @@ Boundary conversions (for example `snake_case` columns to `camelCase` objects) h
 
 - Documents are lowercase kebab-case nouns: `color.md`, `grid-and-space.md`, `atmosphere.md`.
 - Decision records are numbered and immutable: `NNNN-short-title.md` (see [0002](../decisions/0002-language-identity-and-derivation.md)).
-- Versions are `v0.5`-style, minor until a system is adopted unchanged by a second project.
+- Versions are `v0.6`-style. minor until a system is adopted unchanged by a second project.
 - Project marks are named and documented in [Identity](identity.md) and [`identity/README.md`](../../identity/README.md).
 
 ## The four tests for a name
@@ -61,7 +62,7 @@ Boundary conversions (for example `snake_case` columns to `camelCase` objects) h
 
 ## Anti-patterns
 
-- Abbreviations that only the author understands (`usrMgr`, `cfgOpts`); vowel-dropping (`btn` is fine in copy, not in a public token name).
+- Abbreviations that only the author understands (`usrMgr`, `cfgOpts`); vowel-dropping in copy or public names (`btn`, `nav`, "Docs"); the only deliberate short forms are fixed notation commands and standard initialisms.
 - Cute or metaphorical names for technical things.
 - Encoding implementation details in names (`v2Final`, `tempStore`, `newColor`).
 - Mixed casing in one layer (`UserProfile` next to `user_settings` in the same folder).

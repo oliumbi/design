@@ -41,10 +41,13 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | Term | Meaning |
 |---|---|
 | **Tile** | The 32 × 32 base of every mark, corner radius 4, behaving as an inverse block. Holds the 4 × 4 coordinate grid. |
-| **Coordinate grid** | 4 × 4 cells of 4.5 units with 2-unit gutters and a 4-unit margin (starts 4, 10.5, 17, 23.5); `x1…x4` left → right, `y1…y4` top → bottom. Single blocks stay separate; `half` and `block` ranges bridge gutters explicitly. |
+| **Coordinate grid** | 4 × 4 cells of 4.5 units with 2-unit gutters and a 4-unit margin (starts 4, 10.5, 17, 23.5); `x1…x4` left → right, `y1…y4` top → bottom. Single squares stay separate; stretched `sqr` ranges bridge gutters explicitly. |
 | **Signal square** | The fixed 11 × 11 Signal rectangle combining `x3–4, y3–4` at (17,17). Implied in every mark, drawn last on top; never moved, resized, recolored, or removed. |
-| **Notation** | The five-line grammar (including comments) that writes a mark: `block`, `half`, `tri !corner`, `arc !corner`. Marks are text first, rendered as one paper path. |
-| **Glyph / variant** | The paper/ink composition produced by notation commands; explore variants with the generator on the Showcase Identity section. |
+| **Notation** | The three-command, three-letter grammar (plus `#` comments) that writes a mark: `sqr` (cell or stretched rectangle), `tri !corner`, `arc !corner`. Marks are text first, rendered as one paper path. 91 free-area base shapes. |
+| **Stretched square** | `sqr x1-x2,y1-y2` — a square stretched across coordinates (2, 3 or 4 cells long, or any block), bridging the gutters between them. Replaces the old `half` and `block` range commands. |
+| **Mark designer** | The editor tab (`#/designer`) beside Showcase and Documentation: edit notation, click cells to toggle `sqr x,y`, load presets, generate random marks, copy SVG. Parser feedback lives in reserved space. |
+| **Lucide** | The system's only icon set: 24-grid line icons, stroke 2, `currentColor`, 14–20px. Status glyphs (circle, triangle, square) are system geometry, not Lucide icons. |
+| **Glyph** | The paper/ink composition produced by notation commands. Build and explore marks in the Mark designer tab. |
 | **Wordmark pairing** | The wordmark's two parts in two different voices from Geist, Geist Mono, Newsreader — six pairings, each product with its default; brand surfaces may rotate them. |
 | **Lockup** | Tile + wordmark side by side; the standard brand signature in chrome. |
 
@@ -56,7 +59,11 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Layout & presentation** | How a page, deck, document or print piece is composed and opens/closes — see [layout.md](foundations/layout.md). |
 | **Userflow** | How a person moves from intent to done: entrance → orientation → action → feedback → exit — see [userflow.md](foundations/userflow.md). |
 | **State choreography** | Designing empty, loading, error and content states (and pending/disabled/success during actions) before the happy path. |
-| **Threshold moment** | A login, onboarding completion, first empty workspace or celebration where the atmosphere field may appear — once per sequence. |
+| **Threshold moment** | A login, onboarding completion, first empty workspace, celebration or documentation index cover where the atmosphere field may appear — once per sequence or view. |
+| **Document timeline** | The inverse-block range slider at the end of a document: live title readout, one tick per document, Signal-square thumb, neighbor links; drag to preview, release to open. |
+| **Documentation** | The rendered specification view of the reference site (route `#/docs`, Markdown in `docs/`). Always written in full in UI and prose — never "Docs". |
+| **Breadcrumb** | The working trail at the top of a document: `Documentation / Group / Title`. Documentation links to the index, the group links to its section on the index, and the current title is `aria-current`. |
+| **Taste** | The Dos & Don'ts distilled from feedback ([taste.md](taste.md)) — the instincts used when a rule is ambiguous. |
 
 ## Motion & interaction
 
@@ -66,6 +73,7 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Block reveal** | Signature move #2: an element unveils in place via `clip-path: inset(0 0 100% 0 → 0)`, `--duration-slow` or `--duration-deliberate`, `--ease-out`. |
 | **Inversion** | Swapping background and foreground on hover or for emphasis (default button hover, inverse blocks, tiles). The system's only "depth" effect. |
 | **State** | One of default, hover, active, focus-visible, disabled. Every interactive element defines all five. |
+| **Layout stability** | State changes — invalid input, error messages, slider previews, counters, changing button labels — happen inside space reserved for them; nothing around them shifts. |
 | **Reduced motion** | The `prefers-reduced-motion: reduce` behavior: everything becomes instant. Required everywhere. |
 
 ## Process
@@ -75,4 +83,4 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Token** | A named design value. **Root token**: raw value in `tokens/base.json` (`--ink`, `--space-4`). **Semantic token**: role-based value (`--bg`, `--fg`, `--accent`, `--line`). Product code uses semantic tokens only. |
 | **ADR** | Architecture/design decision record in [`docs/decisions/`](decisions/). Numbered, immutable once accepted; superseded or amended by a later record. |
 | **Open question** | A decision deliberately not made yet, listed in the latest ADR and on the reference site. Not a bug. |
-| **Living spec** | Docs + tokens + identity + reference site. The spec changes when the tokens, docs, and site change together, in one commit. |
+| **Living spec** | Documentation + tokens + identity + reference site. The spec changes when the tokens, documentation, and site change together, in one commit. |

@@ -1,9 +1,9 @@
 # Identity & marks
 
-One tile, one fixed Signal square, one shared 4 × 4 grid and a tiny notation. A mark is **written, not drawn**: a few commands compose connected geometric shapes, so every project can have a distinct abstract logo while the family stays unmistakable.
+One tile, one fixed Signal square, one shared 4 × 4 grid and a tiny three-letter notation. A mark is **written, not drawn**: commands compose connected geometric shapes, so every project gets a distinct abstract logo while the family stays unmistakable. Build them live in the **Mark designer** tab (`#/designer`).
 
 - Marks: [`identity/marks/`](../../identity/marks/) · notation examples: [`identity/kit/`](../../identity/kit/) · index: [`identity/README.md`](../../identity/README.md)
-- Live specimen + variant generator: reference site → **07 / Identity**
+- Mark designer: reference site → **Mark designer** tab (`#/designer`)
 
 ## The tile & grid
 
@@ -13,9 +13,9 @@ Every mark is a 32 × 32 tile on the same skeleton.
 |---|---|
 | **Tile** | 32 × 32 units, corner radius 4 (`rx="4"` ≈ 1/8 of the side — the control radius scale, not large rounding). Behaves as an inverse block. |
 | **Margin** | 4 units on every side |
-| **Grid** | 4 × 4 cells of **4.5 × 4.5 units with 2-unit gutters** between them. Cell starts: `4`, `10.5`, `17`, `23.5` on both axes (`x1…x4` left → right, `y1…y4` top → bottom). Cell `(x, y)` spans `start(x) … start(x) + 4.5`. |
+| **Grid** | 4 × 4 cells of **4.5 × 4.5 units with 2-unit gutters**. Cell starts: `4`, `10.5`, `17`, `23.5` on both axes (`x1…x4` left → right, `y1…y4` top → bottom). Cell `(x, y)` spans `start(x) … start(x) + 4.5`. |
 | **Signal** | Fixed, implied, never written: **cells `x3–4, y3–4`** merged into a solid **11 × 11 square at `(17,17)`** (bridging the gutter inside the region). Drawn last so it is always on top. Never moved, resized, recolored, or removed. |
-| **Glyph** | Commands from the notation below, rendered in ink or paper only. Single cells keep their 2-unit gutters; `half` and `block` ranges **bridge gutters** into connected bars and rectangles; `tri`/`arc` span the whole 11 × 11 two-by-two region. The 12 free cells form an L-shaped area; shapes may also tuck under the Signal square, which simply covers them. |
+| **Glyph** | Commands from the notation below, rendered in ink or paper only. Single squares keep the 2-unit gutters; stretched `sqr` ranges **bridge gutters** into bars and rectangles; `tri`/`arc` span the whole 11 × 11 two-by-two region. The 12 free cells form an L-shaped area; shapes may also tuck under the Signal square, which simply covers them. |
 
 | Canvas | Tile | Glyph | Signal |
 |---|---|---|---|
@@ -24,33 +24,32 @@ Every mark is a 32 × 32 tile on the same skeleton.
 
 Standalone SVGs in `identity/` are the **light-canvas variant** (ink tile, paper glyph). On dark surfaces use the adaptive inline markup below.
 
-## Notation
+## Notation — three commands, three letters each
 
-A mark is a few lines of plain text. One command per line (or separated by `;`), `#` for comments. Shapes are filled paper and merged into one path, so neighbouring commands connect seamlessly.
+A mark is a few lines of plain text. One command per line (or separated by `;`), `#` for comments. Shapes are filled paper and merged into one path, so neighbouring commands connect seamlessly when they share edges.
 
 | Command | Meaning | Example |
 |---|---|---|
-| `block x,y` | One cell | `block 2,1` |
-| `block x1-x2,y1-y2` | A filled rectangle across a cell range | `block 1-2,3-4` |
-| `half x1,y1 x2,y2` | Two orthogonally adjacent coordinates merged into one domino | `half 1,1 1,2` |
-| `tri x1-x2,y1-y2 !corner` | Right triangle in a 2 × 2 cell region, **ignoring one corner** (`tl` · `tr` · `bl` · `br`) — cut off along the diagonal | `tri 1-2,1-2 !br` |
-| `arc x1-x2,y1-y2 !corner` | Quarter-disc in a 2 × 2 cell region, **ignoring (rounding off) one corner**; centred on the opposite corner | `arc 3-4,1-2 !br` |
+| `sqr x,y` | One square cell (4.5 × 4.5) | `sqr 2,1` |
+| `sqr x1-x2,y1-y2` | A **stretched square** — a filled rectangle across any cell range, bridging gutters; can be two, three or four cells long, or a full block | `sqr 1,1-2` · `sqr 1-4,1` · `sqr 1-2,3-4` |
+| `tri x1-x2,y1-y2 !corner` | Right triangle in an 11 × 11 two-by-two region, **ignoring one corner** (`tl` · `tr` · `bl` · `br`) — cut off along the diagonal | `tri 1-2,1-2 !br` |
+| `arc x1-x2,y1-y2 !corner` | Quarter-disc in an 11 × 11 two-by-two region, **ignoring (rounding off) one corner**; centred on the opposite corner | `arc 3-4,1-2 !br` |
 
 - `!corner` always names the corner that is left out: `tri` cuts it diagonally, `arc` rounds it into a quarter-circle. Writing `!` is canonical; the parser also accepts `br`.
-- A single `block` is a 4.5 × 4.5 square inside its cell, separated from neighbours by the 2-unit gutters. `half` joins two adjacent coordinates across their gutter into one 4.5 × 11 bar; `block` ranges do the same for rectangles — connection is always explicit. `tri` and `arc` fill an 11 × 11 region (two cells plus their gutter).
+- **`sqr` does everything rectangular.** A single coordinate is one cell; adding a `-x2` and/or `-y2` stretches it across coordinates. There is no separate bar or half command — `sqr 1,1-2` is the old vertical bar, `sqr 1-4,1` a full-width line, `sqr 1-2,3-4` a square block.
+- Single squares stay separated by the 2-unit gutters; stretched `sqr` ranges and `tri`/`arc` bridge them. Connection is always explicit.
 - The rendered mark is always: **glyph path(s) in paper/ink → Signal square (11 × 11 at `17,17`) on top.**
-- Free-area primitives: 12 single blocks + 16 halves + 20 triangles + 20 arcs = **68 base shapes** before `block` ranges and combinations. Compositions are effectively unbounded.
+- **91 free-area base shapes:** 51 rectangles (12 single squares + 39 stretched bars and blocks) + 20 triangles + 20 arcs. Compositions are effectively unbounded.
 
-Notation examples, each rendered in the top-left of the grid (the little tiles in `identity/kit/`):
+Notation examples, each rendered in the top-left of the grid (tiles in `identity/kit/`):
 
 | Option | Tile | Example | Adds |
 |---|---|---|---|
-| **Block** | <img src="../../identity/kit/block.svg" width="28" height="28" alt="Block example"> | `block 1,1` | one cell (4.5 × 4.5) |
-| **Half** | <img src="../../identity/kit/half.svg" width="28" height="28" alt="Half example"> | `half 1,1 2,1` | two adjacent cells bridged into one 4.5 × 11 bar |
-| **Triangle** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Triangle example"> | `tri 1-2,1-2 !br` | half of an 11 × 11 region |
+| **Sqr** | <img src="../../identity/kit/sqr.svg" width="28" height="28" alt="Sqr example"> | `sqr 1,1` | one cell; stretch with `sqr 1-4,1`, `sqr 1,1-2`, `sqr 1-2,1-2` |
+| **Tri** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Tri example"> | `tri 1-2,1-2 !br` | half of an 11 × 11 region |
 | **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc example"> | `arc 1-2,1-2 !br` | rounded corner of an 11 × 11 region |
 
-## The family (v0.5)
+## The family (v0.6)
 
 <table>
   <thead><tr><th>Mark</th><th>Project</th><th>Notation</th><th>What it says</th></tr></thead>
@@ -58,25 +57,36 @@ Notation examples, each rendered in the top-left of the grid (the little tiles i
     <tr>
       <td><img src="../../identity/marks/design.oliumbi.svg" width="44" height="44" alt="design.oliumbi mark"></td>
       <td><strong>design.oliumbi</strong></td>
-      <td class="notation-cell"><code>block 1-2,1-2</code><br><code>arc 3-4,1-2 !br</code><br><code>block 1-2,3-4</code></td>
-      <td>Two solid blocks and one rounded corner: structure with a single softened edge. The system itself — grid, curve, signal.</td>
+      <td class="notation-cell"><code>tri 1-2,1-2 !bl</code><br><code>sqr 1,2</code><br><code>sqr 3,1</code><br><code>sqr 3,2</code><br><code>sqr 4,1-2</code><br><code>arc 1-2,3-4 !tr</code></td>
+      <td>The whole grid in one mark: a triangle, a small square, loose cells and a bar, a rounded corner. Written, not drawn.</td>
     </tr>
     <tr>
       <td><img src="../../identity/marks/apps.oliumbi.svg" width="44" height="44" alt="apps.oliumbi mark"></td>
       <td><strong>apps.oliumbi</strong></td>
-      <td class="notation-cell"><code>half 1,1 1,2</code><br><code>half 4,1 4,2</code><br><code>block 1-2,3-4</code></td>
-      <td>Two uprights over a base: a layout, a workspace, a suite of tools. Studio and the oliumbi site.</td>
+      <td class="notation-cell"><code>arc 1-2,1-2 !bl</code><br><code>sqr 3-4,1-2</code><br><code>sqr 1-2,3-4</code></td>
+      <td>Three modules and one softened corner: a suite of tools, side by side. Studio and the oliumbi site.</td>
     </tr>
     <tr>
       <td><img src="../../identity/marks/fhnw.oliumbi.svg" width="44" height="44" alt="fhnw.oliumbi mark"></td>
       <td><strong>fhnw.oliumbi</strong></td>
-      <td class="notation-cell"><code>block 1-4,1</code><br><code>block 1-2,3-4</code></td>
-      <td>A full-width line above a block: notes, summaries, checks. The personal learning tool.</td>
+      <td class="notation-cell"><code>sqr 1-4,1</code><br><code>tri 1-2,3-4 !tr</code></td>
+      <td>A full-width line above a sharp turn: notes, summaries, checks. The personal learning tool.</td>
     </tr>
   </tbody>
 </table>
 
 All three use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal square.
+
+## Mark designer
+
+The reference site gives the editor its own tab — **Mark designer** (`#/designer`) — beside Showcase and Documentation:
+
+- Type notation directly in the editor field; valid commands redraw immediately, invalid lines are reported inline with their line number.
+- The parser feedback area always reserves its space: showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
+- **Click cells** on the 4 × 4 grid to toggle single squares (`sqr x,y`); occupied cells show a dashed accent outline. The Signal region (`x3–4, y3–4`) is fixed and disabled.
+- **design / apps / fhnw** presets load the family marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square).
+- Shapes can tuck under the Signal square; the square is always drawn last on top.
+- The showcase Identity section keeps the family, the construction grid and a link to the Mark designer.
 
 ## Adaptive inline mark (design.oliumbi)
 
@@ -85,7 +95,7 @@ Use this markup wherever the mark sits on a themed surface: tile = `currentColor
 ```html
 <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="color: var(--fg)">
   <rect width="32" height="32" rx="4" fill="currentColor"/>
-  <path fill="var(--bg)" d="M4 4H15V15H4Z M17 4H28A11 11 0 0 1 17 15Z M4 17H15V28H4Z"/>
+  <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
 </svg>
 ```
@@ -116,8 +126,8 @@ The wordmark is always two parts in **two different voices** from the system's t
 - **Do** write marks with the notation or use the supplied SVGs.
 - **Do** keep the Signal square at `x3–4, y3–4` untouched.
 - **Do** keep the tile as an inverse block so it reads on both canvases.
-- **Do** let the 2-unit gutters work: single blocks stay separate; use `half` or `block` ranges when shapes should connect across coordinates. Triangles and arcs span the full 11 × 11 region; shapes may also tuck behind the Signal square.
-- **Do** test every new mark at 16px, 24px, 32px, 64px on both canvases, and keep one grid cell (≈ 19%) of clear space around the tile.
+- **Do** let the 2-unit gutters work: single `sqr` cells stay separate; stretch `sqr` (or use `tri`/`arc`) when shapes should connect across coordinates. Shapes may also tuck behind the Signal square.
+- **Do** test every new mark at 16px, 24px, 32px, 64px on both canvases, and keep one module of clear space around the tile.
 - **Do** use 16px as the digital minimum tile size, 8mm in print.
 - **Don't** add colors, gradients, noise, shadows, outlines, or shapes outside the notation.
 - **Don't** compose glyphs that read as letters, numbers, or well-known symbols (no literal checks, arrows, hearts, or monograms) — marks stay abstract geometric.
@@ -125,14 +135,14 @@ The wordmark is always two parts in **two different voices** from the system's t
 
 ## Adding a project mark
 
-1. Write 2–4 commands on the 4 × 4 grid. Try combinations with **Generate variant** on the showcase Identity section, then refine one with intent.
+1. Write 2–6 commands on the 4 × 4 grid — open the **Mark designer** tab (`#/designer`), start from a preset or generate a variant, then refine with intent.
 2. Check it at 16, 24, 32, and 64 px on both canvases. If it needs explanation to be seen, simplify it.
 3. Make sure it does not read as a letter or familiar symbol, and that its silhouette differs from the existing marks.
-4. Render the notation into an SVG (ink tile, paper glyph path, Signal square at `(17,17)` 11 × 11), save it as `identity/marks/<name>.oliumbi.svg`, and add the row to [`identity/README.md`](../../identity/README.md) and the family table above.
+4. Copy the standalone SVG from the editor (or render the notation: ink tile, paper glyph path, Signal square at `(17,17)` 11 × 11), save it as `identity/marks/<name>.oliumbi.svg`, and add the row to [`identity/README.md`](../../identity/README.md) and the family table above.
 
 ## Open
 
-- Whether the notation deserves a tiny shared parser package used by web, print and generators.
-- Whether the command set should grow (for example a ring) or stay at five lines of grammar.
-- Relationship between the 4 × 4 grid and the UI icon language.
+- Whether the notation deserves a tiny shared parser/editor package used by web, print and generators.
+- Whether the command set should grow beyond `sqr`, `tri`, `arc`.
+- Relationship between the 4 × 4 grid and Lucide icons ([icons.md](icons.md)).
 - Single-color / embossed / print variants; animated marks (none planned).

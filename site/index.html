@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="design.oliumbi — a design language for all kinds of design: consistent, calm, angular, essence-first. Showcase and documentation in one.">
-  <title>design.oliumbi — Design Language · v0.5</title>
+  <title>design.oliumbi — Design Language · v0.6</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     try {
@@ -38,21 +38,23 @@
       <a class="brand" href="#top" aria-label="design.oliumbi — back to top">
         <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="4" fill="currentColor"/>
-          <path fill="var(--bg)" d="M4 4H15V15H4Z M17 4H28A11 11 0 0 1 17 15Z M4 17H15V28H4Z"/>
+          <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
           <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
         </svg>
         <span class="wordmark brand-word" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
-        <span class="brand-version">v0.5</span>
+        <span class="brand-version">v0.6</span>
       </a>
 
       <nav class="segmented view-switch" aria-label="View">
         <a class="segmented-btn" href="#top" data-view-link="showcase" aria-current="page">Showcase</a>
-        <a class="segmented-btn" href="#/docs" data-view-link="docs">Docs</a>
+        <a class="segmented-btn" href="#/docs" data-view-link="docs">Documentation</a>
+        <a class="segmented-btn" href="#/designer" data-view-link="designer">Mark designer</a>
       </nav>
 
       <div class="topbar-tools">
-        <button class="control" type="button" data-toggle-grid aria-pressed="false">
-          <span class="control-dot" aria-hidden="true"></span>Grid
+        <button class="control" type="button" data-toggle-grid aria-pressed="false" aria-label="Toggle grid overlay" title="Grid overlay">
+          <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          <span class="control-label">Grid</span>
         </button>
         <div class="segmented theme-switch" role="group" aria-label="Color theme">
           <button class="segmented-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
@@ -64,7 +66,7 @@
   </header>
 
   <div class="frame layout">
-    <!-- Sidebar: showcase index in Showcase view, document navigation in Docs view -->
+    <!-- Sidebar: showcase index in Showcase view, document navigation in Documentation view -->
     <aside class="sidebar">
       <div class="sidebar-scroll">
         <nav class="toc" data-nav="showcase" aria-label="Showcase index">
@@ -98,7 +100,7 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-meta">
             <p class="label">design.oliumbi — Design language</p>
-            <p class="label">v0.5 · Notation · Color tiles · Flow</p>
+            <p class="label">v0.6 · Mark designer · Documentation · Stable states</p>
           </div>
 
           <div class="hero-main">
@@ -128,7 +130,7 @@
               <span class="fact-value">Geist · Mono · Serif</span>
             </div>
             <div class="fact">
-              <span class="label">Docs</span>
+              <span class="label">Documentation</span>
               <span class="fact-value">Showcase = documentation</span>
             </div>
           </div>
@@ -142,7 +144,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">01 / Principles</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/principles">Principles <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/principles">Principles <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="principles-title">Seven ideas that settle the rest.</h2>
             <p class="section-intro">When a decision is unclear, walk down this list. Structure wins over expression, and clarity wins over both.</p>
@@ -204,7 +206,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">02 / Color</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/color">Color <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/color">Color <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="color-title">Three roots. Everything derived.</h2>
             <p class="section-intro">Ink, paper and Signal. Every surface, text tone, status hue and the atmosphere below is calculated from them in OKLCH — switch the theme in the top bar and watch the values recompute.</p>
@@ -467,7 +469,7 @@
               </div>
               <div>
                 <dt class="label">Never</dt>
-                <dd>Behind body copy or small text, on controls, in dense UI, or animated. Details: <a class="inline-link" href="#/docs/atmosphere">Atmosphere doc</a> · recipe <code>tokens/atmosphere.css</code>.</dd>
+                <dd>Behind body copy or small text, on controls, in dense UI, or animated. Details: <a class="inline-link" href="#/docs/atmosphere">Atmosphere documentation</a> · recipe <code>tokens/atmosphere.css</code>.</dd>
               </div>
             </dl>
           </div>
@@ -481,7 +483,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">03 / Typography</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/typography">Typography <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/typography">Typography <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="typography-title">Bold, simple type. Two voices.</h2>
             <p class="section-intro">Geist and Geist Mono are the interface voice. Newsreader joins Geist Mono for the editorial voice — essays, quotes, long-form. Same grid, same air, different register.</p>
@@ -622,7 +624,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">04 / Grid &amp; Space</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/grid">Grid &amp; Space <span class="arrow" aria-hidden="true">→</span></a><a class="doc-link label" href="#/docs/layout">Layout &amp; presentation <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/grid">Grid &amp; Space <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="doc-link label" href="#/docs/layout">Layout &amp; presentation <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="grid-title">The grid aligns. Space explains.</h2>
             <p class="section-intro">Twelve columns, fluid gutters, generous margins. Space is the first material — add it before you add a line or a box. Reveal the columns only when you want to inspect them.</p>
@@ -742,7 +744,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">05 / Motion</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/motion">Motion <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/motion">Motion <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="motion-title">Fast, precise, quiet.</h2>
             <p class="section-intro">Motion confirms a state change or explains where something came from. Two signature moves, nothing decorative, nothing longer than 480ms — and everything instant under reduced motion.</p>
@@ -762,7 +764,7 @@
               </div>
               <p class="demo-desc">A rule draws left to right along the grid. Hover the specimen or replay it.</p>
               <button class="demo-replay" type="button" data-replay aria-label="Replay rule draw">
-                <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 Replay
               </button>
             </article>
@@ -780,7 +782,7 @@
               </div>
               <p class="demo-desc">A block unveils by clipping upward — no scale, no fade, no slide. For display lines, panels, dialogs.</p>
               <button class="demo-replay" type="button" data-replay aria-label="Replay block reveal">
-                <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 Replay
               </button>
             </article>
@@ -796,7 +798,7 @@
               </div>
               <p class="demo-desc">Hover swaps background and text instantly. The system's only depth effect is a full value flip.</p>
               <button class="demo-replay" type="button" data-replay aria-label="Replay inversion">
-                <svg viewBox="0 0 10 12" width="10" height="12" aria-hidden="true" focusable="false"><path d="M0 0l10 6-10 6z" fill="currentColor"/></svg>
+                <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 Replay
               </button>
             </article>
@@ -871,7 +873,7 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">06 / Interaction</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/interaction">Interaction <span class="arrow" aria-hidden="true">→</span></a><a class="doc-link label" href="#/docs/userflow">Userflow <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/interaction">Interaction <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><a class="doc-link label" href="#/docs/userflow">Userflow <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="interaction-title">Specimens, not components.</h2>
             <p class="section-intro">How the language behaves under the hand. Hover, tab and click these — then implement them in your own stack using the same states and tokens.</p>
@@ -927,10 +929,10 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">07 / Identity</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/identity">Identity <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/identity">Identity <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="identity-title">Marks are written, not drawn.</h2>
-            <p class="section-intro">One 32-unit tile on a 4 × 4 coordinate grid with 2-unit gutters, one fixed 11 × 11 Signal square at x3–4, y3–4, and a five-line notation. Commands compose connected shapes from 68 base primitives — abstract, geometric, unmistakably one family.</p>
+            <p class="section-intro">One 32-unit tile on a 4 × 4 coordinate grid with 2-unit gutters, one fixed 11 × 11 Signal square at x3–4, y3–4, and a three-letter notation. <code>sqr</code>, <code>tri</code> and <code>arc</code> compose connected shapes from 91 base primitives — or design your own in the Mark designer tab.</p>
           </header>
 
           <div class="mark-grid">
@@ -938,14 +940,14 @@
               <div class="mark-stage">
                 <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H15V15H4Z M17 4H28A11 11 0 0 1 17 15Z M4 17H15V28H4Z"/>
+                  <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
               </div>
               <div class="mark-meta">
                 <p class="wordmark mark-lockup" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></p>
-                <p class="mark-role">The system — two blocks and one rounded corner: structure with a single softened edge.</p>
-                <p class="mark-code">block 1-2,1-2 · arc 3-4,1-2 !br · block 1-2,3-4</p>
+                <p class="mark-role">The whole grid in one mark — triangle, small square, loose cells and bar, rounded corner.</p>
+                <p class="mark-code">tri 1-2,1-2 !bl · sqr 1,2 · sqr 3,1 · sqr 3,2 · sqr 4,1-2 · arc 1-2,3-4 !tr</p>
               </div>
             </article>
 
@@ -953,14 +955,14 @@
               <div class="mark-stage">
                 <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H8.5V15H4Z M23.5 4H28V15H23.5Z M4 17H15V28H4Z"/>
+                  <path fill="var(--bg)" d="M4 4A11 11 0 0 0 15 15L15 4Z M17 4H28V15H17Z M4 17H15V28H4Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
               </div>
               <div class="mark-meta">
                 <p class="wordmark mark-lockup" data-pairing="sans-mono"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
-                <p class="mark-role">Studio and the suite — two uprights over a base: a workspace layout.</p>
-                <p class="mark-code">half 1,1 1,2 · half 4,1 4,2 · block 1-2,3-4</p>
+                <p class="mark-role">Three modules and one softened corner — a suite of tools, side by side.</p>
+                <p class="mark-code">arc 1-2,1-2 !bl · sqr 3-4,1-2 · sqr 1-2,3-4</p>
               </div>
             </article>
 
@@ -968,72 +970,24 @@
               <div class="mark-stage">
                 <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H28V8.5H4Z M4 17H15V28H4Z"/>
+                  <path fill="var(--bg)" d="M4 4H28V8.5H4Z M4 17 L15 28 L4 28Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
               </div>
               <div class="mark-meta">
                 <p class="wordmark mark-lockup" data-pairing="mono-serif"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
-                <p class="mark-role">The personal learning tool — one full-width line above a block: notes, summaries, checks.</p>
-                <p class="mark-code">block 1-4,1 · block 1-2,3-4</p>
+                <p class="mark-role">A full-width line above a sharp turn — notes, summaries, checks.</p>
+                <p class="mark-code">sqr 1-4,1 · tri 1-2,3-4 !tr</p>
               </div>
             </article>
           </div>
 
-          <!-- Notation lab -->
-          <div class="kit-lab">
-            <div class="kit-stage-card">
-              <p class="label">Variant lab · 4 commands · 4 × 4 grid · endless marks</p>
-              <div class="kit-preview" aria-hidden="true">
-                <svg id="kit-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H15V15H4Z M17 4H28A11 11 0 0 1 17 15Z M4 17H15V28H4Z"/>
-                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-                </svg>
-              </div>
-              <pre class="kit-code" id="kit-code" aria-live="polite">arc 2-3,1-2 !br
-block 1,1-2
-block 1-2,3-4</pre>
-              <button class="btn btn-default kit-generate" type="button" id="kit-generate">Generate variant</button>
+          <div class="mark-cta">
+            <div class="mark-cta-copy">
+              <p class="label">Mark designer</p>
+              <p class="mark-cta-title">Write a mark. Click the grid. Copy the SVG.</p>
             </div>
-            <div class="kit-options" aria-label="Notation commands">
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H8.5V8.5H4Z"/>
-                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Block</span>
-                <span class="kit-option-meta">block 1,1 · cell 4.5 × 4.5</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H15V8.5H4Z"/>
-                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Half</span>
-                <span class="kit-option-meta">half 1,1 2,1 · bridged bar</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H15L4 15Z"/>
-                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Tri</span>
-                <span class="kit-option-meta">tri 1-2,1-2 !br · 11 × 11</span>
-              </div>
-              <div class="kit-option">
-                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H15A11 11 0 0 1 4 15Z"/>
-                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-                </svg>
-                <span class="kit-option-name">Arc</span>
-                <span class="kit-option-meta">arc 1-2,1-2 !br · rounded</span>
-              </div>
-            </div>
+            <a class="btn btn-default btn-with-icon" href="#/designer"><span>Open mark designer</span><svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </div>
 
           <div class="identity-detail">
@@ -1070,15 +1024,15 @@ block 1-2,3-4</pre>
               </div>
               <div>
                 <dt class="label">Rhythm</dt>
-                <dd>Single <code>block</code> cells stay 4.5 × 4.5 squares separated by the gutters. <code>half</code> and <code>block</code> ranges bridge gutters into connected bars; <code>tri</code> and <code>arc</code> span an 11 × 11 region. Connection is always explicit.</dd>
+                <dd>Single <code>sqr</code> cells stay 4.5 × 4.5 and keep the 2-unit gutters. Stretched <code>sqr</code> ranges bridge gutters into connected bars, blocks or full-width lines; <code>tri</code> and <code>arc</code> span an 11 × 11 region. Connection is always explicit.</dd>
               </div>
               <div>
                 <dt class="label">Notation</dt>
-                <dd><code>block</code> (cell or rectangle range), <code>half</code> (two adjacent coordinates), <code>tri !corner</code> and <code>arc !corner</code> (region ignoring one corner). Shapes merge into one paper path; abstract only — no letters or familiar symbols.</dd>
+                <dd><code>sqr x,y</code> or <code>sqr x1-x2,y1-y2</code> (cell or stretched rectangle), <code>tri !corner</code> and <code>arc !corner</code> (region ignoring one corner). Shapes merge into one paper path; abstract only — no letters or familiar symbols.</dd>
               </div>
               <div>
                 <dt class="label">Signal</dt>
-                <dd>The fixed 11 × 11 Signal square at <code>x3–4, y3–4</code> — 68 free-area base shapes, unbounded compositions, one constant orange square in every mark, always 2 units clear of single cells.</dd>
+                <dd>The fixed 11 × 11 Signal square at <code>x3–4, y3–4</code> — 91 free-area base shapes, unbounded compositions, one constant orange square in every mark, always 2 units clear of single cells.</dd>
               </div>
               <div>
                 <dt class="label">Wordmark</dt>
@@ -1134,8 +1088,8 @@ block 1-2,3-4</pre>
                 <span class="label">08 / Voice</span>
               </span>
               <span class="section-links">
-                <a class="doc-link label" href="#/docs/voice">Voice <span class="arrow" aria-hidden="true">→</span></a>
-                <a class="doc-link label" href="#/docs/naming">Naming <span class="arrow" aria-hidden="true">→</span></a>
+                <a class="doc-link label" href="#/docs/voice">Voice <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <a class="doc-link label" href="#/docs/naming">Naming <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
               </span>
             </div>
             <h2 class="section-title" id="voice-title">Say it plainly. Use the same words.</h2>
@@ -1179,8 +1133,9 @@ block 1-2,3-4</pre>
                 <div><dt>Inversion</dt><dd>Swapping background and foreground — hover or emphasis. The only depth effect.</dd></div>
                 <div><dt>Atmosphere</dt><dd>One Signal-built field: four pool tokens derived from <code>--signal</code>, blur, grain. Static scenery, never a second palette.</dd></div>
                 <div><dt>Tile</dt><dd>The 32-unit base of every mark: a 4 × 4 grid with the Signal square fixed at x3–4, y3–4.</dd></div>
-                <div><dt>Notation</dt><dd>Four commands on a 4 × 4 grid — block, half, tri, arc — with <code>!corner</code> naming the ignored corner.</dd></div>
+                <div><dt>Notation</dt><dd>Three commands on a 4 × 4 grid — <code>sqr</code>, <code>tri</code>, <code>arc</code> — with <code>!corner</code> naming the ignored corner. <code>sqr</code> stretches across ranges.</dd></div>
                 <div><dt>Token</dt><dd>Named value. Root tokens live in <code>base.json</code>; semantic tokens are derived formulas in <code>tokens.css</code>.</dd></div>
+                <div><dt>Documentation</dt><dd>The specification view — always written in full, never “Docs”.</dd></div>
                 <div><dt>ADR</dt><dd>A short decision record: context, decision, consequences, open questions.</dd></div>
               </dl>
             </div>
@@ -1195,10 +1150,10 @@ block 1-2,3-4</pre>
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">09 / Working Draft</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/decisions/0005-gutters-and-docs-navigation">Decision 0005 <span class="arrow" aria-hidden="true">→</span></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0006">Decision 0006 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="draft-title">Built to change.</h2>
-            <p class="section-intro">This is v0.5 — marks written as notation on a 4 × 4 grid with breathing gutters, a numbered editorial docs navigation, borderless color tiles, wordmark pairings, styled scrollbars, and foundations for layout, presentation and userflow. Three layers keep people and AI aligned; the rest stays deliberately open.</p>
+            <p class="section-intro">This is v0.6 — notation v2 with <code>sqr</code>, <code>tri</code> and <code>arc</code>, a reworked mark family, the <strong>Mark designer</strong> in its own tab, a calmer documentation experience with a stable document timeline, Lucide icons, and written taste, naming and stability rules. Three layers keep people and AI aligned; the rest stays deliberately open.</p>
           </header>
 
           <div class="use-grid">
@@ -1220,8 +1175,8 @@ three roots.</code></pre>
             </article>
             <article class="use-card">
               <span class="label">docs/ + site/</span>
-              <h3 class="use-title">Docs in the design</h3>
-              <p class="use-text">Markdown stays the single source. The Docs view renders the same files inside this design, beside the showcase — read the spec while experiencing it.</p>
+              <h3 class="use-title">Documentation in the design</h3>
+              <p class="use-text">Markdown stays the single source. The Documentation view renders the same files inside this design, beside the showcase — read the spec while experiencing it.</p>
               <pre class="code-block"><code>#/docs/color
 → docs/foundations/color.md
 no build step</code></pre>
@@ -1235,15 +1190,14 @@ no build step</code></pre>
             </div>
             <ul class="open-list">
               <li><span class="open-letter label">A</span><span class="open-q">Stack adapters</span><span class="open-note">apps uses Tailwind v4 + TanStack/Base UI; fhnw is vanilla + markdown-it. Where do their theme layers live?</span></li>
-              <li><span class="open-letter label">B</span><span class="open-q">Icon language</span><span class="open-note">Line icons — stroke weight, base set — and whether they share the 4 × 4 grid with the mark notation.</span></li>
-              <li><span class="open-letter label">C</span><span class="open-q">Data visualization</span><span class="open-note">Monochrome series plus one Signal series? Charts, tables, sparklines.</span></li>
-              <li><span class="open-letter label">D</span><span class="open-q">Imagery &amp; illustration</span><span class="open-note">Photography treatment — duotone or halftone? — and illustration rules.</span></li>
-              <li><span class="open-letter label">E</span><span class="open-q">Pattern documentation scope</span><span class="open-note">Dialogs, tables, forms, toasts — how much pattern guidance belongs here versus in projects?</span></li>
-              <li><span class="open-letter label">F</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">Pool positions and grain strength against Studio's login; print/halftone grain; large-panel performance.</span></li>
-              <li><span class="open-letter label">G</span><span class="open-q">Docs experience</span><span class="open-note">Search, print/PDF, versioning.</span></li>
-              <li><span class="open-letter label">H</span><span class="open-q">Beyond the screen</span><span class="open-note">Slide, print and document templates built on the new layout &amp; presentation rules.</span></li>
-              <li><span class="open-letter label">I</span><span class="open-q">Notation tooling</span><span class="open-note">A small shared parser/renderer so code, docs and print use one implementation of the notation.</span></li>
-              <li><span class="open-letter label">J</span><span class="open-q">More commands &amp; pairings</span><span class="open-note">Should the notation grow (for example a ring command)? Which wordmark defaults should future products pick?</span></li>
+              <li><span class="open-letter label">B</span><span class="open-q">Data visualization</span><span class="open-note">Monochrome series plus one Signal series? Charts, tables, sparklines.</span></li>
+              <li><span class="open-letter label">C</span><span class="open-q">Imagery &amp; illustration</span><span class="open-note">Photography treatment — duotone or halftone? — and illustration rules.</span></li>
+              <li><span class="open-letter label">D</span><span class="open-q">Pattern documentation scope</span><span class="open-note">Dialogs, tables, forms, toasts — how much pattern guidance belongs here versus in projects?</span></li>
+              <li><span class="open-letter label">E</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">Pool positions and grain strength against Studio's login; print/halftone grain; large-panel performance.</span></li>
+              <li><span class="open-letter label">F</span><span class="open-q">Documentation experience</span><span class="open-note">Search, print/PDF, versioning.</span></li>
+              <li><span class="open-letter label">G</span><span class="open-q">Beyond the screen</span><span class="open-note">Slide, print and document templates built on the layout &amp; presentation rules.</span></li>
+              <li><span class="open-letter label">H</span><span class="open-q">Notation tooling</span><span class="open-note">A small shared parser and editor so code, documentation and print use one implementation of the notation.</span></li>
+              <li><span class="open-letter label">I</span><span class="open-q">Icons &amp; commands growth</span><span class="open-note">When (if ever) to add custom icons; whether sqr, tri, arc need a fourth command; wordmark defaults for future products.</span></li>
             </ul>
           </div>
 
@@ -1251,14 +1205,14 @@ no build step</code></pre>
             <div class="footer-brand">
               <svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
                 <rect width="32" height="32" rx="4" fill="currentColor"/>
-                <path fill="var(--bg)" d="M4 4H15V15H4Z M17 4H28A11 11 0 0 1 17 15Z M4 17H15V28H4Z"/>
+                <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
                 <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
               </svg>
               <span class="wordmark footer-word" id="footer-wordmark" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
               <span class="footer-serif">Essence first. A quiet grid. One signal.</span>
             </div>
             <div class="footer-meta">
-              <span class="label">v0.5 · Foundation</span>
+              <span class="label">v0.6 · Living spec</span>
               <span class="label">Dark first · Three roots · Signal atmosphere</span>
               <span class="label">Showcase = Documentation</span>
             </div>
@@ -1266,9 +1220,120 @@ no build step</code></pre>
         </section>
       </div>
 
-      <!-- ======================================================== DOCS VIEW -->
+      <!-- ====================================================== MARK DESIGNER -->
+      <div class="view view-designer" data-view-panel="designer" hidden>
+        <header class="designer-head">
+          <div class="section-kicker">
+            <span class="section-kicker-main">
+              <span class="signal-mark" aria-hidden="true"></span>
+              <span class="label">Tool / Mark designer</span>
+            </span>
+            <span class="section-links"><a class="doc-link label" href="#/docs/identity">Identity <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
+          </div>
+          <h1 class="designer-title" id="designer-title">Design a mark.</h1>
+          <p class="designer-intro">Write the notation or click the free grid cells. The preview redraws in place, parser feedback keeps its space, and the Signal square stays fixed at <code>x3–4, y3–4</code>.</p>
+        </header>
+
+        <div class="designer-workspace">
+          <div class="editor-stage-card designer-stage">
+            <div class="editor-topline">
+              <p class="label">4 × 4 grid · preview</p>
+              <p class="label editor-status" id="editor-status" role="status" aria-live="polite">3 shapes · valid</p>
+            </div>
+            <div class="editor-canvas">
+              <div class="editor-preview">
+                <svg id="kit-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H8.5V15H4Z M21.5 4A11 11 0 0 1 10.5 15V4Z M4 17H15V28H4Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+                <div class="editor-cells" id="editor-cells"></div>
+              </div>
+            </div>
+            <p class="editor-hint">Click a free cell to toggle <code>sqr x,y</code>. Occupied cells are outlined in Signal; the Signal region is fixed and disabled. Shapes may tuck under the Signal square.</p>
+          </div>
+
+          <div class="designer-panel">
+            <div class="editor-field-head">
+              <label class="label editor-field-label" for="kit-code">Notation</label>
+              <span class="label editor-field-note">One command per line or ; separated</span>
+            </div>
+            <textarea class="editor-input" id="kit-code" rows="7" spellcheck="false" autocomplete="off" aria-describedby="editor-hint">arc 2-3,1-2 !br
+sqr 1,1-2
+sqr 1-2,3-4</textarea>
+            <ul class="editor-errors" id="editor-errors" aria-live="polite"><li class="editor-valid">No errors.</li></ul>
+            <p class="editor-hint" id="editor-hint">Coordinates run <code>x1…x4</code> left to right and <code>y1…y4</code> top to bottom. <code>sqr</code> stretches across ranges; <code>tri</code> and <code>arc</code> span a 2 × 2 region ignoring one corner.</p>
+            <div class="editor-actions">
+              <button class="btn btn-default btn-with-icon" type="button" id="kit-generate">
+                <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+                <span>Generate</span>
+              </button>
+              <button class="btn btn-default btn-with-icon" type="button" id="kit-copy">
+                <svg class="icon" id="kit-copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span id="kit-copy-label">Copy SVG</span>
+              </button>
+            </div>
+            <div class="editor-presets" role="group" aria-label="Family marks">
+              <span class="label editor-presets-label">Presets</span>
+              <div class="editor-preset-row">
+                <button class="editor-preset" type="button" data-preset="design" aria-pressed="false">design</button>
+                <button class="editor-preset" type="button" data-preset="apps" aria-pressed="false">apps</button>
+                <button class="editor-preset" type="button" data-preset="fhnw" aria-pressed="false">fhnw</button>
+              </div>
+            </div>
+            <p class="mark-editor-note">Presets load the current family marks. Generate composes 2–4 disjoint shapes from the 91 free-area base shapes. Copy SVG writes an ink tile, paper glyph and Signal square.</p>
+          </div>
+        </div>
+
+        <section class="designer-reference" aria-label="Notation commands">
+          <div class="swatch-head">
+            <h2 class="subhead">Three commands. Three letters.</h2>
+            <p class="label">91 base shapes · Signal drawn last</p>
+          </div>
+          <div class="kit-options">
+            <div class="kit-option">
+              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                <rect width="32" height="32" rx="4" fill="currentColor"/>
+                <path fill="var(--bg)" d="M4 4H8.5V8.5H4Z"/>
+                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+              </svg>
+              <span class="kit-option-name">Sqr</span>
+              <span class="kit-option-meta">sqr 1,1 · one 4.5 × 4.5 cell, gutters kept</span>
+            </div>
+            <div class="kit-option">
+              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                <rect width="32" height="32" rx="4" fill="currentColor"/>
+                <path fill="var(--bg)" d="M4 4H28V8.5H4Z"/>
+                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+              </svg>
+              <span class="kit-option-name">Sqr, stretched</span>
+              <span class="kit-option-meta">sqr 1-4,1 · 2–4 cells long, gutters bridged</span>
+            </div>
+            <div class="kit-option">
+              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                <rect width="32" height="32" rx="4" fill="currentColor"/>
+                <path fill="var(--bg)" d="M4 4H15L4 15Z"/>
+                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+              </svg>
+              <span class="kit-option-name">Tri</span>
+              <span class="kit-option-meta">tri 1-2,1-2 !br · 11 × 11 region</span>
+            </div>
+            <div class="kit-option">
+              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                <rect width="32" height="32" rx="4" fill="currentColor"/>
+                <path fill="var(--bg)" d="M4 4H15A11 11 0 0 1 4 15Z"/>
+                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+              </svg>
+              <span class="kit-option-name">Arc</span>
+              <span class="kit-option-meta">arc 1-2,1-2 !br · rounded corner</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ================================================ DOCUMENTATION VIEW -->
       <div class="view view-docs" data-view-panel="docs" hidden>
-        <nav class="docs-mobile-nav" aria-label="Documents"></nav>
+        <nav class="docs-mobile-nav" aria-label="Documentation"></nav>
         <article class="doc" id="doc-article" aria-live="polite"></article>
       </div>
     </main>

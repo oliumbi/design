@@ -19,8 +19,8 @@ The reference site itself is the canonical example:
 
 | Region | Rule |
 |---|---|
-| **Top bar** | Fixed, 64px (`--topbar-h` = `--space-8`), hairline bottom. Brand lockup left, primary view switch next to it, tools (grid/theme) right. On narrow screens it becomes two rows: brand + theme, view switch + grid/utilities. |
-| **Sidebar** | Sticky under the top bar, 12rem wide, only at ≥ 75rem. Mono index list (numbered sections or documents), active item gets `--accent-text` + `--fg`. Collapses into in-content navigation (like the docs mobile nav) on smaller screens. |
+| **Top bar** | Fixed, 64px (`--topbar-h` = `--space-8`), hairline bottom. Brand lockup left, primary view switch next to it, tools (grid/theme) right. On narrow screens it becomes two rows: brand + tools (icon-only grid on showcase, theme), and a full-width view switch beneath. |
+| **Sidebar** | Sticky under the top bar, 12rem wide, only at ≥ 75rem. Mono index list (numbered sections or documents), active item gets `--accent-text` + `--fg`. Collapses into in-content navigation (like the documentation mobile navigation) on smaller screens. |
 | **Hero** | Meta row (mono kickers) → display statement (8 cols) + aside (4 cols: Signal square, lede, footnote) → facts strip (4 columns, hairline top). Minimum height `100svh − topbar`; one display per page. |
 | **Section opener** | Hairline (Rule draw) → kicker row: Signal square + `NN / NAME` + doc link(s) → title (`clamp(--text-2xl … --text-4xl)`, max 16ch, balanced) + intro (4 cols, `--fg-muted`). Margin below: `--space-8`. |
 | **Content bands** | Full-width 12-col rows; common splits 8/4, 7/5, 5/7, 4/4/4, 6 with air. Lattice grids (1px hairline gaps) for specimens; standalone cards/panels with `--radius-md` for single objects. |
@@ -30,24 +30,26 @@ The reference site itself is the canonical example:
 ## Layout patterns
 
 - **Statement + note (8 / 4):** hero, section openers, article leads. The statement gets display or heading type; the note gets body size and `--fg-muted`.
-- **Editorial + metadata (7 / 5, 5 / 7):** specimens with labels/notes in the margin, docs with TOC.
+- **Editorial + metadata (7 / 5, 5 / 7):** specimens with labels/notes in the margin, documents with TOC.
 - **Balanced pair (6 / 6):** two equal ideas. Never use it when one idea is clearly primary — use 7 / 5.
 - **Card row (4 / 4 / 4, max three):** parallel, equal-weight items. Lattice them, keep cells square, no shadows.
 - **Numbered list rows:** hairline top per row, giant numeral (`clamp(2.5rem, 3.6vw, 3.5rem)`) in column 1–2, title in 3–6, text in 7–11. Scannable, editorial, no cards.
 - **Specimen grid:** color tiles, mark tiles, type specimens. The grid *is* the content; the 12 columns are the frame around it.
-- **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Docs pages: kicker → optional in-page TOC → H1 with lead paragraph → H2 with hairline top → tables/code/lists constrained to the measure or full content width with horizontal scroll.
+- **Tool workspace (7 / 5):** a live stage beside its controls, both stable in height; validation and status feedback live in reserved space. Example: the Mark designer tab.
+- **Atmosphere cover:** a page or document index may open with one atmosphere panel (cover moment) holding a short display line and ink chips; the index follows on calm surfaces.
+- **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Documentation pages: breadcrumb masthead + chapter numeral → numbered in-page TOC → H1 with lead paragraph → numbered H2 chapters (hairline top, mono index) → ruled H3 subsections → tables/code/lists constrained to the measure or full content width with horizontal scroll. Generous whitespace separates each level; the document ends with an inverse-block timeline, not repeated prev/next boxes.
 - **Data table:** hairline header bottom (`--line-strong`), hairline rows, mono numerals right-aligned, no zebra stripes, no vertical borders. Reflows into stacked rows on small screens rather than hiding columns.
 
 ## Density: editorial vs. product
 
 | Surface | Vertical rhythm | Type | Color |
 |---|---|---|---|
-| **Editorial / showcase / docs** | `--space-6`–`--space-9` between blocks; `--space-section` between sections | Display allowed; lead paragraphs `--text-lg`; serif interludes | One atmosphere field or inverse block as a moment; otherwise monochrome |
+| **Editorial / showcase / documentation** | `--space-6`–`--space-9` between blocks; `--space-section` between sections | Display allowed; lead paragraphs `--text-lg`; serif interludes | One atmosphere field or inverse block as a moment; otherwise monochrome |
 | **Product UI** | `--space-3`–`--space-5`; forms `--space-5` between fields | Sans 14–16px; no display; labels mono 11–12px | Signal only on the primary action/state; status colors only when needed |
 
 Never mix both densities in one viewport without a structural break (for example an index sidebar beside an editorial column — where the sidebar is chrome, not content).
 
-## Presentation: decks, docs, print
+## Presentation: decks, documentation, print
 
 The same system carries beyond the browser. These are the starting rules; full templates are an open question.
 
@@ -73,8 +75,9 @@ The same system carries beyond the browser. These are the starting rules; full t
 - Centered long-form text, floating widths off the grid, cards nested in cards, equal-weight everything.
 - Boxed swatches/chips inside tinted cards with hard borders just to display a value — let the content be the panel (see color tiles on the showcase).
 - Two bold devices fighting in one viewport (atmosphere field + giant Signal block + inverse quote).
-- Decks or docs with a different margin, grid, or title treatment on every page.
+- Decks or documents with a different margin, grid, or title treatment on every page.
 - Filling the bottom of a viewport because space feels empty.
+- Error messages, validation or readouts that push content down when they appear.
 
 ## Checklist
 
@@ -82,4 +85,7 @@ The same system carries beyond the browser. These are the starting rules; full t
 - [ ] At most one bold device (atmosphere, inverse block, oversized display, large Signal block)
 - [ ] Everything aligned to the 12-column grid; text left-aligned; measure ≤ 68ch
 - [ ] Whitespace used before borders or boxes; density matches editorial or product context
-- [ ] Presentation frames (decks/docs/print) keep identical margins, grid, and type scale across pages
+- [ ] Presentation frames (decks/documentation/print) keep identical margins, grid, and type scale across pages
+- [ ] Icons are Lucide only; navigation patterns are real and tested (breadcrumbs link, timelines slide, active states obvious)
+- [ ] Enough negative space around everything; hierarchy between title, subsection marker, and body is unmistakable
+- [ ] State changes happen in place — errors, validation, readouts and changing labels have reserved space

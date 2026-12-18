@@ -2,16 +2,18 @@
 
 You are working in **design.oliumbi**, a design language for all kinds of design — web UI first, but the same principles cover documentation, slides, print, naming, and code. It is calm, angular, essence-first, and deliberately unfinished in places.
 
-This file is the normative contract for any AI agent (or human) producing or reviewing UI, docs, tokens, or identity in this repo or in projects that adopt it. `design.oliumbi` is a **living spec**, not a component library.
+This file is the normative contract for any AI agent (or human) producing or reviewing UI, documentation, tokens, or identity in this repo or in projects that adopt it. `design.oliumbi` is a **living spec**, not a component library.
 
 ## Read order
 
 1. This file.
 2. [`docs/principles.md`](docs/principles.md) — seven ideas, starting with **Essence first**.
-3. The relevant foundation doc:
+3. [`docs/taste.md`](docs/taste.md) — **Taste: Dos & Don'ts** distilled from feedback. When a rule is ambiguous, these instincts decide.
+4. The relevant foundation doc:
    - Color → [`docs/foundations/color.md`](docs/foundations/color.md)
    - Typography → [`docs/foundations/typography.md`](docs/foundations/typography.md)
    - Grid & space → [`docs/foundations/grid-and-space.md`](docs/foundations/grid-and-space.md)
+   - Icons → [`docs/foundations/icons.md`](docs/foundations/icons.md)
    - Layout & presentation → [`docs/foundations/layout.md`](docs/foundations/layout.md)
    - Userflow → [`docs/foundations/userflow.md`](docs/foundations/userflow.md)
    - Motion → [`docs/foundations/motion.md`](docs/foundations/motion.md)
@@ -20,9 +22,9 @@ This file is the normative contract for any AI agent (or human) producing or rev
    - Naming / language → [`docs/foundations/naming.md`](docs/foundations/naming.md)
    - Marks / notation → [`docs/foundations/identity.md`](docs/foundations/identity.md)
    - Atmosphere → [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md)
-4. [`docs/vocabulary.md`](docs/vocabulary.md) — the shared words.
-5. [`tokens/tokens.css`](tokens/tokens.css) — the semantic values you may actually use.
-6. Latest decision record: [`docs/decisions/0005-gutters-and-docs-navigation.md`](docs/decisions/0005-gutters-and-docs-navigation.md).
+5. [`docs/vocabulary.md`](docs/vocabulary.md) — the shared words.
+6. [`tokens/tokens.css`](tokens/tokens.css) — the semantic values you may actually use.
+7. Latest decision record: [`docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md`](docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md).
 
 ## Source of truth & precedence
 
@@ -31,12 +33,14 @@ This file is the normative contract for any AI agent (or human) producing or rev
 | Roots & scales | `tokens/base.json` | Three color roots + few non-color scales (incl. atmosphere tuning) |
 | Runtime tokens | `tokens/tokens.css` | Semantic tokens and atmosphere pools as OKLCH formulas on the roots (normative for code) |
 | Atmosphere recipe | `tokens/atmosphere.css` | Arranges atmosphere tokens: pools, blur, grain, optional grid |
-| Identity | `identity/marks/*.svg`, `identity/kit/*.svg`, `docs/foundations/identity.md` | Marks, notation examples and logo rules |
+| Identity | `identity/marks/*.svg`, `identity/kit/*.svg`, `docs/foundations/identity.md` | Marks, notation examples, mark designer and logo rules |
+| Icons | `docs/foundations/icons.md`; inline Lucide SVGs in `site/` | Lucide only, sizes and rules |
+| Taste | `docs/taste.md` | Dos & Don'ts extracted from feedback |
 | Intent | `docs/` | Meaning, rules, rationale |
 | Contract | `AGENTS.md` | Normative summary for AI |
-| Proof + docs | `site/` | Showcase and Markdown docs rendered in-design |
+| Proof + documentation | `site/` | Showcase and Markdown documentation rendered in-design |
 
-If layers disagree, **stop and fix the disagreement in the same change** (or record an ADR if it is a real decision). Never quietly pick one. Docs stay Markdown and are the single source for the Docs view; do not duplicate them into HTML.
+If layers disagree, **stop and fix the disagreement in the same change** (or record an ADR if it is a real decision). Never quietly pick one. Documentation stays Markdown and is the single source for the Documentation view; do not duplicate it into HTML.
 
 ## Non-negotiable rules
 
@@ -89,9 +93,14 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - Animate only `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate layout properties.
 - **Reduced motion is mandatory**: under `prefers-reduced-motion: reduce`, reveals/motion become instant; static specimens show their final state.
 
+### Icons
+- Use **Lucide** icons only (24-grid, stroke 2, `currentColor`): 14–16px inline with labels/controls, 16–20px in nav/timeline, 24–32px standalone and only when clarifying. Never mix icon sets or draw bespoke UI icons.
+- Icons never carry color or status by themselves. Status glyphs stay the system's geometric shapes (circle/triangle/square) with label + words. Icon-only buttons need `aria-label` + tooltip. Hover may nudge an arrow icon 4px along its direction; never spin/bounce/scale.
+
 ### Layout, presentation & userflow
-- **Layout & presentation** ([layout.md](docs/foundations/layout.md)): one primary idea per composition; **at most one bold device per view** (atmosphere field, inverse block, oversized display, or large Signal block); whitespace first, rules second, boxes last; scale contrast is hierarchy. Web anatomy: fixed top bar (two rows on narrow screens), sticky sidebar index at ≥ 75rem, hero (display 8 cols + aside 4), section opener (Rule draw hairline → kicker with Signal square + `NN / NAME` + doc links → title ≤ 16ch + intro 4 cols), footer wordmark. Decks: 16:9, identical margins/grid/type across slides, one idea per slide, atmosphere on covers only. Documents/print: paper default for print, reading voice, measure ≤ 68ch, mono metadata line.
-- **Userflow** ([userflow.md](docs/foundations/userflow.md)): entrance → orientation → action → feedback → exit. One decision per screen, one primary path, one Signal action, visible escape, deep-linkable state. Design empty, loading, error and content states before the happy path. Buttons name the outcome (present participle + ellipsis while pending, same width); errors say what happened + what to do next and preserve input; destructive actions use `--danger`, never Signal. Threshold moments (login, onboarding completion, first empty workspace) may use one atmosphere field; nowhere else in a flow. No page-to-page animations; overlays Block reveal; focus follows the eye and survives actions.
+- **Layout & presentation** ([layout.md](docs/foundations/layout.md)): one primary idea per composition; **at most one bold device per view** (atmosphere field, inverse block, oversized display, or large Signal block); whitespace first, rules second, boxes last; scale contrast is hierarchy. Web anatomy: fixed top bar (two rows on narrow screens), sticky sidebar index at ≥ 75rem, hero (display 8 cols + aside 4), section opener (Rule draw hairline → kicker with Signal square + `NN / NAME` + document links → title ≤ 16ch + intro 4 cols), footer wordmark. Decks: 16:9, identical margins/grid/type across slides, one idea per slide, atmosphere on covers only. Documents/print: paper default for print, reading voice, measure ≤ 68ch, mono metadata line.
+- **Userflow** ([userflow.md](docs/foundations/userflow.md)): entrance → orientation → action → feedback → exit. One decision per screen, one primary path, one Signal action, visible escape, deep-linkable state. Design empty, loading, error and content states before the happy path. Buttons name the outcome (present participle + ellipsis while pending, same width); errors say what happened + what to do next and preserve input; destructive actions use `--danger`, never Signal. Threshold moments (login, onboarding completion, first empty workspace, documentation cover) may use one atmosphere field; nowhere else in a flow. No page-to-page animations; overlays Block reveal; focus follows the eye and survives actions.
+- **Documentation experience:** working breadcrumbs (`Documentation / Group / Title`), numbered chapters (mono H2 indices, ruled H3 markers), generous whitespace, the document timeline (inverse block, range slider with Signal square thumb, neighbor links, readout) for travel between documents, and an atmosphere cover on the documentation index.
 
 ### Interaction
 - Every interactive element defines all five states: default, hover, active, focus-visible, disabled.
@@ -101,10 +110,12 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - Inputs: `--radius-sm`, mono uppercase label above, 44px height, 1px `--line-strong`, focus outline + accent border, placeholder `--fg-subtle`. Errors: `--danger` border + glyph + label + actionable message.
 - Callouts: `--{status}-subtle` bg + 2px status left rule + glyph + mono label + `--fg` sentence; square corners (`--radius-none`) because the rule anchors them.
 - Overlays: `--surface-raised` + 1px `--line-strong` + `--radius-md` + `--scrim`, no shadow, Block reveal enter (`--duration-slow`), fast exit (140ms).
+- **Stable states:** state changes happen in place and never shift the layout. Reserve space for error messages, validation, status text, slider readouts, counters and changing button labels before they appear (min-heights, fixed stages, tabular figures); measure the longest state, not the default one.
 
 ### Naming & language
 - **Products follow `<name>.oliumbi`** — lowercase, one word, no hyphens: `design.oliumbi`, `apps.oliumbi`, `fhnw.oliumbi`. Repositories use the bare name (`design`, `apps`, `fhnw`). Never insert a space before `.oliumbi`; never invent nested namespaces.
 - **One concept, one word.** Use the vocabulary terms everywhere. If one thing has two names, pick one. New concepts are added to `docs/vocabulary.md` first.
+- **Name things fully and with care.** Never casually abbreviate a meaningful word in UI, navigation, copy or prose: **Documentation**, not "Docs"; navigation, not "nav"; button, not "btn". Only fixed terms keep short forms: the three-letter mark commands (`sqr`, `tri`, `arc`), standard initialisms (AI, CSS, HTML, URL, OKLCH, WCAG), and technical paths (`docs/`, `#/docs`).
 - **Code naming:** files/folders kebab-case; components/types PascalCase nouns; functions verbs (pure helpers named after their result); booleans `is`/`has`/`can`/`should`; events past tense, handlers imperative; CSS custom properties kebab-case `--category-role` (role, never appearance); ADRs `NNNN-short-title.md`.
 - **UI copy:** plain, exact, quiet. Sentence case everywhere (except mono labels). No exclamation marks, emoji, jokes, hype, "Please", "Oops", "Submit", "OK". Buttons = verb + object ("Save changes"). Titles = noun phrase. Empty states = what this is + one next action. Errors = what happened + next step. Loading = present participle + ellipsis ("Saving…").
 - See [`docs/foundations/naming.md`](docs/foundations/naming.md) and [`docs/foundations/voice.md`](docs/foundations/voice.md).
@@ -112,8 +123,9 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 ### Identity & marks
 - Every mark is the **32-unit tile** (`rx="4"`, 4-unit margin) on a **4 × 4 grid of 4.5 × 4.5 cells with 2-unit gutters** (`x1…x4` left → right, `y1…y4` top → bottom; cell starts `4`, `10.5`, `17`, `23.5`). **Signal is fixed and implied: cells `x3–4, y3–4`** — merged into a solid 11 × 11 square at `(17,17)`, always drawn last on top. Never move, resize, recolor, or remove it.
 - The tile behaves as an **inverse block**: paper tile + ink glyph on dark, ink tile + paper glyph on light. Standalone SVGs in `identity/` are the light-canvas variant. Marks contain no other colors, gradients, noise, shadows, outlines, or extra shapes.
-- **Notation** (five-line grammar, one command per line or `;`-separated): `block x,y` (one 4.5 × 4.5 cell, keeping its gutters) / `block x1-x2,y1-y2` (bridged rectangle across a range), `half x1,y1 x2,y2` (two adjacent coordinates bridged into one 4.5 × 11 bar), `tri x1-x2,y1-y2 !corner` (right triangle in an 11 × 11 region ignoring a corner), `arc x1-x2,y1-y2 !corner` (quarter-disc in an 11 × 11 region ignoring/rounding a corner). `!corner` ∈ `tl tr bl br`. Connection across gutters is explicit (`half` / `block` ranges); shapes merge into one paper path; no rotation transforms. 68 free-area base shapes + block ranges + combinations. Kit examples live in `identity/kit/`. Do not add shapes outside the grammar.
-- Family notations: `design.oliumbi` = `block 1-2,1-2` · `arc 3-4,1-2 !br` · `block 1-2,3-4`; `apps.oliumbi` = `half 1,1 1,2` · `half 4,1 4,2` · `block 1-2,3-4`; `fhnw.oliumbi` = `block 1-4,1` · `block 1-2,3-4`. New marks compose the notation; they must stay abstract (no letters, numbers, literal checks, arrows, or familiar symbols).
+- **Notation v2 — three commands, three letters each** (one command per line or `;`-separated): `sqr x,y` (one 4.5 × 4.5 cell, keeping its gutters) / `sqr x1-x2,y1-y2` (stretched square across any range, bridging gutters — 2, 3 or 4 cells long or any block), `tri x1-x2,y1-y2 !corner` (right triangle in an 11 × 11 region ignoring a corner), `arc x1-x2,y1-y2 !corner` (quarter-disc in an 11 × 11 region ignoring/rounding a corner). `!corner` ∈ `tl tr bl br`. There is no `half` or `block` command — `sqr` stretches. Connection across gutters is explicit; shapes merge into one paper path; no rotation transforms. 91 free-area base shapes (51 rectangles incl. 12 cells + 20 triangles + 20 arcs) + combinations. Kit examples live in `identity/kit/` (`sqr`, `tri`, `arc`). Do not add shapes outside the grammar.
+- Family notations: `design.oliumbi` = `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr`; `apps.oliumbi` = `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4`; `fhnw.oliumbi` = `sqr 1-4,1` · `tri 1-2,3-4 !tr`. New marks compose the notation; they must stay abstract (no letters, numbers, literal checks, arrows, or familiar symbols).
+- **Mark designer** (own tab, route `#/designer`): live notation field with inline error reporting in reserved space, clickable 4 × 4 cell overlay toggling `sqr x,y` (Signal cells disabled, occupied cells dashed accent), presets design/apps/fhnw, Generate (disjoint free-area shapes incl. stretched bars), Copy SVG (ink tile, paper glyph, Signal square at 17,17 11×11). The showcase Identity section links to it.
 - **Wordmark pairings:** two parts in **two different families** from Geist, Geist Mono, Newsreader → six pairings (sans+serif italic, sans+mono, serif+sans, serif+mono, mono+sans, mono+serif italic). Defaults: design = sans + serif italic; apps = sans + mono; fhnw = mono + serif italic. Product chrome keeps its default; brand surfaces (footer, covers, slides) may use any pairing, even random per load. Lockup = mark left, wordmark right, gap ≈ 0.4× tile, text ≈ 0.625× tile. Always lowercase, suffix `.oliumbi` in `--fg-muted`, no space before the dot, never the same family twice, never uppercase or bold suffix.
 - New project marks follow [`docs/foundations/identity.md`](docs/foundations/identity.md), export `identity/marks/<name>.oliumbi.svg`, and update `identity/README.md` + the identity doc.
 
@@ -135,9 +147,9 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 6. For a real design decision, add an ADR in `docs/decisions/NNNN-title.md`.
 
 **Adding or editing documentation**
-- Edit the Markdown file itself (`README.md`, `docs/**`, `AGENTS.md`). The Docs view reads these files at runtime — no HTML copy exists.
-- New documents must be registered in the `DOCS` list in `site/site.js` (id, title, group, path, description) so they appear in the Docs navigation and links resolve.
-- Keep relative Markdown links working; they are rewritten to in-app doc routes.
+- Edit the Markdown file itself (`README.md`, `docs/**`, `AGENTS.md`). The Documentation view reads these files at runtime — no HTML copy exists.
+- New documents must be registered in the `DOCS` list in `site/site.js` (id, title, group, path, description) so they appear in the documentation navigation and links resolve.
+- Keep relative Markdown links working; they are rewritten to in-app document routes.
 
 **Proposing a new pattern or deviating from a rule**
 - Do not silently deviate. Write an ADR: Context → Decision → Consequences → Open questions. Keep it short. A human accepts it.
@@ -159,12 +171,15 @@ If layers disagree, **stop and fix the disagreement in the same change** (or rec
 - [ ] Any gradient is the Signal-built atmosphere field applied via `tokens/atmosphere.css` (one per view, static, display text only, never behind body copy or on controls)
 - [ ] Interface voice vs editorial voice respected; labels mono uppercase ≤ 3 words
 - [ ] All five interaction states; focus-visible outline present; controls ≥ 44px
+- [ ] State changes never shift layout — errors, validation, readouts and status labels have reserved space
 - [ ] Motion uses duration/easing tokens, max one signature move per element, reduced motion honored
-- [ ] Copy follows voice rules; names follow the `.oliumbi` grammar; doc links use `<Doc> →`; buttons are verb + object
-- [ ] Marks are notation compositions; Signal square stays at `x3–4, y3–4`; wordmark uses two different families from a documented pairing
+- [ ] Copy follows voice rules; names follow the `.oliumbi` grammar; document links use `<Doc> →`; buttons are verb + object
+- [ ] Marks are notation compositions (`sqr`, `tri`, `arc`); Signal square stays at `x3–4, y3–4`; wordmark uses two different families from a documented pairing
+- [ ] Icons are Lucide only, currentColor, correctly sized; no bespoke UI icons or mixed sets
+- [ ] Taste check against `docs/taste.md` — generous space, clear hierarchy, no cramped/stiff/cheap patterns
 - [ ] Layout & flow rules respected: page anatomy, bold-device budget, state choreography, deep links, focus order
-- [ ] Docs, tokens, identity, and reference site updated together
+- [ ] Documentation, tokens, identity, and reference site updated together
 
 ## Never do (quick list)
 
-Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · atmosphere presets or extra hues in the atmosphere · animated gradients · atmosphere behind body copy or on controls · pills or large radii · square-edged buttons or rounded structural blocks/lattice cells · bordered chip swatches inside tinted cards · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal square · letters or familiar symbols in marks · same family twice in a wordmark · spaces around `.oliumbi` · more than one bold device per view · dead-end flows · changing the site without the tokens or the docs without the site.
+Raw hex/oklch constants · raw px/rem/ms values in UI · roots used directly in product UI · a fixed fourth color · second accent · white text on Signal · colored status without glyph and label · shadows · glossy gradients · blur/glass · atmosphere presets or extra hues in the atmosphere · animated gradients · atmosphere behind body copy or on controls · pills or large radii · square-edged buttons or rounded structural blocks/lattice cells · bordered chip swatches inside tinted cards · serif in product chrome · all-caps sentences · bounce/spring/parallax/scale-hover · removing focus outlines · theme-specific hacks in product code · moving or recoloring the Signal square · letters or familiar symbols in marks · same family twice in a wordmark · spaces around `.oliumbi` · mixing icon sets or drawing bespoke UI icons · `half`/`block` notation commands in new work · more than one bold device per view · cramped navigation or dead-end flows · layout shifts on state change (unreserved errors or readouts) · changing the site without the tokens or the documentation without the site · casually abbreviating meaningful names ("Docs" instead of "Documentation").

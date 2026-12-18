@@ -1,6 +1,8 @@
 # 0005 · Mark grid gutters & docs navigation
 
-- **Status:** Accepted
+> **Amended by [0006](0006-notation-v2-mark-designer-documentation-rework-and-icons.md).** Notation v2 (`sqr`, `tri`, `arc`; stretched squares, no `half`) and the docs experience rework superseded the numbered-list docs navigation, masthead breadcrumbs and prev/next cards described here.
+
+- **Status:** Amended (originally accepted as v0.5)
 - **Date:** 2026-12-18
 - **Amends:** [0004 · 4×4 mark notation, color tiles, wordmark voices, scrollbars & flow](0004-grid-notation-color-tiles-wordmark-voices.md)
 - **Supersedes:** —
