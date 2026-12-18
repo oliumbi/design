@@ -13,9 +13,9 @@ Every mark is a 32 × 32 tile on the same skeleton.
 |---|---|
 | **Tile** | 32 × 32 units, corner radius 4 (`rx="4"` ≈ 1/8 of the side — the control radius scale, not large rounding). Behaves as an inverse block. |
 | **Margin** | 4 units on every side |
-| **Grid** | 4 × 4 cells, 6 × 6 units each, touching (no gaps). `x1…x4` left → right, `y1…y4` top → bottom. Cell `(x, y)` spans `4 + 6(x − 1) … 4 + 6x` on both axes. |
-| **Signal** | Fixed, implied, never written: **cells `x3–4, y3–4`** — the 12 × 12 square at `(16,16)`, always solid Signal. Drawn last so it is always on top. Never moved, resized, recolored, or removed. |
-| **Glyph** | Commands from the notation below, rendered in ink or paper only. The 12 remaining cells form an L-shaped free area; shapes may also tuck under the Signal square, which simply covers them. |
+| **Grid** | 4 × 4 cells of **4.5 × 4.5 units with 2-unit gutters** between them. Cell starts: `4`, `10.5`, `17`, `23.5` on both axes (`x1…x4` left → right, `y1…y4` top → bottom). Cell `(x, y)` spans `start(x) … start(x) + 4.5`. |
+| **Signal** | Fixed, implied, never written: **cells `x3–4, y3–4`** merged into a solid **11 × 11 square at `(17,17)`** (bridging the gutter inside the region). Drawn last so it is always on top. Never moved, resized, recolored, or removed. |
+| **Glyph** | Commands from the notation below, rendered in ink or paper only. Single cells keep their 2-unit gutters; `half` and `block` ranges **bridge gutters** into connected bars and rectangles; `tri`/`arc` span the whole 11 × 11 two-by-two region. The 12 free cells form an L-shaped area; shapes may also tuck under the Signal square, which simply covers them. |
 
 | Canvas | Tile | Glyph | Signal |
 |---|---|---|---|
@@ -37,20 +37,20 @@ A mark is a few lines of plain text. One command per line (or separated by `;`),
 | `arc x1-x2,y1-y2 !corner` | Quarter-disc in a 2 × 2 cell region, **ignoring (rounding off) one corner**; centred on the opposite corner | `arc 3-4,1-2 !br` |
 
 - `!corner` always names the corner that is left out: `tri` cuts it diagonally, `arc` rounds it into a quarter-circle. Writing `!` is canonical; the parser also accepts `br`.
-- `half` is the readable way to say "these two adjacent cells"; `block` ranges express the same connected rectangle for bigger areas. Both merge into a single fill.
-- The rendered mark is always: **glyph path(s) in paper/ink → Signal square `x3–4, y3–4` on top.**
+- A single `block` is a 4.5 × 4.5 square inside its cell, separated from neighbours by the 2-unit gutters. `half` joins two adjacent coordinates across their gutter into one 4.5 × 11 bar; `block` ranges do the same for rectangles — connection is always explicit. `tri` and `arc` fill an 11 × 11 region (two cells plus their gutter).
+- The rendered mark is always: **glyph path(s) in paper/ink → Signal square (11 × 11 at `17,17`) on top.**
 - Free-area primitives: 12 single blocks + 16 halves + 20 triangles + 20 arcs = **68 base shapes** before `block` ranges and combinations. Compositions are effectively unbounded.
 
 Notation examples, each rendered in the top-left of the grid (the little tiles in `identity/kit/`):
 
 | Option | Tile | Example | Adds |
 |---|---|---|---|
-| **Block** | <img src="../../identity/kit/block.svg" width="28" height="28" alt="Block example"> | `block 1,1` | one cell (6 × 6) |
-| **Half** | <img src="../../identity/kit/half.svg" width="28" height="28" alt="Half example"> | `half 1,1 2,1` | two adjacent cells as one domino |
-| **Triangle** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Triangle example"> | `tri 1-2,1-2 !br` | half of a 2 × 2 region |
-| **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc example"> | `arc 1-2,1-2 !br` | rounded corner of a 2 × 2 region |
+| **Block** | <img src="../../identity/kit/block.svg" width="28" height="28" alt="Block example"> | `block 1,1` | one cell (4.5 × 4.5) |
+| **Half** | <img src="../../identity/kit/half.svg" width="28" height="28" alt="Half example"> | `half 1,1 2,1` | two adjacent cells bridged into one 4.5 × 11 bar |
+| **Triangle** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Triangle example"> | `tri 1-2,1-2 !br` | half of an 11 × 11 region |
+| **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc example"> | `arc 1-2,1-2 !br` | rounded corner of an 11 × 11 region |
 
-## The family (v0.4)
+## The family (v0.5)
 
 <table>
   <thead><tr><th>Mark</th><th>Project</th><th>Notation</th><th>What it says</th></tr></thead>
@@ -85,8 +85,8 @@ Use this markup wherever the mark sits on a themed surface: tile = `currentColor
 ```html
 <svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="color: var(--fg)">
   <rect width="32" height="32" rx="4" fill="currentColor"/>
-  <path fill="var(--bg)" d="M4 4H16V16H4Z M16 4H28A12 12 0 0 1 16 16Z M4 16H16V28H4Z"/>
-  <rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>
+  <path fill="var(--bg)" d="M4 4H15V15H4Z M17 4H28A11 11 0 0 1 17 15Z M4 17H15V28H4Z"/>
+  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
 </svg>
 ```
 
@@ -116,7 +116,7 @@ The wordmark is always two parts in **two different voices** from the system's t
 - **Do** write marks with the notation or use the supplied SVGs.
 - **Do** keep the Signal square at `x3–4, y3–4` untouched.
 - **Do** keep the tile as an inverse block so it reads on both canvases.
-- **Do** use the grid's connectedness: halves, block ranges, triangles and arcs can touch and tuck behind the Signal square.
+- **Do** let the 2-unit gutters work: single blocks stay separate; use `half` or `block` ranges when shapes should connect across coordinates. Triangles and arcs span the full 11 × 11 region; shapes may also tuck behind the Signal square.
 - **Do** test every new mark at 16px, 24px, 32px, 64px on both canvases, and keep one grid cell (≈ 19%) of clear space around the tile.
 - **Do** use 16px as the digital minimum tile size, 8mm in print.
 - **Don't** add colors, gradients, noise, shadows, outlines, or shapes outside the notation.
@@ -128,7 +128,7 @@ The wordmark is always two parts in **two different voices** from the system's t
 1. Write 2–4 commands on the 4 × 4 grid. Try combinations with **Generate variant** on the showcase Identity section, then refine one with intent.
 2. Check it at 16, 24, 32, and 64 px on both canvases. If it needs explanation to be seen, simplify it.
 3. Make sure it does not read as a letter or familiar symbol, and that its silhouette differs from the existing marks.
-4. Render the notation into an SVG (ink tile, paper glyph path, Signal square at `(16,16)` 12 × 12), save it as `identity/marks/<name>.oliumbi.svg`, and add the row to [`identity/README.md`](../../identity/README.md) and the family table above.
+4. Render the notation into an SVG (ink tile, paper glyph path, Signal square at `(17,17)` 11 × 11), save it as `identity/marks/<name>.oliumbi.svg`, and add the row to [`identity/README.md`](../../identity/README.md) and the family table above.
 
 ## Open
 

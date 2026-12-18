@@ -1,6 +1,8 @@
 # 0004 · 4×4 mark notation, color tiles, wordmark voices, scrollbars & flow
 
-- **Status:** Accepted
+> **Amended by [0005](0005-gutters-and-docs-navigation.md).** The grid geometry changed: cells are 4.5 × 4.5 with 2-unit gutters, and Signal is 11 × 11 at (17,17). The notation, color tiles, wordmarks and flow decisions stand unchanged.
+
+- **Status:** Amended (originally accepted as v0.4)
 - **Date:** 2026-12-18
 - **Amends:** [0003 · Atmosphere as token, mark kit & bolder surface](0003-atmosphere-kit-and-bolder-surface.md)
 - **Supersedes:** —

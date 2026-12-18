@@ -35,13 +35,16 @@
     { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "Marks are written, not drawn: a 4 × 4 grid, fixed Signal square, five-line notation and six wordmark pairings." },
 
     { id: "agents", title: "AI contract", group: "System", file: "AGENTS.md", description: "AGENTS.md — the normative contract, playbooks and definition of done for AI agents." },
-    { id: "adr-0004", title: "Decision 0004", group: "System", file: "docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md", description: "4 × 4 mark notation, color tiles, wordmark pairings, scrollbars and flow — amends 0003." },
+    { id: "adr-0005", title: "Decision 0005", group: "System", file: "docs/decisions/0005-gutters-and-docs-navigation.md", description: "Mark grid gutters, the redesigned docs navigation and editorial chrome — amends 0004." },
+    { id: "adr-0004", title: "Decision 0004", group: "System", file: "docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md", description: "4 × 4 mark notation, color tiles, wordmark pairings, scrollbars and flow — amended by 0005." },
     { id: "adr-0003", title: "Decision 0003", group: "System", file: "docs/decisions/0003-atmosphere-kit-and-bolder-surface.md", description: "Atmosphere as token and the bolder surface — amended by 0004." },
     { id: "adr-0002", title: "Decision 0002", group: "System", file: "docs/decisions/0002-language-identity-and-derivation.md", description: "Language, identity and token derivation — amended by 0003." },
     { id: "adr-0001", title: "Decision 0001", group: "System", file: "docs/decisions/0001-foundation.md", description: "The v0.1 foundation, kept as the historical record and amended by 0002." },
   ];
   const DOC_BY_ID = new Map(DOCS.map((doc) => [doc.id, doc]));
   const DOC_BY_FILE = new Map(DOCS.map((doc) => [doc.file, doc]));
+  const DOC_NUMBER = new Map(DOCS.map((doc, index) => [doc.id, String(index + 1).padStart(2, "0")]));
+  const DOC_TOTAL = String(DOCS.length).padStart(2, "0");
 
   /* ---------- Small helpers ------------------------------------------------- */
   function escapeHtml(value) {
@@ -349,21 +352,27 @@
   function buildDocsNav() {
     const groups = groupDocs();
     docsNavSidebar.innerHTML = [
-      '<p class="label toc-title">Documentation</p>',
-      '<a class="docs-link" href="#/docs" data-doc-link="index"><span class="docs-link-text">Index</span></a>',
+      '<div class="docs-nav-head">',
+      '<p class="label docs-nav-label">Documentation</p>',
+      '<a class="docs-link docs-link-index" href="#/docs" data-doc-link="index"><span class="docs-link-num">00</span><span class="docs-link-title">Index</span></a>',
+      "</div>",
       ...groups.map(
-        (group) => `<div class="docs-group"><p class="label docs-group-title">${escapeHtml(group.name)}</p>${group.docs
-          .map(
-            (doc) =>
-              `<a class="docs-link" href="#/docs/${doc.id}" data-doc-link="${doc.id}"><span class="docs-link-text">${escapeHtml(doc.title)}</span></a>`
-          )
-          .join("")}</div>`
+        (group) =>
+          `<div class="docs-group"><p class="docs-group-title"><span class="label">${escapeHtml(group.name)}</span><span class="label docs-group-count">${String(group.docs.length).padStart(2, "0")}</span></p>${group.docs
+            .map(
+              (doc) =>
+                `<a class="docs-link" href="#/docs/${doc.id}" data-doc-link="${doc.id}"><span class="docs-link-num">${DOC_NUMBER.get(doc.id)}</span><span class="docs-link-title">${escapeHtml(doc.title)}</span></a>`
+            )
+            .join("")}</div>`
       ),
     ].join("");
 
     docsMobileNav.innerHTML = [
-      '<a href="#/docs" data-doc-link="index">Index</a>',
-      ...DOCS.map((doc) => `<a href="#/docs/${doc.id}" data-doc-link="${doc.id}">${escapeHtml(doc.title)}</a>`),
+      '<a href="#/docs" data-doc-link="index"><span class="docs-mobile-num">00</span><span>Index</span></a>',
+      ...DOCS.map(
+        (doc) =>
+          `<a href="#/docs/${doc.id}" data-doc-link="${doc.id}"><span class="docs-mobile-num">${DOC_NUMBER.get(doc.id)}</span><span>${escapeHtml(doc.title)}</span></a>`
+      ),
     ].join("");
   }
 
@@ -390,9 +399,18 @@
   function renderDocsIndex() {
     const groups = groupDocs();
     docArticle.innerHTML = `
-      <header class="doc-kicker">
-        <span class="label">Docs / Index</span>
-        <span class="label doc-kicker-file">${DOCS.length} documents · Markdown source</span>
+      <header class="doc-masthead">
+        <div class="doc-mast-info">
+          <p class="doc-mast-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">Docs / Index</span>
+            <span class="label">Markdown source · rendered in-design</span>
+          </p>
+        </div>
+        <div class="doc-mast-index" aria-hidden="true">
+          <span class="doc-mast-num">${DOC_TOTAL}</span>
+          <span class="label">Documents</span>
+        </div>
       </header>
       <h1 class="doc-title">Documentation</h1>
       <p class="doc-lead">The specification you are looking at. Every page is a Markdown file in this repository, rendered in the design it describes — read it while experiencing it.</p>
@@ -401,12 +419,13 @@
           .map(
             (group) => `
           <section class="docs-index-group" aria-label="${escapeHtml(group.name)}">
-            <h2 class="label docs-group-title">${escapeHtml(group.name)}</h2>
+            <h2 class="docs-index-heading"><span class="label">${escapeHtml(group.name)}</span><span class="label docs-group-count">${String(group.docs.length).padStart(2, "0")}</span></h2>
             <div class="docs-index-list">
               ${group.docs
                 .map(
                   (doc) => `
                 <a class="docs-index-link" href="#/docs/${doc.id}">
+                  <span class="docs-index-num label">${DOC_NUMBER.get(doc.id)}</span>
                   <span class="docs-index-title">${escapeHtml(doc.title)}</span>
                   <span class="docs-index-desc">${escapeHtml(doc.description)}</span>
                   <span class="docs-index-go" aria-hidden="true">→</span>
@@ -420,6 +439,7 @@
       </div>`;
     setActiveDocNav("index");
     document.title = "Documentation — design.oliumbi";
+    requestScrollProgress();
   }
 
   function renderDocError(doc, error) {
@@ -520,21 +540,35 @@
     const tocHtml =
       tocItems.length >= 2
         ? `<nav class="doc-toc" aria-label="In this document"><p class="label doc-toc-title">In this document</p><ul>${tocItems
-            .map((item) => `<li><a href="#${item.id}">${escapeHtml(item.text)}</a></li>`)
+            .map(
+              (item, i) =>
+                `<li><a href="#${item.id}"><span class="doc-toc-num">${String(i + 1).padStart(2, "0")}</span><span class="doc-toc-text">${escapeHtml(item.text)}</span></a></li>`
+            )
             .join("")}</ul></nav>`
         : "";
 
     const index = DOCS.findIndex((entry) => entry.id === doc.id);
     const prev = index > 0 ? DOCS[index - 1] : null;
     const next = index < DOCS.length - 1 ? DOCS[index + 1] : null;
-    const footHtml = `<nav class="doc-foot" aria-label="Document navigation">${
-      prev ? `<a class="doc-foot-prev" href="#/docs/${prev.id}"><span aria-hidden="true">←</span> ${escapeHtml(prev.title)}</a>` : ""
-    }${next ? `<a class="doc-foot-next" href="#/docs/${next.id}">${escapeHtml(next.title)} <span aria-hidden="true">→</span></a>` : ""}</nav>`;
+    const footLink = (entry, direction) =>
+      entry
+        ? `<a class="doc-foot-link doc-foot-${direction}" href="#/docs/${entry.id}"><span class="label doc-foot-label">${direction === "prev" ? "← Previous" : "Next →"} · ${DOC_NUMBER.get(entry.id)}</span><span class="doc-foot-title">${escapeHtml(entry.title)}</span></a>`
+        : '<span class="doc-foot-empty" aria-hidden="true"></span>';
+    const footHtml = `<nav class="doc-foot" aria-label="Document navigation">${footLink(prev, "prev")}${footLink(next, "next")}</nav>`;
 
     return `
-      <header class="doc-kicker">
-        <span class="label">Docs / ${escapeHtml(doc.title)}</span>
-        <span class="label doc-kicker-file">${escapeHtml(doc.file)}</span>
+      <header class="doc-masthead">
+        <div class="doc-mast-info">
+          <p class="doc-mast-kicker">
+            <span class="signal-mark" aria-hidden="true"></span>
+            <span class="label">Docs / ${escapeHtml(doc.group)}</span>
+            <span class="label doc-mast-file">${escapeHtml(doc.file)}</span>
+          </p>
+        </div>
+        <div class="doc-mast-index" aria-hidden="true">
+          <span class="doc-mast-num">${DOC_NUMBER.get(doc.id)}</span>
+          <span class="label">of ${DOC_TOTAL}</span>
+        </div>
       </header>
       ${tocHtml}
       <div class="doc-body">${container.innerHTML}</div>
@@ -550,7 +584,7 @@
     }
     setActiveDocNav(id);
     document.title = `${doc.title} — design.oliumbi Docs`;
-    window.scrollTo(0, 0);
+    scrollToTop();
 
     if (docCache.has(id)) {
       docArticle.innerHTML = docCache.get(id);
@@ -570,7 +604,10 @@
       const markdown = await response.text();
       const html = renderMarkdown(markdown, doc);
       docCache.set(id, html);
-      if (currentDocId === id) docArticle.innerHTML = html;
+      if (currentDocId === id) {
+        docArticle.innerHTML = html;
+        requestScrollProgress();
+      }
     } catch (error) {
       if (currentDocId === id) renderDocError(doc, error);
     }
@@ -585,6 +622,31 @@
     return { view: "showcase", anchor: hash && hash !== "#" ? decodeURIComponent(hash.slice(1)) : null };
   }
 
+  /* Reading progress — a 2px Signal Rule draw under the top bar, scroll-driven */
+  const progressBar = document.querySelector(".scroll-progress span");
+  let progressTicking = false;
+
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function updateScrollProgress() {
+    progressTicking = false;
+    if (!progressBar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0;
+    progressBar.style.transform = `scaleX(${ratio})`;
+  }
+
+  function requestScrollProgress() {
+    if (progressTicking) return;
+    progressTicking = true;
+    window.requestAnimationFrame(updateScrollProgress);
+  }
+
+  window.addEventListener("scroll", requestScrollProgress, { passive: true });
+  window.addEventListener("resize", requestScrollProgress);
+
   async function applyRoute() {
     const route = parseHash();
     if (route.view === "docs") {
@@ -592,11 +654,12 @@
       if (!route.id) {
         currentDocId = "index";
         renderDocsIndex();
-        window.scrollTo(0, 0);
+        scrollToTop();
       } else {
         currentDocId = route.id;
         await showDoc(route.id);
       }
+      requestScrollProgress();
       return;
     }
 
@@ -604,12 +667,16 @@
     currentDocId = null;
     const anchor = route.anchor;
     if (!anchor || anchor === "top") {
-      window.scrollTo(0, 0);
+      scrollToTop();
+      requestScrollProgress();
       return;
     }
     const target = document.getElementById(anchor);
     if (target) {
-      requestAnimationFrame(() => target.scrollIntoView({ behavior: "auto", block: "start" }));
+      requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "auto", block: "start" });
+        requestScrollProgress();
+      });
     }
   }
 
@@ -628,20 +695,21 @@
   window.addEventListener("hashchange", applyRoute);
 
   /* ---------- Showcase: mark notation lab ----------------------------------- */
-  const NOTATION_CORNERS = { tl: [0, 0], tr: [12, 0], bl: [0, 12], br: [12, 12] };
+  const NOTATION_CORNERS = { tl: [0, 0], tr: [11, 0], bl: [0, 11], br: [11, 11] };
   const NOTATION_OPPOSITE = { tl: "br", tr: "bl", bl: "tr", br: "tl" };
   const NOTATION_ADJACENT = { tl: ["tr", "bl"], tr: ["tl", "br"], bl: ["tl", "br"], br: ["tr", "bl"] };
   const KIT_INITIAL = "arc 2-3,1-2 !br\nblock 1,1-2\nblock 1-2,3-4";
 
+  // 4 x 4 grid: 4.5-unit cells with 2-unit gutters, 4-unit margin (starts 4, 10.5, 17, 23.5).
   function cellStart(x) {
-    return 4 + (x - 1) * 6;
+    return 4 + (x - 1) * 6.5;
   }
 
   function rectPath(x1, y1, x2, y2) {
     const xa = cellStart(x1);
     const ya = cellStart(y1);
-    const xb = cellStart(x2) + 6;
-    const yb = cellStart(y2) + 6;
+    const xb = cellStart(x2) + 4.5;
+    const yb = cellStart(y2) + 4.5;
     return `M${xa} ${ya}H${xb}V${yb}H${xa}Z`;
   }
 
@@ -669,10 +737,10 @@
         while (delta <= -tau) delta += tau;
       }
       const am = a1 + delta / 2;
-      const mx = ox + 12 * Math.cos(am);
-      const my = oy + 12 * Math.sin(am);
-      if (mx > x0 + 0.1 && mx < x0 + 11.9 && my > y0 + 0.1 && my < y0 + 11.9) {
-        return `M${a[0]} ${a[1]}A12 12 0 0 ${sweep} ${b[0]} ${b[1]}L${ox} ${oy}Z`;
+      const mx = ox + 11 * Math.cos(am);
+      const my = oy + 11 * Math.sin(am);
+      if (mx > x0 + 0.1 && mx < x0 + 10.9 && my > y0 + 0.1 && my < y0 + 10.9) {
+        return `M${a[0]} ${a[1]}A11 11 0 0 ${sweep} ${b[0]} ${b[1]}L${ox} ${oy}Z`;
       }
     }
     return "";
@@ -734,7 +802,7 @@
 
   function notationMarkup(notation) {
     const { d } = parseNotation(notation);
-    return `<rect width="32" height="32" rx="4" fill="currentColor"/><path fill="var(--bg)" d="${d}"/><rect x="16" y="16" width="12" height="12" fill="var(--accent)"/>`;
+    return `<rect width="32" height="32" rx="4" fill="currentColor"/><path fill="var(--bg)" d="${d}"/><rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>`;
   }
 
   // 68 free-area primitives: 12 blocks, 16 halves, 20 triangles, 20 arcs.

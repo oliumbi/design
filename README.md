@@ -2,7 +2,7 @@
 
 **A design language for all kinds of design — consistent, calm, angular, essence-first. A shared reference for people and AI systems.**
 
-> v0.4 · Living spec, deliberately unfinished.
+> v0.5 · Living spec, deliberately unfinished.
 
 `design.oliumbi` is not a component library. It is a living spec made of written principles, three color roots with everything else derived in OKLCH, an AI contract, a written mark notation, layout and flow foundations, and a reference site that is both **showcase** and **documentation**: the same Markdown files in `docs/` rendered inside the design.
 
@@ -15,7 +15,7 @@
 | [`AGENTS.md`](AGENTS.md) | AI contract — normative rules and playbooks for agents and humans |
 | [`docs/principles.md`](docs/principles.md) | Seven ideas, starting with **Essence first** |
 | [`docs/foundations/`](docs/foundations/) | Color, typography, grid & space, **layout & presentation**, **userflow**, motion, interaction, voice, **naming** |
-| [`docs/foundations/identity.md`](docs/foundations/identity.md) | Written marks: 4 × 4 grid, fixed Signal square, notation (`block` · `half` · `tri` · `arc`), wordmark pairings |
+| [`docs/foundations/identity.md`](docs/foundations/identity.md) | Written marks: 4 × 4 grid with 2-unit gutters, fixed 11 × 11 Signal square at x3–4, y3–4, notation (`block` · `half` · `tri` · `arc`), wordmark pairings |
 | [`docs/foundations/atmosphere.md`](docs/foundations/atmosphere.md) | Atmosphere: one field built from `--signal` only — tokens, recipe, rules |
 | [`docs/vocabulary.md`](docs/vocabulary.md) | Shared words so people and AI talk about the same things |
 | [`docs/decisions/`](docs/decisions/) | Short ADRs: what was decided, what stays open |
@@ -36,7 +36,7 @@ npx serve .
 ```
 
 - **Showcase** is the living visual proof: principles, live colors and derivations, the atmosphere, type, grid, motion, interaction, the written-mark identity with a variant generator and wordmark pairings, voice, working draft.
-- **Docs** renders the actual Markdown files from this repo (`README.md`, `docs/**`, `AGENTS.md`) inside the same design — 19 documents with a sidebar, in-page table of contents, prev/next, and a mobile doc nav.
+- **Docs** renders the actual Markdown files from this repo (`README.md`, `docs/**`, `AGENTS.md`) inside the same design — 20 documents with a sidebar, in-page table of contents, prev/next, and a mobile doc nav.
 - Top bar: **Showcase / Docs**, **Grid** overlay (hidden by default), **Dark / Light**. Dark is the default mode.
 
 ## Foundations at a glance
@@ -51,10 +51,10 @@ npx serve .
 | **Type** | Interface voice: **Geist** + **Geist Mono**. Editorial voice: **Newsreader** + **Geist Mono** |
 | **Grid** | Quiet grid: 12 columns, fluid gutters/margins, generous whitespace; grid overlay only as inspection tool |
 | **Motion** | Precise & quiet: 90–480ms tokens, crisp ease-out; signature moves **Rule draw** and **Block reveal** |
-| **Identity** | 32-unit tile on a 4 × 4 coordinate grid; fixed Signal square at `x3–4, y3–4`; marks written in notation (`block`, `half`, `tri !corner`, `arc !corner`); design = block · arc !br · block, apps = two half uprights + block, fhnw = top bar + block. Wordmark: six pairings of two different voices |
+| **Identity** | 32-unit tile on a 4 × 4 coordinate grid (4.5-unit cells, 2-unit gutters); fixed 11 × 11 Signal square at `x3–4, y3–4`; single blocks stay separate while `half` and `block` ranges bridge gutters; design = block · arc !br · block, apps = two half uprights + block, fhnw = top bar + block. Wordmark: six pairings of two different voices |
 | **Layout & flow** | Composition rules, page anatomy, deck/document/print presentation (`layout.md`); entrance → orientation → action → feedback → exit, states, forms, threshold moments (`userflow.md`) |
 
-Details and rationale: [`docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md) (amends [`0003`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md), [`0002`](docs/decisions/0002-language-identity-and-derivation.md) and [`0001`](docs/decisions/0001-foundation.md)).
+Details and rationale: [`docs/decisions/0005-gutters-and-docs-navigation.md`](docs/decisions/0005-gutters-and-docs-navigation.md) (amends [`0004`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md), which amends [`0003`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md), [`0002`](docs/decisions/0002-language-identity-and-derivation.md) and [`0001`](docs/decisions/0001-foundation.md)).
 
 ## How to use it in a project
 
@@ -79,7 +79,7 @@ tokens/base.json + tokens/tokens.css  →  docs/  →  site/  →  identity/ (if
 - **Docs** stay plain Markdown and are rendered by the site's Docs view; new documents are added to the doc registry in `site/site.js`.
 - **Nothing is final yet.** Open questions live in the latest ADR and at the end of the Showcase.
 
-## Open questions (v0.4)
+## Open questions (v0.5)
 
 Stack adapters (apps: Tailwind v4/TanStack/Base UI; fhnw: vanilla/markdown-it) · icon language · data visualization · imagery & illustration · pattern documentation scope · atmosphere in real screens · docs search/print · slide/print/document templates · notation tooling (shared parser/renderer) · more commands & wordmark pairings.
 
