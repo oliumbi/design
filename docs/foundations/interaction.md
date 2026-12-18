@@ -27,6 +27,8 @@ Every interactive element must define all five states before it is considered do
 - Reserve space for the longest state before it appears: a min-height for the error region, a fixed readout height for titles that wrap, tabular figures for counters, a stable width for labels that change ("Copy SVG" → "Copied").
 - The error area belongs to the form whether or not an error is showing. An error message that pushes the field, button or following content down is a defect.
 - Measure the region in its default, invalid and longest-content states; if anything moves, reserve more space or shorten the state.
+- Practical reserves: search status + results regions, quiz shell minimum height, cheatsheet overflow status band, fixed 44px copy control, timeline readout lines, tabular counters.
+- Animate progress with `transform: scaleX()` (never `width`); borders count against measured control height — outer wrappers with borders grow by `2 × hairline` so inner targets stay at `--control-height`.
 
 ## Targets
 
@@ -57,6 +59,19 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 - Hover: underline thickness becomes `2px` (or a Rule draw underline for navigation lists). Color stays `--accent-text`.
 - Visited links keep the same color — state is communicated by context, not hue.
 - Navigation links are sans or mono, `--fg-muted`, hover/active `--fg`, with a **Rule draw** underline in accent for the active item.
+
+## Selection & assessment
+
+- Selected answers/options use neutral emphasis (outline or inversion), never Signal, so multiple-choice answers never create multiple accents. The single Signal action belongs to the step: start, check, next, retry.
+- Correct/wrong states always combine status color + geometric glyph (circle = correct, square = wrong) + uppercase mono label ("Richtig" / "Falsch") + text, on both the options and the feedback callout. Feedback states the result, the correct answer when wrong, the explanation and a source link.
+- Self-assessment (flipcards) uses Default + Ghost actions — no visual bias toward "known".
+- Quiz/summary bars animate `transform: scaleX()` with `--ease-out`; cards reserve a minimum stage height so advancing does not jump the footer. Summary offers retry-wrong (Signal when there are wrong answers), restart and clear exits.
+
+## Code blocks & copy control
+
+- A code block that can be copied carries an **always-visible** 44px square control (never opacity 0 or hover-only) with a 15px Lucide `copy` icon and accessible name + title ("Code kopieren"); on success it switches to `check` and "Kopiert", on failure keeps the icon and announces the failure.
+- The control keeps a fixed footprint (no width/height change, no layout shift), sits in reserved pre padding so code never runs underneath it, and is omitted in print and inside cheatsheet sheets.
+- Feedback stays textual and stateful (label + aria-label), not color alone.
 
 ## Inputs & forms
 
@@ -108,3 +123,4 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 - [ ] Motion uses duration/easing tokens; reduced motion honored
 - [ ] Works in dark and light without mode-specific hacks
 - [ ] State changes (errors, validation, readouts, changing labels) never shift the layout
+- [ ] Selection is neutral; correctness pairs status color + glyph + label + text; code copy controls are always visible, 44px and fixed-size; progress uses transform, never width

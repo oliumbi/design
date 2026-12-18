@@ -88,6 +88,17 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Keep status glyphs as the system's own geometric shapes (circle, triangle, square). | Use Lucide icons as status shapes. |
 | Pair an icon with a label; give icon-only buttons an accessible name and tooltip. | Use filled, multicolor or decorative icon illustrations. |
 
+## Learning & print
+
+| Do | Don't |
+|---|---|
+| Give study content room: large display hero, quiet hairline panels, numbered chapters, clear reading measure, tables that scroll inside themselves. | Turn every section into a shadowed card, or let tables and formulas blow out the layout. |
+| Keep answer selection neutral and reserve Signal for the next action; mark correctness with glyph + label + words. | Use Signal for multi-select options, or color correct/wrong answers without a glyph and label. |
+| Make utility controls obvious and calm: copy code is always visible, 44px, Lucide icon with a spoken label and fixed footprint. | Hide essential controls behind hover or opacity 0, or let their labels shift the layout. |
+| Treat lifecycle labels as quiet metadata; reserve status colors for real outcomes and errors. | Dress every progress state as a colored pill. |
+| Print on paper mode, with dedicated A4 artifacts where exam rules demand black/white and a mandated font — scoped to the sheet. | Print light-on-dark tokens, duplicate print hex in chrome, or let overflow warnings push pages around. |
+| Localize chrome fully and write copy that reads naturally in the product language; keep source terms exact. | Leak developer hints ("Läuft der Dev-Server?") or half-translate interface labels. |
+
 ## Craft & finish
 
 | Do | Don't |

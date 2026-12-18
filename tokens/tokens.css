@@ -224,3 +224,42 @@
 
   --scrim: oklch(from var(--ink) l c h / 0.42);
 }
+
+/* ---------- Print output — paper mode --------------------------------------
+   Printing is always paper: dark mode re-points the same light formulas so
+   dark-first products never print light text on white paper. Derived only
+   from the roots; no new colors.                                           */
+@media print {
+  :root,
+  [data-theme="dark"],
+  [data-theme="light"] {
+    color-scheme: light;
+
+    --bg: var(--paper);
+    --bg-subtle: oklch(from var(--paper) calc(l - 0.028) c h);
+    --surface: oklch(from var(--paper) calc(l + 0.04) calc(c * 0) h);
+    --surface-raised: var(--surface);
+
+    --fg: var(--ink);
+    --fg-muted: oklch(from var(--paper) calc(l - 0.578) c h);
+    --fg-subtle: oklch(from var(--paper) calc(l - 0.491) c h);
+    --inverse-bg: var(--ink);
+    --inverse-fg: var(--paper);
+
+    --line: oklch(from var(--ink) l c h / 0.12);
+    --line-strong: oklch(from var(--ink) l c h / 0.26);
+
+    --accent-hover: oklch(from var(--signal) calc(l - 0.052) calc(c * 0.94) calc(h - 1));
+    --accent-text: oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5));
+    --accent-subtle: oklch(from var(--signal) calc(l + 0.298) calc(c * 0.087) calc(h + 8));
+
+    --success: oklch(from var(--signal) calc(l - 0.166) calc(c * 0.55) calc(h + 115));
+    --success-subtle: oklch(from var(--signal) calc(l + 0.283) calc(c * 0.13) calc(h + 114));
+    --warning: oklch(from var(--signal) calc(l - 0.136) calc(c * 0.54) calc(h + 47));
+    --warning-subtle: oklch(from var(--signal) calc(l + 0.288) calc(c * 0.19) calc(h + 47));
+    --danger: oklch(from var(--signal) calc(l - 0.166) calc(c * 0.865) calc(h - 17));
+    --danger-subtle: oklch(from var(--signal) calc(l + 0.283) calc(c * 0.12) calc(h - 17));
+
+    --scrim: oklch(from var(--ink) l c h / 0.42);
+  }
+}

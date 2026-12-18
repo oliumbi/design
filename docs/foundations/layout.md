@@ -35,9 +35,9 @@ The reference site itself is the canonical example:
 - **Card row (4 / 4 / 4, max three):** parallel, equal-weight items. Lattice them, keep cells square, no shadows.
 - **Numbered list rows:** hairline top per row, giant numeral (`clamp(2.5rem, 3.6vw, 3.5rem)`) in column 1–2, title in 3–6, text in 7–11. Scannable, editorial, no cards.
 - **Specimen grid:** color tiles, mark tiles, type specimens. The grid *is* the content; the 12 columns are the frame around it.
-- **Tool workspace (7 / 5):** a live stage beside its controls, both stable in height; validation and status feedback live in reserved space. Example: the Mark designer tab.
+- **Tool workspace (7 / 5):** a live stage beside its controls, both stable in height; validation and status feedback live in reserved space. A dedicated tool tab may use the whole viewport below the top bar (compact header, 7/5 stage + inspector, bottom command strip) instead of the reading frame. Example: the Mark designer tab.
 - **Atmosphere cover:** a page or document index may open with one atmosphere panel (cover moment) holding a short display line and ink chips; the index follows on calm surfaces.
-- **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Documentation pages: breadcrumb masthead + chapter numeral → numbered in-page TOC → H1 with lead paragraph → numbered H2 chapters (hairline top, mono index) → ruled H3 subsections → tables/code/lists constrained to the measure or full content width with horizontal scroll. Generous whitespace separates each level; the document ends with an inverse-block timeline, not repeated prev/next boxes.
+- **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Documentation pages: breadcrumb masthead + chapter numeral → numbered in-page TOC → H1 with lead paragraph → numbered H2 chapters (hairline top, mono index) → ruled H3 subsections → tables/code/lists constrained to the measure or full content width with horizontal scroll. Wrap every table in a scroll container emitted by the renderer, keep math inside the column, and give copyable code blocks an always-visible 44px copy control. Generous whitespace separates each level; the document ends with an inverse-block timeline, not repeated prev/next boxes.
 - **Data table:** hairline header bottom (`--line-strong`), hairline rows, mono numerals right-aligned, no zebra stripes, no vertical borders. Reflows into stacked rows on small screens rather than hiding columns.
 
 ## Density: editorial vs. product
@@ -66,9 +66,10 @@ The same system carries beyond the browser. These are the starting rules; full t
 - Tables, figures, code and callouts follow the same rules as on screen. Margins generous; no decorative header/footer bars.
 - Every document ends with a mono metadata row (version, date, owner).
 
-**Print basics**
-- Dark canvas is for screens; paper is the default for print (ink on paper). Inverse blocks become solid ink areas. Signal stays `#f75800` (spot or CMYK equivalent); marks use the light-canvas SVG tiles.
-- Never print an atmosphere field without checking ink coverage — use a halftone/texture variant or omit it.
+**Print basics — paper mode**
+- Dark canvas is for screens; paper is the default for print. `tokens/tokens.css` re-points the light formulas under `@media print`, so dark-first products print dark ink on paper automatically. Hide chrome (top bar, sidebar, search, controls, skip link), reset body padding, collapse layout to one column, underline/inherit links, wrap code, and keep headings from breaking after.
+- Paper and ink are the output; never print an atmosphere field without checking ink coverage — use a halftone/texture variant or omit it. Marks use the light-canvas SVG tiles; Signal stays `#f75800` (spot or CMYK equivalent).
+- **Dense A4 print artifacts (exam cheatsheets):** physical millimetre page geometry (A4 210 × 297mm, landscape 297 × 210mm, 0 `@page` margin, multi-column presets) may keep pure black/white/gray values and an exam-mandated font (for example Courier New 10pt) **inside the sheet content only**. Screen preview chrome uses tokens, the paper preview uses a hairline border (not a drop shadow), and a print toolbar carries one Signal "Drucken / PDF" action plus a back link. Detect content overflow live and reserve the status band height so the warning never shifts the sheet stack; hide toolbar/status in print.
 
 ## Anti-patterns
 
@@ -76,6 +77,7 @@ The same system carries beyond the browser. These are the starting rules; full t
 - Boxed swatches/chips inside tinted cards with hard borders just to display a value — let the content be the panel (see color tiles on the showcase).
 - Two bold devices fighting in one viewport (atmosphere field + giant Signal block + inverse quote).
 - Decks or documents with a different margin, grid, or title treatment on every page.
+- Light text on dark tokens leaking into print, or raw print values/status hues used in screen chrome instead of inside a scoped print artifact.
 - Filling the bottom of a viewport because space feels empty.
 - Error messages, validation or readouts that push content down when they appear.
 
@@ -89,3 +91,4 @@ The same system carries beyond the browser. These are the starting rules; full t
 - [ ] Icons are Lucide only; navigation patterns are real and tested (breadcrumbs link, timelines slide, active states obvious)
 - [ ] Enough negative space around everything; hierarchy between title, subsection marker, and body is unmistakable
 - [ ] State changes happen in place — errors, validation, readouts and changing labels have reserved space
+- [ ] Print resolves to paper mode; dense A4 artifacts scope their monochrome/exam-font exceptions to the sheet and reserve overflow feedback space

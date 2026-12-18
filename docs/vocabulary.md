@@ -60,6 +60,10 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Userflow** | How a person moves from intent to done: entrance → orientation → action → feedback → exit — see [userflow.md](foundations/userflow.md). |
 | **State choreography** | Designing empty, loading, error and content states (and pending/disabled/success during actions) before the happy path. |
 | **Threshold moment** | A login, onboarding completion, first empty workspace, celebration or documentation index cover where the atmosphere field may appear — once per sequence or view. |
+| **Lifecycle label** | Quiet mono metadata for progress/metadata states (scaffolded, draft, review, ready, archived, found/missing) — text tone only, no pill and no semantic status hue. |
+| **Paper mode** | The `@media print` token layer in `tokens.css` that re-points the light/paper formulas for every theme, so dark-first products print dark ink on paper. |
+| **Print artifact** | A physical print output such as an exam cheatsheet: millimetre A4 geometry, monochrome print values and possibly an exam-mandated font, scoped to the sheet content only. Screen chrome around it still uses tokens. |
+| **Assessment state** | Neutral selection (no Signal), one Signal action per step, correctness shown with status color + geometric glyph + mono label + text, transform-only progress. |
 | **Document timeline** | The inverse-block range slider at the end of a document: live title readout, one tick per document, Signal-square thumb, neighbor links; drag to preview, release to open. |
 | **Documentation** | The rendered specification view of the reference site (route `#/docs`, Markdown in `docs/`). Always written in full in UI and prose — never "Docs". |
 | **Breadcrumb** | The working trail at the top of a document: `Documentation / Group / Title`. Documentation links to the index, the group links to its section on the index, and the current title is `aria-current`. |

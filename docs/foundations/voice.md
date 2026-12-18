@@ -41,11 +41,21 @@ Avoid "Please", "Oops", "Whoops", "Successfully", "Are you sure?", "Submit", "OK
 | "3 of 10 seats used" | "You've only used 30% of your seats — nice!" |
 | `USAGE THIS MONTH` | `Usage this month` in tracked uppercase sans |
 
+## Localization
+
+System principles are language-agnostic; products may speak German, English or another language while keeping technical terms and source wording intact.
+
+- **Localize the whole chrome consistently** — navigation, buttons, labels, states, errors, dates, metadata. Keep content in the exam/source language; don't translate fixed source terms or code.
+- **Adapt sentence case to the language.** German capitalizes nouns and sentence starts as German requires; button labels stay verb + object/infinitive ("Modul öffnen", "Quiz starten", "Falsche wiederholen"), never English title case. Keep one address form across the product.
+- **Labels are shared vocabulary.** Layer terms (Module, Quizzes, Cheatsheets, Summary, Notes, Agent context) stay identical across UI, search kinds, docs and URLs.
+- **Errors stay user-facing in every language.** No developer instructions ("Läuft der Dev-Server?") — say what happened and what to do next.
+- **Test the typography with real words.** Umlauts, ß, long compounds and localized button labels may wrap; mono uppercase labels are tested at their longest, never silently truncated.
+
 ## Numbers, time, units
 
 - Numbers in metadata, counters, metrics, and tables use `--font-mono` with tabular figures.
 - Write units tight in technical specs (`44px`, `220ms`, `1.5rem`) and with a space in prose for counts and durations (`3 files`, `14 days`, `2 minutes`).
-- Dates: `18 Dec 2026` in interface copy; `2026-12-18` in logs and data.
+- Dates: `18 Dec 2026` in English interface copy (localized in other languages); `2026-12-18` in logs and data.
 - Percentages: `82%`. Ranges: `4–8 items` (en dash).
 
 ## Product & document names

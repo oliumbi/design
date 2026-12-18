@@ -117,6 +117,7 @@ Status colors are a last resort, not a palette. Reach for them only when words, 
 - Use the `-subtle` token as background, the base token for the 2px rule, glyph, and uppercase label; body copy stays `--fg`.
 - A form field error uses `--danger` for the 1px border, glyph, and message. The message must state what happened and what to do next.
 - Never rely on color alone. Never use success/warning/danger as decorative colors.
+- **Lifecycle labels are metadata, not status.** Values such as `scaffolded`, `draft`, `review`, `ready`, `archived`, or file availability (`gefunden` / `fehlt lokal`) are quiet mono uppercase text with tone only — no pill, no background, no status hue. Status colors stay reserved for real outcomes and errors (quiz correctness, warnings), always with glyph + label + text.
 
 ## Contrast (verified)
 
@@ -148,6 +149,10 @@ Atmosphere is not a separate palette: it is one field built from Signal alone. F
 | `--atmosphere-soft` | signal `l + 0.05, c × 0.42` | Quiet halo |
 
 Tuning tokens: `--atmosphere-blur`, `--atmosphere-grain-opacity`, `--atmosphere-grid-alpha`. The field is always ink-based with paper text; it is used as static scenery at threshold moments and never replaces Signal as a functional color or sits on controls or behind body copy. Full rules and recipe: [Atmosphere](atmosphere.md).
+
+## Print — paper mode
+
+Printing is always paper. `tokens/tokens.css` re-points the same light formulas inside `@media print` for all themes, so dark-first products print dark ink on paper automatically instead of light text on white. Product chrome never duplicates print hex values; the only monochrome exception is a physical print artifact like an exam cheatsheet, where black/white/gray is scoped to the printed sheet content ([layout.md](layout.md)).
 
 ## Forbidden
 

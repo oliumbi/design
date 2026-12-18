@@ -49,7 +49,7 @@ Notation examples, each rendered in the top-left of the grid (tiles in `identity
 | **Tri** | <img src="../../identity/kit/tri.svg" width="28" height="28" alt="Tri example"> | `tri 1-2,1-2 !br` | half of an 11 × 11 region |
 | **Arc** | <img src="../../identity/kit/arc.svg" width="28" height="28" alt="Arc example"> | `arc 1-2,1-2 !br` | rounded corner of an 11 × 11 region |
 
-## The family (v0.6)
+## The family (v0.7)
 
 <table>
   <thead><tr><th>Mark</th><th>Project</th><th>Notation</th><th>What it says</th></tr></thead>
@@ -79,7 +79,7 @@ All three use only `--ink` and `--paper` for the glyph; the only color in any ma
 
 ## Mark designer
 
-The reference site gives the editor its own tab — **Mark designer** (`#/designer`) — beside Showcase and Documentation:
+The reference site gives the editor its own tab — **Mark designer** (`#/designer`) — beside Showcase and Documentation. On desktop it is a full-viewport, single-purpose workspace below the top bar (compact header, a 7/5 stage and inspector filling the available height, a four-column command strip at the bottom):
 
 - Type notation directly in the editor field; valid commands redraw immediately, invalid lines are reported inline with their line number.
 - The parser feedback area always reserves its space: showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
@@ -87,6 +87,7 @@ The reference site gives the editor its own tab — **Mark designer** (`#/design
 - **design / apps / fhnw** presets load the family marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square).
 - Shapes can tuck under the Signal square; the square is always drawn last on top.
 - The showcase Identity section keeps the family, the construction grid and a link to the Mark designer.
+- On desktop the whole workspace fits one viewport without scrolling at typical heights; short windows scroll the page instead of compressing controls, and mobile stacks stage → inspector → command strip.
 
 ## Adaptive inline mark (design.oliumbi)
 

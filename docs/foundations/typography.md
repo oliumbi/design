@@ -90,6 +90,9 @@ Pair every serif moment with a mono label or attribution. Display serif is never
 **Numbers and tabular data**
 Use `--font-mono` with `font-variant-numeric: tabular-nums` for counters, metrics, timestamps, and table columns. Right-align numeric columns.
 
+**Math & technical content**
+Math is content, not interface chrome. KaTeX (or an equivalent math renderer) brings its own math font families — these are **not** a fourth UI family; formulas inherit the surrounding text color, display math scrolls horizontally on screen rather than breaking the column, and print keeps formulas inside the sheet. Long-form technical prose may use tables and code blocks: wrap every table in a horizontal scroll container (`.table-wrap`, emitted by the Markdown renderer), give code blocks a fixed 44px Lucide copy/check control with an accessible name and state, and keep body text at the 68ch measure. See [interaction.md](interaction.md) and [layout.md](layout.md).
+
 ## Rules
 
 - Left-align text, always, except short standalone statements.
@@ -100,3 +103,4 @@ Use `--font-mono` with `font-variant-numeric: tabular-nums` for counters, metric
 - Minimum readable size is 12px for sans body-adjacent text (11px only for mono labels). Never set paragraphs in `--fg-subtle` at 11px.
 - No text shadows, no letter-spacing on lowercase display type beyond the negative display tracking.
 - Names are part of typography: `.oliumbi` wordmarks are lowercase Geist (see [Naming](naming.md) and [Identity](identity.md)).
+- Product chrome is localized as a whole; keep content, technical terms and source wording in their language. Test mono uppercase labels with umlauts, ß and long compounds — wrap or shorten, never truncate silently ([voice.md](voice.md)).
