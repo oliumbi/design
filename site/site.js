@@ -38,7 +38,8 @@
     { id: "identity", title: "Identity & marks", group: "Visual foundations", file: "docs/foundations/identity.md", description: "Marks are written, not drawn: a 4 × 4 grid, fixed Signal square, three-letter notation, the Mark designer and six wordmark pairings." },
 
     { id: "agents", title: "AI contract", group: "System", file: "AGENTS.md", description: "AGENTS.md — the normative contract, playbooks and definition of done for AI agents." },
-    { id: "adr-0007", title: "Decision 0007", group: "System", file: "docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md", description: "Full-viewport Mark designer workspace, the fhnw field test, print paper mode, assessment/search/print patterns and localization — amends 0006." },
+    { id: "adr-0008", title: "Decision 0008", group: "System", file: "docs/decisions/0008-mark-designer-surface-overlay-and-corner-documentation.md", description: "One connected mark-designer surface, toggleable grid overlay, invisible valid feedback, first-class notation input, bar presets, corner token documentation — amends 0007." },
+    { id: "adr-0007", title: "Decision 0007", group: "System", file: "docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md", description: "Full-viewport Mark designer workspace, the fhnw field test, print paper mode, assessment/search/print patterns and localization — amended by 0008." },
     { id: "adr-0006", title: "Decision 0006", group: "System", file: "docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md", description: "Notation v2, mark designer, documentation rework, Lucide icons, taste, naming and stable states — amended by 0007." },
     { id: "adr-0005", title: "Decision 0005", group: "System", file: "docs/decisions/0005-gutters-and-docs-navigation.md", description: "Mark grid gutters, the documentation navigation redesign and editorial chrome — amended by 0006." },
     { id: "adr-0004", title: "Decision 0004", group: "System", file: "docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md", description: "4 × 4 mark notation, color tiles, wordmark pairings, scrollbars and flow — amended by 0005." },
@@ -1117,7 +1118,7 @@
           ? parsed.errors
               .map((e) => `<li><span class="editor-error-line">Line ${e.line}</span>${escapeHtml(e.message)}</li>`)
               .join("")
-          : `<li class="editor-valid">No errors.</li>`;
+          : "";
       }
       input.setAttribute("aria-invalid", String(parsed.errors.length > 0));
       if (statusEl) {
@@ -1126,7 +1127,7 @@
           statusEl.textContent = `${parsed.commands.length} ${shapeWord} · ${parsed.errors.length} ${parsed.errors.length === 1 ? "error" : "errors"}`;
           statusEl.dataset.state = "error";
         } else {
-          statusEl.textContent = `${parsed.commands.length} ${shapeWord} · valid`;
+          statusEl.textContent = `${parsed.commands.length} ${shapeWord}`;
           statusEl.dataset.state = "ok";
         }
       }
@@ -1137,6 +1138,20 @@
     }
 
     input.addEventListener("input", renderEditor);
+
+    const gridToggle = document.getElementById("editor-grid-toggle");
+    let gridVisible = true;
+    const applyGridVisibility = () => {
+      cellsEl.classList.toggle("is-grid-hidden", !gridVisible);
+      if (gridToggle) gridToggle.setAttribute("aria-pressed", String(gridVisible));
+    };
+    if (gridToggle) {
+      gridToggle.addEventListener("click", () => {
+        gridVisible = !gridVisible;
+        applyGridVisibility();
+      });
+    }
+    applyGridVisibility();
 
     cellsEl.addEventListener("click", (event) => {
       const btn = event.target.closest(".editor-cell");

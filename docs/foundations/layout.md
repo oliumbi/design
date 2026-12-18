@@ -35,7 +35,7 @@ The reference site itself is the canonical example:
 - **Card row (4 / 4 / 4, max three):** parallel, equal-weight items. Lattice them, keep cells square, no shadows.
 - **Numbered list rows:** hairline top per row, giant numeral (`clamp(2.5rem, 3.6vw, 3.5rem)`) in column 1–2, title in 3–6, text in 7–11. Scannable, editorial, no cards.
 - **Specimen grid:** color tiles, mark tiles, type specimens. The grid *is* the content; the 12 columns are the frame around it.
-- **Tool workspace (7 / 5):** a live stage beside its controls, both stable in height; validation and status feedback live in reserved space. A dedicated tool tab may use the whole viewport below the top bar (compact header, 7/5 stage + inspector, bottom command strip) instead of the reading frame. Example: the Mark designer tab.
+- **Tool workspace (7 / 5) — one connected surface:** a dedicated tool tab may use the whole viewport below the top bar as a compact header plus one `.shell` surface with hairline-separated bands: (1) a workspace bar holding status, inspection-overlay toggle and mode/preset switches; (2) a 7 / 5 body with a large live stage and a first-class, borderless primary input (code/notation pane filling the inspector); (3) a flat reference strip with commands and explanations separated by hairlines. One background, no nested cards or elevations; reserved feedback is invisible until needed; inspection overlays are toggleable; the clean preview is one click away. Reference strip text explains notation tokens in full words (for example `!tl` top-left). Example: the Mark designer tab.
 - **Atmosphere cover:** a page or document index may open with one atmosphere panel (cover moment) holding a short display line and ink chips; the index follows on calm surfaces.
 - **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Documentation pages: breadcrumb masthead + chapter numeral → numbered in-page TOC → H1 with lead paragraph → numbered H2 chapters (hairline top, mono index) → ruled H3 subsections → tables/code/lists constrained to the measure or full content width with horizontal scroll. Wrap every table in a scroll container emitted by the renderer, keep math inside the column, and give copyable code blocks an always-visible 44px copy control. Generous whitespace separates each level; the document ends with an inverse-block timeline, not repeated prev/next boxes.
 - **Data table:** hairline header bottom (`--line-strong`), hairline rows, mono numerals right-aligned, no zebra stripes, no vertical borders. Reflows into stacked rows on small screens rather than hiding columns.
@@ -80,6 +80,7 @@ The same system carries beyond the browser. These are the starting rules; full t
 - Light text on dark tokens leaking into print, or raw print values/status hues used in screen chrome instead of inside a scoped print artifact.
 - Filling the bottom of a viewport because space feels empty.
 - Error messages, validation or readouts that push content down when they appear.
+- Nested card panels with different backgrounds/elevations inside one tool; permanent "No errors" boxes; unexplained corner tokens.
 
 ## Checklist
 
@@ -92,3 +93,4 @@ The same system carries beyond the browser. These are the starting rules; full t
 - [ ] Enough negative space around everything; hierarchy between title, subsection marker, and body is unmistakable
 - [ ] State changes happen in place — errors, validation, readouts and changing labels have reserved space
 - [ ] Print resolves to paper mode; dense A4 artifacts scope their monochrome/exam-font exceptions to the sheet and reserve overflow feedback space
+- [ ] Tool workspaces are one connected surface; primary inputs are first-class; inspection overlays toggle; reserved feedback is invisible when empty; tokens are explained in full words

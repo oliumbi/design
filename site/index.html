@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="design.oliumbi — a design language for all kinds of design: consistent, calm, angular, essence-first. Showcase and documentation in one.">
-  <title>design.oliumbi — Design Language · v0.7</title>
+  <title>design.oliumbi — Design Language · v0.8</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     try {
@@ -42,7 +42,7 @@
           <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
         </svg>
         <span class="wordmark brand-word" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
-        <span class="brand-version">v0.7</span>
+        <span class="brand-version">v0.8</span>
       </a>
 
       <nav class="segmented view-switch" aria-label="View">
@@ -100,7 +100,7 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-meta">
             <p class="label">design.oliumbi — Design language</p>
-            <p class="label">v0.7 · Mark designer · Field test</p>
+            <p class="label">v0.8 · Mark designer · One surface</p>
           </div>
 
           <div class="hero-main">
@@ -1150,10 +1150,10 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">09 / Working Draft</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0007">Decision 0007 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0008">Decision 0008 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="draft-title">Built to change.</h2>
-            <p class="section-intro">This is v0.7 — the <strong>Mark designer</strong> as a full-viewport focused workspace, field-tested on <strong>fhnw.oliumbi</strong>: print paper mode, A4 cheatsheet artifacts, math and table handling, quiz, search and code-copy patterns, lifecycle labels and localization. Three layers keep people and AI aligned; the rest stays deliberately open.</p>
+            <p class="section-intro">This is v0.8 — the <strong>Mark designer</strong> refined into one connected surface: toggleable grid outlines, invisible reserved errors, a first-class notation editor, family presets in the workspace bar and real corner-token explanations (<code>!tl</code> top-left … <code>!br</code> bottom-right), with the rules written into taste, layout, interaction and AGENTS. Three layers keep people and AI aligned; the rest stays deliberately open.</p>
           </header>
 
           <div class="use-grid">
@@ -1213,7 +1213,7 @@ no build step</code></pre>
               <span class="footer-serif">Essence first. A quiet grid. One signal.</span>
             </div>
             <div class="footer-meta">
-              <span class="label">v0.7 · Living spec</span>
+              <span class="label">v0.8 · Living spec</span>
               <span class="label">Dark first · Three roots · Signal atmosphere</span>
               <span class="label">Showcase = Documentation</span>
             </div>
@@ -1232,104 +1232,129 @@ no build step</code></pre>
           <a class="doc-link label designer-doc-link" href="#/docs/identity">Identity <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </header>
 
-        <div class="designer-workspace">
-          <div class="editor-stage-card designer-stage">
-            <div class="editor-topline">
-              <p class="label">Canvas · 4 × 4 grid · 32 × 32</p>
-              <p class="label editor-status" id="editor-status" role="status" aria-live="polite">3 shapes · valid</p>
+        <div class="designer-shell">
+          <div class="designer-bar">
+            <div class="designer-bar-info">
+              <p class="label">Canvas · 4 × 4 grid</p>
+              <p class="label editor-status" id="editor-status" role="status" aria-live="polite">3 shapes</p>
             </div>
-            <div class="editor-canvas">
-              <div class="editor-preview">
-                <svg id="kit-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
-                  <rect width="32" height="32" rx="4" fill="currentColor"/>
-                  <path fill="var(--bg)" d="M4 4H8.5V15H4Z M21.5 4A11 11 0 0 1 10.5 15V4Z M4 17H15V28H4Z"/>
-                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-                </svg>
-                <div class="editor-cells" id="editor-cells"></div>
+            <div class="designer-bar-controls">
+              <button class="control designer-grid-toggle" id="editor-grid-toggle" type="button" aria-pressed="true" aria-label="Toggle grid outlines" title="Toggle grid outlines">
+                <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                <span class="control-label">Grid</span>
+              </button>
+              <div class="editor-presets" role="group" aria-label="Family marks">
+                <span class="label editor-presets-label">Family</span>
+                <div class="segmented">
+                  <button class="segmented-btn editor-preset" type="button" data-preset="design" aria-pressed="false">design</button>
+                  <button class="segmented-btn editor-preset" type="button" data-preset="apps" aria-pressed="false">apps</button>
+                  <button class="segmented-btn editor-preset" type="button" data-preset="fhnw" aria-pressed="false">fhnw</button>
+                </div>
               </div>
             </div>
-            <p class="editor-hint designer-stage-hint">Click free cells to toggle <code>sqr x,y</code>. Occupied cells outline in Signal; the Signal region stays fixed.</p>
           </div>
 
-          <div class="designer-panel">
-            <div class="editor-field-head">
-              <label class="label editor-field-label" for="kit-code">Notation</label>
-              <span class="label editor-field-note">One command per line or ; separated</span>
+          <div class="designer-workspace">
+            <div class="designer-stage">
+              <div class="editor-canvas">
+                <div class="editor-preview">
+                  <svg id="kit-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+                    <rect width="32" height="32" rx="4" fill="currentColor"/>
+                    <path fill="var(--bg)" d="M4 4H8.5V15H4Z M21.5 4A11 11 0 0 1 10.5 15V4Z M4 17H15V28H4Z"/>
+                    <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                  </svg>
+                  <div class="editor-cells" id="editor-cells"></div>
+                </div>
+              </div>
+              <p class="editor-hint designer-stage-hint">Click free cells to toggle <code>sqr x,y</code>. Occupied cells outline in Signal; the Signal region stays fixed. Shapes may tuck under it.</p>
             </div>
-            <textarea class="editor-input" id="kit-code" rows="7" spellcheck="false" autocomplete="off" aria-describedby="editor-hint">arc 2-3,1-2 !br
+
+            <div class="designer-panel">
+              <div class="editor-field-head">
+                <label class="label editor-field-label" for="kit-code">Notation</label>
+                <span class="label editor-field-note"><code>x1…x4</code> left → right · <code>y1…y4</code> top → bottom</span>
+              </div>
+              <textarea class="editor-input" id="kit-code" rows="6" spellcheck="false" autocomplete="off" aria-describedby="editor-hint">arc 2-3,1-2 !br
 sqr 1,1-2
 sqr 1-2,3-4</textarea>
-            <ul class="editor-errors" id="editor-errors" aria-live="polite"><li class="editor-valid">No errors.</li></ul>
-            <p class="editor-hint" id="editor-hint"><code>x1…x4</code> left → right, <code>y1…y4</code> top → bottom. Ranges bridge gutters; <code>tri</code> and <code>arc</code> span a 2 × 2 region.</p>
-            <div class="editor-actions">
-              <button class="btn btn-default btn-with-icon" type="button" id="kit-generate">
-                <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
-                <span>Generate</span>
-              </button>
-              <button class="btn btn-default btn-with-icon" type="button" id="kit-copy">
-                <svg class="icon" id="kit-copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                <span id="kit-copy-label">Copy SVG</span>
-              </button>
-            </div>
-            <div class="editor-presets" role="group" aria-label="Family marks">
-              <span class="label editor-presets-label">Presets</span>
-              <div class="editor-preset-row">
-                <button class="editor-preset" type="button" data-preset="design" aria-pressed="false">design</button>
-                <button class="editor-preset" type="button" data-preset="apps" aria-pressed="false">apps</button>
-                <button class="editor-preset" type="button" data-preset="fhnw" aria-pressed="false">fhnw</button>
+              <ul class="editor-errors" id="editor-errors" aria-live="polite"></ul>
+              <div class="editor-foot">
+                <p class="editor-hint" id="editor-hint">One command per line or <code>;</code>-separated. Click a free cell to toggle <code>sqr x,y</code>.</p>
+                <div class="editor-actions">
+                  <button class="btn btn-default btn-with-icon" type="button" id="kit-generate">
+                    <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
+                    <span>Generate</span>
+                  </button>
+                  <button class="btn btn-default btn-with-icon" type="button" id="kit-copy">
+                    <svg class="icon" id="kit-copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span id="kit-copy-label">Copy SVG</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <section class="designer-reference" aria-label="Notation commands">
-          <div class="kit-options">
-            <div class="kit-option">
-              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                <rect width="32" height="32" rx="4" fill="currentColor"/>
-                <path fill="var(--bg)" d="M4 4H8.5V8.5H4Z"/>
-                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-              </svg>
-              <div class="kit-option-text">
-                <span class="kit-option-name">Sqr</span>
-                <span class="kit-option-meta">sqr 1,1 · one 4.5 × 4.5 cell</span>
+          <section class="designer-reference" aria-label="Notation reference">
+            <div class="kit-options">
+              <div class="kit-option">
+                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H8.5V8.5H4Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+                <div class="kit-option-text">
+                  <span class="kit-option-name">Sqr</span>
+                  <span class="kit-option-meta">sqr 1,1 · 4.5 × 4.5 cell</span>
+                </div>
+              </div>
+              <div class="kit-option">
+                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H28V8.5H4Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+                <div class="kit-option-text">
+                  <span class="kit-option-name">Sqr, stretched</span>
+                  <span class="kit-option-meta">sqr 1-4,1 · stretched across cells</span>
+                </div>
+              </div>
+              <div class="kit-option">
+                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H15L4 15Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+                <div class="kit-option-text">
+                  <span class="kit-option-name">Tri</span>
+                  <span class="kit-option-meta">tri 1-2,1-2 !br · cuts bottom-right</span>
+                </div>
+              </div>
+              <div class="kit-option">
+                <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H15A11 11 0 0 1 4 15Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+                <div class="kit-option-text">
+                  <span class="kit-option-name">Arc</span>
+                  <span class="kit-option-meta">arc 1-2,1-2 !br · rounds bottom-right</span>
+                </div>
               </div>
             </div>
-            <div class="kit-option">
-              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                <rect width="32" height="32" rx="4" fill="currentColor"/>
-                <path fill="var(--bg)" d="M4 4H28V8.5H4Z"/>
-                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-              </svg>
-              <div class="kit-option-text">
-                <span class="kit-option-name">Sqr, stretched</span>
-                <span class="kit-option-meta">sqr 1-4,1 · bridges gutters</span>
+            <div class="designer-corner-key">
+              <div class="corner-map" role="group" aria-label="Corner tokens in a 2 × 2 region">
+                <span class="corner-cell"><code>!tl</code><span>top-left</span></span>
+                <span class="corner-cell"><code>!tr</code><span>top-right</span></span>
+                <span class="corner-cell"><code>!bl</code><span>bottom-left</span></span>
+                <span class="corner-cell"><code>!br</code><span>bottom-right</span></span>
+              </div>
+              <div class="corner-key-copy">
+                <p class="label">Corner token</p>
+                <p><code>!corner</code> names the corner <strong>left out</strong> of the 2 × 2 region. <code>tri</code> cuts it off diagonally; <code>arc</code> rounds it off. The tiles show <code>!br</code> — the bottom-right corner.</p>
               </div>
             </div>
-            <div class="kit-option">
-              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                <rect width="32" height="32" rx="4" fill="currentColor"/>
-                <path fill="var(--bg)" d="M4 4H15L4 15Z"/>
-                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-              </svg>
-              <div class="kit-option-text">
-                <span class="kit-option-name">Tri</span>
-                <span class="kit-option-meta">tri 1-2,1-2 !br · 11 × 11 region</span>
-              </div>
-            </div>
-            <div class="kit-option">
-              <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
-                <rect width="32" height="32" rx="4" fill="currentColor"/>
-                <path fill="var(--bg)" d="M4 4H15A11 11 0 0 1 4 15Z"/>
-                <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
-              </svg>
-              <div class="kit-option-text">
-                <span class="kit-option-name">Arc</span>
-                <span class="kit-option-meta">arc 1-2,1-2 !br · rounded corner</span>
-              </div>
-            </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </div>
 
       <!-- ================================================ DOCUMENTATION VIEW -->

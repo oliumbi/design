@@ -25,7 +25,8 @@ Every interactive element must define all five states before it is considered do
 
 - State changes happen in place. Hover, press, focus, loading, validation, errors and updated readouts never shift the layout.
 - Reserve space for the longest state before it appears: a min-height for the error region, a fixed readout height for titles that wrap, tabular figures for counters, a stable width for labels that change ("Copy SVG" → "Copied").
-- The error area belongs to the form whether or not an error is showing. An error message that pushes the field, button or following content down is a defect.
+- The error area belongs to the form whether or not an error is showing. An error message that pushes the field, button or following content down is a defect — but **reserved space is invisible when empty**: render nothing (no border, background or permanent "No errors." placeholder) until there is a real message.
+- **Inspection overlays are toggles.** Editor guides such as grid/cell outlines switch off to show the clean artifact; hover and focus still reveal the target without changing the artifact. Never bake inspection guides permanently into a preview.
 - Measure the region in its default, invalid and longest-content states; if anything moves, reserve more space or shorten the state.
 - Practical reserves: search status + results regions, quiz shell minimum height, cheatsheet overflow status band, fixed 44px copy control, timeline readout lines, tabular counters.
 - Animate progress with `transform: scaleX()` (never `width`); borders count against measured control height — outer wrappers with borders grow by `2 × hairline` so inner targets stay at `--control-height`.

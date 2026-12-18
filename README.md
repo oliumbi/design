@@ -2,7 +2,7 @@
 
 **A design language for all kinds of design — consistent, calm, angular, essence-first. A shared reference for people and AI systems.**
 
-> v0.7 · Living spec, deliberately unfinished.
+> v0.8 · Living spec, deliberately unfinished.
 
 `design.oliumbi` is not a component library. It is a living spec made of written principles and taste, three color roots with everything else derived in OKLCH, an AI contract, a written mark notation with a live editor, layout and flow foundations, and a reference site that is both **showcase** and **documentation**: the same Markdown files in `docs/` rendered inside the design.
 
@@ -38,8 +38,8 @@ npx serve .
 ```
 
 - **Showcase** is the living visual proof: principles, live colors and derivations, the atmosphere, type, grid, motion, interaction, the written-mark identity and wordmark pairings, voice, working draft.
-- **Documentation** renders the actual Markdown files from this repo (`README.md`, `docs/**`, `AGENTS.md`) inside the same design — 24 documents with a roomy numbered sidebar, working breadcrumbs, numbered chapters, in-page TOC, a stable document timeline and an atmosphere cover on the index.
-- **Mark designer** is the live notation editor in its own tab (`#/designer`): on desktop a full-viewport, single-purpose workspace with a large stage, flexible notation inspector and bottom command strip; type `sqr`, `tri`, `arc`, click grid cells, load the family presets, generate valid marks and copy a standalone SVG. Parser feedback lives in reserved space, so invalid lines never shift the layout.
+- **Documentation** renders the actual Markdown files from this repo (`README.md`, `docs/**`, `AGENTS.md`) inside the same design — 25 documents with a roomy numbered sidebar, working breadcrumbs, numbered chapters, in-page TOC, a stable document timeline and an atmosphere cover on the index.
+- **Mark designer** is the live notation editor in its own tab (`#/designer`): on desktop a full-viewport, single-purpose workspace built as one connected surface — workspace bar (status, toggleable Grid overlay, Family presets), large preview stage, borderless first-class notation editor, flat reference strip with a 2 × 2 corner key (`!tl` top-left …), reserved feedback that stays invisible while valid. Type `sqr`, `tri`, `arc`, click grid cells, load presets, generate valid marks and copy a standalone SVG.
 - Top bar: **Showcase / Documentation / Mark designer**, **Grid** overlay (hidden by default; Showcase only), **Dark / Light**, and a Signal reading-progress line. Dark is the default mode.
 
 ## Foundations at a glance
@@ -60,7 +60,7 @@ npx serve .
 | **Layout & flow** | Composition rules, page anatomy, deck/document/print presentation (`layout.md`); entrance → orientation → action → feedback → exit, states, forms, search, assessment (quiz) and print flows, threshold moments (`userflow.md`) |
 | **Print & content** | Paper mode tokens under `@media print`; dense A4 cheatsheets are explicit monochrome print artifacts with optional exam-mandated fonts; math (KaTeX) is content, tables wrap in scroll containers, code blocks carry preserve-space Lucide copy controls (`layout.md`, `typography.md`, `interaction.md`) |
 
-Details and rationale: [`docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md`](docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md) (amends [`0006`](docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md), which amends [`0005`](docs/decisions/0005-gutters-and-docs-navigation.md), [`0004`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md), [`0003`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md), [`0002`](docs/decisions/0002-language-identity-and-derivation.md) and [`0001`](docs/decisions/0001-foundation.md)).
+Details and rationale: [`docs/decisions/0008-mark-designer-surface-overlay-and-corner-documentation.md`](docs/decisions/0008-mark-designer-surface-overlay-and-corner-documentation.md) (amends [`0007`](docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md), which amends [`0006`](docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md), [`0005`](docs/decisions/0005-gutters-and-docs-navigation.md), [`0004`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md), [`0003`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md), [`0002`](docs/decisions/0002-language-identity-and-derivation.md) and [`0001`](docs/decisions/0001-foundation.md)).
 
 The `fhnw` repository is a field-tested adapter: tokens + fonts copied into a vanilla `markdown-it` build with the `fhnw` mark and wordmark, dark-first chrome, quizzes, search, math and A4 cheatsheets. The field-test findings and resolved gaps are recorded in ADR 0007.
 
@@ -87,7 +87,7 @@ tokens/base.json + tokens/tokens.css  →  docs/  →  site/  →  identity/ (if
 - **Documentation** stays plain Markdown and is rendered by the site's Documentation view; new documents are added to the document registry in `site/site.js`.
 - **Nothing is final yet.** Open questions live in the latest ADR and at the end of the Showcase.
 
-## Open questions (v0.7)
+## Open questions (v0.8)
 
 apps adapter (Tailwind v4/TanStack/Base UI) · data visualization · imagery & illustration · pattern documentation scope · atmosphere in real screens · documentation search/print/versioning · slides and A4 document templates beyond cheatsheets · notation tooling (shared parser/editor) · progressive enhancement for static quizzes/search · icons & commands growth.
 

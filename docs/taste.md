@@ -99,6 +99,17 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Print on paper mode, with dedicated A4 artifacts where exam rules demand black/white and a mandated font — scoped to the sheet. | Print light-on-dark tokens, duplicate print hex in chrome, or let overflow warnings push pages around. |
 | Localize chrome fully and write copy that reads naturally in the product language; keep source terms exact. | Leak developer hints ("Läuft der Dev-Server?") or half-translate interface labels. |
 
+## Tools & workspaces
+
+| Do | Don't |
+|---|---|
+| Compose a tool as one connected surface: one background, one outer border, hairline dividers between bar, stage, inspector and reference. | Stack separate panels/cards with different backgrounds and elevations inside one tool. |
+| Make the main input first-class: large, borderless inside the surface, filling its share of the workspace. | Shrink the primary input into a small boxed form field below a dominant preview. |
+| Put mode and preset switches in the workspace bar next to related controls. | Park presets at the bottom of a form as an afterthought. |
+| Make inspection overlays (grid outlines, guides) toggleable so the clean artifact is one click away. | Bake guides permanently into previews with no way to hide them. |
+| Reserve error space invisibly; show only real errors, never a permanent "No errors" box. | Display empty validation callouts or success chrome that stays visible when everything is fine. |
+| Explain notation tokens where they are used — full words plus a visual map (for example `!tl` top-left, `!tr` top-right, `!bl` bottom-left, `!br` bottom-right). | Assume three-letter corner tokens explain themselves. |
+
 ## Craft & finish
 
 | Do | Don't |

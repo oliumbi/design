@@ -1,6 +1,7 @@
 # 0007 · Mark designer workspace, fhnw field test, print mode & content patterns
 
-- **Status:** Accepted
+- **Status:** Amended by [0008](0008-mark-designer-surface-overlay-and-corner-documentation.md)
+- **Originally:** Accepted as v0.7
 - **Date:** 2026-12-18
 - **Amends:** [0006 · Notation v2, mark designer, documentation rework, icons, taste & naming](0006-notation-v2-mark-designer-documentation-rework-and-icons.md)
 - **Supersedes:** —

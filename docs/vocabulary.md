@@ -45,7 +45,10 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Signal square** | The fixed 11 × 11 Signal rectangle combining `x3–4, y3–4` at (17,17). Implied in every mark, drawn last on top; never moved, resized, recolored, or removed. |
 | **Notation** | The three-command, three-letter grammar (plus `#` comments) that writes a mark: `sqr` (cell or stretched rectangle), `tri !corner`, `arc !corner`. Marks are text first, rendered as one paper path. 91 free-area base shapes. |
 | **Stretched square** | `sqr x1-x2,y1-y2` — a square stretched across coordinates (2, 3 or 4 cells long, or any block), bridging the gutters between them. Replaces the old `half` and `block` range commands. |
-| **Mark designer** | The editor tab (`#/designer`) beside Showcase and Documentation: edit notation, click cells to toggle `sqr x,y`, load presets, generate random marks, copy SVG. Parser feedback lives in reserved space. |
+| **Mark designer** | The editor tab (`#/designer`) beside Showcase and Documentation: one connected surface with workspace bar (status, Grid overlay toggle, Family presets), 7/5 preview + first-class notation editor, and a flat reference strip. Reserved feedback is invisible while valid. |
+| **Workspace surface** | The single outer surface of a tool (one background, one border, hairline-separated bands) — no nested cards or elevation changes inside one tool. |
+| **Inspection overlay** | Removable guides on a live preview such as cell/grid outlines. Toggleable; off shows the clean artifact while hover/focus still reveals targets. |
+| **Corner token** | `!tl`, `!tr`, `!bl`, `!br` — the corner **left out** of a 2 × 2 region: top-left, top-right, bottom-left, bottom-right. `tri` cuts it off diagonally; `arc` rounds it off. |
 | **Lucide** | The system's only icon set: 24-grid line icons, stroke 2, `currentColor`, 14–20px. Status glyphs (circle, triangle, square) are system geometry, not Lucide icons. |
 | **Glyph** | The paper/ink composition produced by notation commands. Build and explore marks in the Mark designer tab. |
 | **Wordmark pairing** | The wordmark's two parts in two different voices from Geist, Geist Mono, Newsreader — six pairings, each product with its default; brand surfaces may rotate them. |

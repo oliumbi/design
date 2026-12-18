@@ -39,6 +39,20 @@ A mark is a few lines of plain text. One command per line (or separated by `;`),
 - **`sqr` does everything rectangular.** A single coordinate is one cell; adding a `-x2` and/or `-y2` stretches it across coordinates. There is no separate bar or half command — `sqr 1,1-2` is the old vertical bar, `sqr 1-4,1` a full-width line, `sqr 1-2,3-4` a square block.
 - Single squares stay separated by the 2-unit gutters; stretched `sqr` ranges and `tri`/`arc` bridge them. Connection is always explicit.
 - The rendered mark is always: **glyph path(s) in paper/ink → Signal square (11 × 11 at `17,17`) on top.**
+
+### Corner tokens — `!tl`, `!tr`, `!bl`, `!br`
+
+`tri` and `arc` span a 2 × 2 region built from four coordinates (`x1-x2,y1-y2`). Each corner token names the corner **left out** of that region — not the corner kept. Both regions ignore the physical corner box in one of two ways: `tri` cuts it off with a diagonal, `arc` rounds it off with a quarter-circle centred on the diagonally opposite corner.
+
+| Token | Corner left out | `tri` — cut off diagonally | `arc` — rounded off (centre) |
+|---|---|---|---|
+| `!tl` | top-left | Triangle keeps top-right, bottom-right and bottom-left; the top-left is cut off | Quarter-disc centred on bottom-right; the top-left is rounded off |
+| `!tr` | top-right | Triangle keeps top-left, bottom-right and bottom-left; the top-right is cut off | Quarter-disc centred on bottom-left; the top-right is rounded off |
+| `!bl` | bottom-left | Triangle keeps top-left, top-right and bottom-right; the bottom-left is cut off | Quarter-disc centred on top-right; the bottom-left is rounded off |
+| `!br` | bottom-right | Triangle keeps top-left, top-right and bottom-left; the bottom-right is cut off | Quarter-disc centred on top-left; the bottom-right is rounded off |
+
+- Worked example: `tri 1-2,1-2 !br` is the triangle over the top-left, top-right and bottom-left corners of the top-left 2 × 2 region — the bottom-right corner is cut off. `arc 1-2,1-2 !br` is the quarter-disc centred on the top-left corner — the bottom-right corner is rounded off.
+- Writing `!` is canonical; the parser also accepts the bare two letters (`tl`, `tr`, `bl`, `br`). Invalid corner tokens are reported with the accepted list.
 - **91 free-area base shapes:** 51 rectangles (12 single squares + 39 stretched bars and blocks) + 20 triangles + 20 arcs. Compositions are effectively unbounded.
 
 Notation examples, each rendered in the top-left of the grid (tiles in `identity/kit/`):
@@ -79,15 +93,15 @@ All three use only `--ink` and `--paper` for the glyph; the only color in any ma
 
 ## Mark designer
 
-The reference site gives the editor its own tab — **Mark designer** (`#/designer`) — beside Showcase and Documentation. On desktop it is a full-viewport, single-purpose workspace below the top bar (compact header, a 7/5 stage and inspector filling the available height, a four-column command strip at the bottom):
+The reference site gives the editor its own tab — **Mark designer** (`#/designer`) — beside Showcase and Documentation. On desktop it is a full-viewport, single-purpose workspace below the top bar built as **one connected surface**: a compact header, then one shell with a workspace bar (status, toggleable **Grid** overlay for the cell outlines, Family presets as a segmented switch), a 7/5 body (large preview stage + borderless first-class notation editor), and a flat reference strip (commands plus a 2 × 2 corner key explaining `!tl` top-left, `!tr` top-right, `!bl` bottom-left, `!br` bottom-right):
 
 - Type notation directly in the editor field; valid commands redraw immediately, invalid lines are reported inline with their line number.
-- The parser feedback area always reserves its space: showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
+- The parser feedback area always reserves its height but stays **invisible while valid** — no "No errors." text, border or background until an actual error appears, so showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
 - **Click cells** on the 4 × 4 grid to toggle single squares (`sqr x,y`); occupied cells show a dashed accent outline. The Signal region (`x3–4, y3–4`) is fixed and disabled.
 - **design / apps / fhnw** presets load the family marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square).
 - Shapes can tuck under the Signal square; the square is always drawn last on top.
 - The showcase Identity section keeps the family, the construction grid and a link to the Mark designer.
-- On desktop the whole workspace fits one viewport without scrolling at typical heights; short windows scroll the page instead of compressing controls, and mobile stacks stage → inspector → command strip.
+- On desktop the whole workspace fits one viewport without scrolling at typical heights; short windows scroll the page instead of compressing controls, and mobile stacks bar → stage → inspector → reference strip. The **Grid** toggle hides cell and occupancy outlines for a clean preview while cells remain clickable (hover/focus reveals the target).
 
 ## Adaptive inline mark (design.oliumbi)
 
