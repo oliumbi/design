@@ -5,6 +5,8 @@
 - **Amends:** [0012](0012-open-questions-resolved-fhnw-refinement-and-mark.md), [0011](0011-review-fixes-tokens-language-and-verification.md), [0010](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md), [0009](0009-product-components-dark-products-and-study-flow.md)
 - **Supersedes:** —
 
+> **Amended by [0014](0014-breadcrumb-header-and-page-local-actions.md).** The global header becomes a stable 64px single-row breadcrumb bar with no tabs or header actions; `Print / PDF` moves into the cheatsheet meta strip and the module crumb no longer toggles an icon.
+
 ## Context
 
 A review of the reference study product (`fhnw.oliumbi`) and the design Documentation found practical problems: reading columns felt too narrow at 31rem (in the study tool and in the docs); the module strip was a second header and the cheatsheet used a separate third header, splitting navigation; summary pages hid `On this page` in a collapsed disclosure and boxed code into the prose measure; Agent context was a raw wall of notes outside the navigation; quiz result feedback was a quiet paragraph below the options and review titles showed raw Markdown; home row hover transitions flickered; and the cheatsheet/meta flow had duplicate chrome.
