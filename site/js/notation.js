@@ -157,8 +157,9 @@ export function notationMarkup(notationOrParsed) {
   return `<rect width="32" height="32" rx="4" fill="currentColor"/><path fill="var(--bg)" d="${parsed.d}"/><rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>`;
 }
 
-export function standaloneSvg(parsed, roots = ROOTS) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Mark">
+export function standaloneSvg(parsed, roots = ROOTS, { size = 32, label = "Mark" } = {}) {
+  const safeLabel = String(label).replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="${size}" height="${size}" role="img" aria-label="${safeLabel}">
   <rect width="32" height="32" rx="4" fill="${roots.ink}"/>
   <path d="${parsed.d}" fill="${roots.paper}"/>
   <rect x="17" y="17" width="11" height="11" fill="${roots.signal}"/>

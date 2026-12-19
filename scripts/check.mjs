@@ -18,6 +18,13 @@ import { DOCS, DOC_BY_ID, DOC_BY_FILE, DOC_NUMBER } from "../site/js/docs-regist
 import { DOC_LOAD_ERROR_MESSAGE } from "../site/js/docs.js";
 import { hexToRgb, composite, contrastRatio } from "../site/js/color.js";
 import { classifyTextLevel, classifyUiLevel } from "../site/js/color.js";
+import { NOTATION_PRESETS } from "../site/js/notation.js";
+import {
+  EXPORT_FORMATS,
+  MARK_STATUSES,
+  loadMarks,
+  renderSvg,
+} from "./marks.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const failures = [];
@@ -123,7 +130,7 @@ const groups = DOCS.map((d) => d.group).filter((g, i, arr) => i === 0 || arr[i -
 check(new Set(groups).size === groups.length, `Registry groups must be contiguous; got ${groups.join(" / ")}`);
 const readme = read("README.md");
 const agents = read("AGENTS.md");
-const adrLatest = read("docs/decisions/0015-module-cover-and-topic-led-quiz-overview.md");
+const adrLatest = read("docs/decisions/0016-marks-catalogue-pending-identities-and-exports.md");
 const indexHtml = read("site/index.html");
 check(readme.includes(`> ${VERSION} ·`), `README version marker must be "> ${VERSION} ·"`);
 check(agents.includes(`Current version: **${VERSION}**`), `AGENTS must state Current version: **${VERSION}**`);
@@ -138,7 +145,7 @@ check(!/29 documents/.test(readme) && !/29 documents/.test(adrLatest), "Stale 29
 okLine(`registry covers ${DOCS.length} documents, version ${VERSION}, count ${DOCS.length}`);
 
 /* ---------- 3. Open questions canonical list ----------------------------- */
-section("Canonical open questions (README, Showcase, ADR 0015)");
+section("Canonical open questions (README, Showcase, ADR 0016)");
 const EXPECTED_OPEN_QUESTIONS = [
   "Apps adapter",
   "Atmosphere in real screens",
@@ -158,10 +165,83 @@ const readmeTitles = [...readmeOpen.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((m) =>
 const showcaseQuestions = [...indexHtml.matchAll(/<span class="open-q">([\s\S]*?)<\/span>/g)].map((m) =>
   m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
 );
-check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0015 open questions mismatch: ${JSON.stringify(adrTitles)}`);
+check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0016 open questions mismatch: ${JSON.stringify(adrTitles)}`);
 check(JSON.stringify(readmeTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `README open questions mismatch: ${JSON.stringify(readmeTitles)}`);
 check(JSON.stringify(showcaseQuestions) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `Showcase open questions mismatch: ${JSON.stringify(showcaseQuestions)}`);
-okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0015`);
+okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0016`);
+
+/* ---------- 3b. Marks catalogue, exports & sync -------------------------- */
+section("Marks catalogue, exports & sync");
+const marksManifest = loadMarks();
+const markEntries = marksManifest.marks;
+check(markEntries.length >= 5, "marks.json must collect every family identity, including pending ones");
+check(new Set(markEntries.map((mark) => mark.id)).size === markEntries.length, "marks.json ids must be unique");
+check(new Set(markEntries.map((mark) => mark.name)).size === markEntries.length, "marks.json names must be unique");
+const requiredMarkNames = ["design.oliumbi", "apps.oliumbi", "fhnw.oliumbi", "studio.oliumbi", "oliumbi"];
+for (const name of requiredMarkNames) {
+  check(markEntries.some((mark) => mark.name === name), `marks.json is missing family identity ${name}`);
+}
+const markName = (name) => markEntries.find((mark) => mark.name === name);
+for (const name of ["studio.oliumbi", "oliumbi"]) {
+  check(markName(name)?.status === "pending", `${name} must stay pending until its identity is final`);
+}
+for (const name of ["design.oliumbi", "apps.oliumbi", "fhnw.oliumbi"]) {
+  check(markName(name)?.status === "final", `${name} must be a final mark`);
+}
+const pairings = new Set(["sans-serif", "sans-mono", "serif-sans", "serif-mono", "mono-sans", "mono-serif"]);
+for (const mark of markEntries) {
+  check(typeof mark.id === "string" && /^[a-z0-9]+$/.test(mark.id), `mark ${mark.name}: id must be lowercase alphanumeric`);
+  check(typeof mark.name === "string" && mark.name.length > 0, `mark ${mark.id}: name missing`);
+  check(MARK_STATUSES.includes(mark.status), `mark ${mark.name}: unknown status ${mark.status}`);
+  check(typeof mark.role === "string" && mark.role.length > 10, `mark ${mark.name}: role missing`);
+  if (mark.status === "pending") {
+    check(mark.notation === null && mark.svg === null, `pending mark ${mark.name} must not carry notation or SVG`);
+    check(typeof mark.note === "string" && mark.note.length > 10, `pending mark ${mark.name} needs a note explaining what is outstanding`);
+    let refused = false;
+    try {
+      renderSvg(mark);
+    } catch {
+      refused = true;
+    }
+    check(refused, `pending mark ${mark.name} must refuse export`);
+  } else {
+    check(pairings.has(mark.pairing), `mark ${mark.name}: pairing must be one of the six documented pairings`);
+    check(typeof mark.notation === "string" && mark.notation.trim().length > 0, `mark ${mark.name}: notation missing`);
+    check(typeof mark.svg === "string" && mark.svg.startsWith("identity/marks/") && exists(mark.svg), `mark ${mark.name}: exported SVG missing (${mark.svg})`);
+    if (typeof mark.svg === "string" && exists(mark.svg)) {
+      const rendered = renderSvg(mark);
+      check(read(mark.svg) === rendered, `mark ${mark.name}: SVG must equal the generated export from notation (run node scripts/marks.mjs export ${mark.id} --format svg --out ${mark.svg})`);
+    }
+  }
+}
+const readyMarks = markEntries.filter((mark) => mark.status !== "pending");
+check(Object.keys(NOTATION_PRESETS).length === readyMarks.length, `NOTATION_PRESETS must expose every ready mark (${Object.keys(NOTATION_PRESETS).length}/${readyMarks.length})`);
+for (const mark of readyMarks) {
+  check(NOTATION_PRESETS[mark.id] === mark.notation, `NOTATION_PRESETS.${mark.id} must match identity/marks.json`);
+}
+for (const id of Object.keys(NOTATION_PRESETS)) {
+  check(readyMarks.some((mark) => mark.id === id), `NOTATION_PRESETS.${id} is not a ready mark in identity/marks.json`);
+}
+const showcaseMarks = read("site/index.html");
+for (const mark of markEntries) {
+  for (const file of ["identity/README.md", "docs/foundations/identity.md"]) {
+    check(read(file).includes(mark.name), `${file}: mark ${mark.name} missing from the collection`);
+  }
+  const product = mark.name.split(".")[0];
+  const inShowcase =
+    showcaseMarks.includes(mark.name) ||
+    (mark.status !== "pending" &&
+      showcaseMarks.includes(`data-pairing="${mark.pairing}"`) &&
+      showcaseMarks.includes(`<span class="wordmark-product">${product}</span>`));
+  check(inShowcase, `site/index.html: mark ${mark.name} missing from the collection`);
+}
+for (const file of ["identity/README.md", "docs/foundations/identity.md", "AGENTS.md"]) {
+  check(read(file).includes("scripts/marks.mjs"), `${file}: mark export instructions missing`);
+}
+for (const format of EXPORT_FORMATS) {
+  check(read("docs/foundations/identity.md").includes(`\`${format}\``), `docs/foundations/identity.md: export format ${format} not documented`);
+}
+okLine(`${markEntries.length} family identities catalogued (${readyMarks.length} final, ${markEntries.length - readyMarks.length} pending); SVGs equal notation exports; presets & docs synced`);
 
 /* ---------- 4. Token sync: base.json <-> tokens.css ---------------------- */
 section("Token sync (base.json manifest ↔ tokens.css)");

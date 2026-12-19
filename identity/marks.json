@@ -1,0 +1,52 @@
+{
+  "$description": "Canonical catalogue of all oliumbi family marks. Every project identity is collected here, including pending ones. Final and draft entries carry notation and an exported SVG; pending entries reserve a name until the identity is final.",
+  "marks": [
+    {
+      "id": "design",
+      "name": "design.oliumbi",
+      "status": "final",
+      "pairing": "sans-serif",
+      "role": "The whole grid in one mark — triangle, small square, loose cells and bar, rounded corner.",
+      "notation": "tri 1-2,1-2 !bl\nsqr 1,2\nsqr 3,1\nsqr 3,2\nsqr 4,1-2\narc 1-2,3-4 !tr",
+      "svg": "identity/marks/design.oliumbi.svg"
+    },
+    {
+      "id": "apps",
+      "name": "apps.oliumbi",
+      "status": "final",
+      "pairing": "sans-mono",
+      "role": "A suite of apps and shared tools — three modules and one softened corner.",
+      "notation": "arc 1-2,1-2 !bl\nsqr 3-4,1-2\nsqr 1-2,3-4",
+      "svg": "identity/marks/apps.oliumbi.svg"
+    },
+    {
+      "id": "fhnw",
+      "name": "fhnw.oliumbi",
+      "status": "final",
+      "pairing": "mono-serif",
+      "role": "A rounded corner, stepped blocks and a cut turn — structure that turns. The personal learning tool.",
+      "notation": "arc 1-2,1-2 !tl\nsqr 3,2\nsqr 3-4,1\ntri 1-2,3-4 !br",
+      "svg": "identity/marks/fhnw.oliumbi.svg"
+    },
+    {
+      "id": "studio",
+      "name": "studio.oliumbi",
+      "status": "pending",
+      "pairing": null,
+      "role": "Shared content and account administration app at studio.oliumbi.ch.",
+      "notation": null,
+      "svg": null,
+      "note": "Identity not final. Studio currently uses a generic interface icon in its brand slot; no notation mark is chosen yet."
+    },
+    {
+      "id": "oliumbi",
+      "name": "oliumbi",
+      "status": "pending",
+      "pairing": null,
+      "role": "Personal site and root oliumbi identity at oliumbi.ch.",
+      "notation": null,
+      "svg": null,
+      "note": "Identity not final. The current site favicon is a temporary ring, not a notation mark."
+    }
+  ]
+}

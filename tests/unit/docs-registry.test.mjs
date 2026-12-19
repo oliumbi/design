@@ -35,8 +35,8 @@ test("registry registers every Markdown document exactly once", () => {
   const actual = new Set(["README.md", "AGENTS.md", ...walk("docs")]);
   const registered = new Set(DOCS.map((doc) => doc.file));
   assert.equal(DOCS.length, DOCUMENT_COUNT);
-  assert.equal(DOCS.length, 33);
-  assert.equal(DOC_TOTAL, "33");
+  assert.equal(DOCS.length, 34);
+  assert.equal(DOC_TOTAL, "34");
   assert.equal(registered.size, DOCS.length, "duplicate file registrations");
   for (const file of actual) assert.ok(registered.has(file), `missing ${file}`);
   for (const file of registered) assert.ok(actual.has(file), `extra ${file}`);
@@ -47,6 +47,7 @@ test("registry ids and files are unique and lookups work", () => {
   assert.equal(DOC_BY_FILE.size, DOCS.length);
   assert.equal(DOC_BY_ID.get("color").file, "docs/foundations/color.md");
   assert.equal(DOC_BY_ID.get("agents").file, "AGENTS.md");
+  assert.equal(DOC_BY_ID.get("adr-0016").file, "docs/decisions/0016-marks-catalogue-pending-identities-and-exports.md");
   assert.equal(DOC_BY_ID.get("adr-0015").file, "docs/decisions/0015-module-cover-and-topic-led-quiz-overview.md");
   assert.equal(DOC_BY_ID.get("adr-0014").file, "docs/decisions/0014-breadcrumb-header-and-page-local-actions.md");
   assert.equal(DOC_BY_ID.get("adr-0013").file, "docs/decisions/0013-reading-measure-global-header-and-first-class-feedback.md");
@@ -54,7 +55,7 @@ test("registry ids and files are unique and lookups work", () => {
   assert.equal(DOC_BY_ID.get("adr-0011").file, "docs/decisions/0011-review-fixes-tokens-language-and-verification.md");
   assert.equal(DOC_BY_ID.get("performance").file, "docs/foundations/performance.md");
   assert.equal(DOC_NUMBER.get(DOCS[0].id), "01");
-  assert.equal(DOC_NUMBER.get(DOCS[DOCS.length - 1].id), "33");
+  assert.equal(DOC_NUMBER.get(DOCS[DOCS.length - 1].id), "34");
 });
 
 test("registry groups are contiguous and cover requested groups", () => {
@@ -64,11 +65,12 @@ test("registry groups are contiguous and cover requested groups", () => {
   assert.equal(new Set(groups.map((group) => group.name)).size, groups.length, "a group name repeats non-contiguously");
   const system = groups.find((group) => group.name === "System");
   assert.equal(system.docs[0].id, "agents");
-  assert.equal(system.docs[1].id, "adr-0015");
-  assert.equal(system.docs[2].id, "adr-0014");
-  assert.equal(system.docs[3].id, "adr-0013");
-  assert.equal(system.docs[4].id, "adr-0012");
-  assert.equal(system.docs[5].id, "adr-0011");
+  assert.equal(system.docs[1].id, "adr-0016");
+  assert.equal(system.docs[2].id, "adr-0015");
+  assert.equal(system.docs[3].id, "adr-0014");
+  assert.equal(system.docs[4].id, "adr-0013");
+  assert.equal(system.docs[5].id, "adr-0012");
+  assert.equal(system.docs[6].id, "adr-0011");
   assert.equal(system.docs[system.docs.length - 1].id, "adr-0001");
 });
 
@@ -95,9 +97,9 @@ test("docs error copy is user-facing, says what happened and what to do next, an
   assert.ok(html.includes('role="alert"'));
 });
 
-test("docs index renders 33 documents and a friendly malformed-address notice without a live article", () => {
+test("docs index renders 34 documents and a friendly malformed-address notice without a live article", () => {
   const html = renderDocsIndexHtml({ isMalformed: false });
-  assert.ok(html.includes("33 documents"));
+  assert.ok(html.includes("34 documents"));
   assert.ok(html.includes('id="docs-cover-title"'));
   assert.equal((html.match(/class="docs-index-link"/g) || []).length, DOCS.length);
   assert.ok(!html.includes("doc-notice"));

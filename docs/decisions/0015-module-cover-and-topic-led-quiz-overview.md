@@ -5,6 +5,8 @@
 - **Amends:** [0014](0014-breadcrumb-header-and-page-local-actions.md), [0013](0013-reading-measure-global-header-and-first-class-feedback.md), [0012](0012-open-questions-resolved-fhnw-refinement-and-mark.md), [0009](0009-product-components-dark-products-and-study-flow.md)
 - **Supersedes:** —
 
+> **Amended by [0016](0016-marks-catalogue-pending-identities-and-exports.md).** Marks and identities now live in the canonical `identity/marks.json` catalogue with pending entries and export instructions.
+
 ## Context
 
 After the v0.14 breadcrumb header, the reference study hub still carried redundant descriptions: a module paragraph between the cover and overview, helper copy under the three section titles, a generic line in the cheatsheet card, and question-style labels in quiz cards. Quiz cards matter for showing question count and which summaries they cover; the cover is the bold moment and benefits from more presence. In the quiz workspace, the small 4px answer indicator in the left question navigator was easy to miss.

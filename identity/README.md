@@ -1,14 +1,40 @@
 # Identity
 
-Marks for the `.oliumbi` family. Every mark is the same 32-unit tile on a **4 × 4 coordinate grid** (4.5-unit cells, 2-unit gutters, 4-unit margin) with a fixed **Signal square** at `x3–4, y3–4` (11 × 11 at `(17,17)`, always drawn last). The glyph is written in a three-letter notation — `sqr`, `tri`, `arc` — and rendered as one paper path.
+Marks for the oliumbi family. The canonical catalogue is [`marks.json`](marks.json) — every project identity, final or still pending, is collected there with its status, notation, role and SVG path. The SVGs in `marks/` are generated exports of final/draft notations; never hand-edit them.
+
+Every mark is the same 32-unit tile on a **4 × 4 coordinate grid** (4.5-unit cells, 2-unit gutters, 4-unit margin) with a fixed **Signal square** at `x3–4, y3–4` (11 × 11 at `(17,17)`, always drawn last). The glyph is written in a three-letter notation — `sqr`, `tri`, `arc` — and rendered as one paper path.
 
 ## Marks
 
-| File | Project | Notation | What it says |
-|---|---|---|---|
-| [`marks/design.oliumbi.svg`](marks/design.oliumbi.svg) | design.oliumbi | `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr` | The whole grid in one mark — triangle, small square, loose cells, bar and a rounded corner |
-| [`marks/apps.oliumbi.svg`](marks/apps.oliumbi.svg) | apps.oliumbi | `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4` | Three modules and one softened corner — a suite of tools |
-| [`marks/fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | `arc 1-2,1-2 !tl` · `sqr 3,2` · `sqr 3-4,1` · `tri 1-2,3-4 !br` | A rounded corner, stepped blocks and a cut turn — structure that turns |
+| Entry | Project | Status | Notation | What it says |
+|---|---|---|---|---|
+| [`design.oliumbi.svg`](marks/design.oliumbi.svg) | design.oliumbi | final | `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr` | The whole grid in one mark — triangle, small square, loose cells, bar and a rounded corner |
+| [`apps.oliumbi.svg`](marks/apps.oliumbi.svg) | apps.oliumbi | final | `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4` | A suite of apps and shared tools — three modules and one softened corner |
+| [`fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | final | `arc 1-2,1-2 !tl` · `sqr 3,2` · `sqr 3-4,1` · `tri 1-2,3-4 !br` | A rounded corner, stepped blocks and a cut turn — structure that turns |
+| `studio` (no SVG yet) | studio.oliumbi | pending | — | Shared content and account administration app. Identity not final; Studio currently uses a generic interface icon, no notation mark is chosen yet |
+| `oliumbi` (no SVG yet) | oliumbi | pending | — | Personal site and root oliumbi identity at oliumbi.ch. Identity not final; the current favicon is a temporary ring, not a notation mark |
+
+`status` is `final` (approved), `draft` (provisional but exportable) or `pending` (reserved; no notation yet, export refused). `apps.oliumbi` is the suite identity only; Studio and oliumbi are separate pending identities.
+
+## Catalogue & exports
+
+`identity/marks.json` is the single source of truth. Any project can read or export a mark from the instructions without adding a package or build step:
+
+```sh
+node scripts/marks.mjs list
+node scripts/marks.mjs export design --format svg --out design.svg
+node scripts/marks.mjs export fhnw --format react --component FhnwMark --out fhnw-mark.tsx
+node scripts/marks.mjs export apps --format inline
+node scripts/marks.mjs export fhnw --format notation
+```
+
+- `svg` — standalone light-canvas SVG (ink tile, paper glyph, Signal square); default 32px, `--size` overrides. Use for static assets, favicons, print and light backgrounds.
+- `inline` — adaptive `<svg>` markup: tile `currentColor` (parent `--fg`), glyph `var(--bg)`, Signal `var(--accent)`. Use on design.oliumbi token surfaces; default 24px.
+- `react` — typed TSX component with a `size` prop (default 24) using the same adaptive tokens; pass `aria-label`/`role` through props when the mark is standalone.
+- `notation` — canonical notation source.
+- `--out <file>` writes the export relative to the current project; without it the result prints to stdout. Pending marks refuse to export. From another repository, call the script by its path, e.g. `node ../design/scripts/marks.mjs export ...` (adjust relative depth).
+
+Full rules, token mapping and format guidance: [`docs/foundations/identity.md`](../docs/foundations/identity.md#catalogue-exports). When a mark becomes final, update `identity/marks.json`, regenerate its SVG with `--format svg --out identity/marks/<name>.svg`, and run `npm run check`.
 
 ## Notation
 
@@ -23,7 +49,7 @@ One command per line (or `;`-separated). `#` starts a comment (whole-line or tra
 
 Single squares keep the 2-unit gutters; stretched `sqr` ranges bridge them into connected bars, blocks or full-width lines; `tri` and `arc` span the whole 11 × 11 region. All commands merge into one paper fill, and the Signal square (11 × 11 at `17,17`) is painted on top. 91 free-area base shapes: 51 rectangles (12 cells + 39 stretched) + 20 triangles + 20 arcs.
 
-The SVGs are the **light-canvas variant** (ink tile, paper glyph). On dark surfaces use the adaptive inline markup or flip the tile to `--paper` and the glyph to `--ink`; Signal is always `--signal` (`#f75800` at `x17 y17 11×11`).
+The SVGs are the **light-canvas variant** (ink tile, paper glyph). On token-driven surfaces use `inline` / `react` adaptively (tile `currentColor` under `--fg`, glyph `--bg`, Signal `--accent`); Signal is always `#f75800` at `x17 y17 11×11` in standalone exports.
 
 Try marks in the **Mark designer** tab of the reference site (`#/designer`) — live notation with `#` comments, 16-cell 4 × 4 overlay (12 free + 4 fixed Signal cells), presets, random generator, Copy SVG (disabled while errors exist) and notation deep links (`#/designer?notation=…`).
 
@@ -40,4 +66,4 @@ The wordmark is two parts in two different families — six pairings:
 | Mono + Sans | Geist Mono 600 | Geist 400 | — |
 | Mono + Serif italic | Geist Mono 600 | Newsreader italic 420 | fhnw.oliumbi |
 
-Rules, construction, lockups and clear space: [`docs/foundations/identity.md`](../docs/foundations/identity.md).
+Pending identities choose their wordmark pairing when their identity is final. Rules, construction, lockups and clear space: [`docs/foundations/identity.md`](../docs/foundations/identity.md).

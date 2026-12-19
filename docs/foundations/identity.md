@@ -2,7 +2,8 @@
 
 One tile, one fixed Signal square, one shared 4 × 4 grid and a tiny three-letter notation. A mark is **written, not drawn**: commands compose connected geometric shapes, so every project gets a distinct abstract logo while the family stays unmistakable. Build them live in the **Mark designer** tab (`#/designer`).
 
-- Marks: [`identity/marks/`](../../identity/marks/) · notation examples: [`identity/kit/`](../../identity/kit/) · index: [`identity/README.md`](../../identity/README.md)
+- Catalogue: [`identity/marks.json`](../../identity/marks.json) · marks: [`identity/marks/`](../../identity/marks/) · notation examples: [`identity/kit/`](../../identity/kit/) · index: [`identity/README.md`](../../identity/README.md)
+- Export from this repo: `node scripts/marks.mjs list` / `node scripts/marks.mjs export <mark> --format <svg|inline|react|notation>`; another project calls the script by its relative path — no package or build step.
 - Mark designer: reference site → **Mark designer** tab (`#/designer`) — notation deep-links as `#/designer?notation=…`
 
 ## The tile & grid
@@ -78,7 +79,7 @@ Notation examples, each rendered in the top-left of the grid (tiles in `identity
       <td><img src="../../identity/marks/apps.oliumbi.svg" width="44" height="44" alt="apps.oliumbi mark"></td>
       <td><strong>apps.oliumbi</strong></td>
       <td class="notation-cell"><code>arc 1-2,1-2 !bl</code><br><code>sqr 3-4,1-2</code><br><code>sqr 1-2,3-4</code></td>
-      <td>Three modules and one softened corner: a suite of tools, side by side. Studio and the oliumbi site.</td>
+      <td>Three modules and one softened corner: a suite of apps and shared tools, side by side.</td>
     </tr>
     <tr>
       <td><img src="../../identity/marks/fhnw.oliumbi.svg" width="44" height="44" alt="fhnw.oliumbi mark"></td>
@@ -86,10 +87,47 @@ Notation examples, each rendered in the top-left of the grid (tiles in `identity
       <td class="notation-cell"><code>arc 1-2,1-2 !tl</code><br><code>sqr 3,2</code><br><code>sqr 3-4,1</code><br><code>tri 1-2,3-4 !br</code></td>
       <td>A rounded corner, stepped blocks and a cut turn: structure that turns. The personal learning tool.</td>
     </tr>
+    <tr>
+      <td>Pending</td>
+      <td><strong>studio.oliumbi</strong></td>
+      <td class="notation-cell">—</td>
+      <td>Shared content and account administration app. Identity not final; Studio currently uses a generic interface icon, no notation mark is chosen yet.</td>
+    </tr>
+    <tr>
+      <td>Pending</td>
+      <td><strong>oliumbi</strong></td>
+      <td class="notation-cell">—</td>
+      <td>Personal site and root oliumbi identity at oliumbi.ch. Identity not final; the current favicon is a temporary ring, not a notation mark.</td>
+    </tr>
   </tbody>
 </table>
 
-All three use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal square.
+All final marks use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal square. Statuses in [`identity/marks.json`](../../identity/marks.json) are `final` (approved), `draft` (provisional but exportable) and `pending` (reserved identity, no notation yet). Pending identities are collected too: `studio.oliumbi` (shared administration app; Studio currently uses a generic interface icon, no notation mark chosen) and `oliumbi` (personal site and root oliumbi identity at oliumbi.ch; its current favicon is a temporary ring, not a notation mark). `apps.oliumbi` is the suite identity for apps and shared tools only.
+
+## Catalogue & exports
+
+[`identity/marks.json`](../../identity/marks.json) is the single source of truth for all family identities. Every entry has `id`, `name`, `status`, `pairing`, `role`, `notation`, `svg` and an optional `note`; pending entries carry `notation: null` and `svg: null`. Final and draft SVGs in `identity/marks/` are generated from notation and are never hand-edited.
+
+Any project exports a mark straight from the instructions with the zero-dependency script — no shared package, installer or build step. From this repository run:
+
+```sh
+node scripts/marks.mjs list
+node scripts/marks.mjs export design --format svg --out design.svg
+node scripts/marks.mjs export fhnw --format react --component FhnwMark --out fhnw-mark.tsx
+node scripts/marks.mjs export apps --format inline
+node scripts/marks.mjs export fhnw --format notation
+```
+
+From a sibling project, call the script by its relative path (`node <path-to-design>/scripts/marks.mjs export …`). `--out <file>` writes relative to the current directory; without it the export prints to stdout. `--size <px>` sets the exported/default size and `--component <Name>` names the React component. Pending marks refuse export with a message naming what is missing.
+
+| Format | Use it for | Output |
+|---|---|---|
+| `svg` | Static assets, favicons, print and light backgrounds | Standalone light-canvas SVG: ink tile `#0c0b0a`, paper glyph `#f6f4f1`, Signal square `#f75800`; 32px viewBox, default size 32 |
+| `inline` | Adaptive mark on token-driven HTML surfaces | `<svg>` with tile `currentColor` (parent color `var(--fg)`), glyph `var(--bg)`, Signal `var(--accent)`; default size 24 |
+| `react` | Adaptive mark in React/TSX projects | Typed `SVGProps<SVGSVGElement>` component with `size` prop (default 24), `aria-hidden="true"` default overridable via props; same adaptive tokens |
+| `notation` | Source text for the Mark designer or review | Canonical notation with line breaks |
+
+Token mapping for `inline` / `react`: the tile takes `currentColor`, so put the mark in a `--fg` colored slot (or pass a color); the glyph is `var(--bg)` (inverse cut-out); Signal is `var(--accent)`. Projects not on design tokens yet either use the standalone `svg` or substitute their local tokens for exactly those three values — never add colors or change the Signal square. On dark surfaces the adaptive mark is paper tile + ink glyph; standalone light-canvas SVGs are ink tile + paper glyph.
 
 ## Mark designer
 
@@ -131,6 +169,8 @@ The wordmark is always two parts in **two different voices** from the system's t
 | **Mono + Sans** | Geist Mono 600 | Geist 400 | — |
 | **Mono + Serif italic** | Geist Mono 600 | Newsreader italic, weight 420 | **fhnw.oliumbi** |
 
+Pending identities (`studio.oliumbi`, `oliumbi`) choose their pairing when the identity is final.
+
 - **Product chrome** uses the product's default pairing consistently. **Brand surfaces** (site footer, covers, slides, campaign headers) may use any of the six — even pick one at random per load. The showcase footer does exactly that.
 - Never pair a voice with itself; never use more than two families in one wordmark; never uppercase, never bold the suffix, never add a space before the dot. The product part carries the weight.
 - **Lockup:** mark on the left, wordmark on the right. Gap ≈ 0.4 × tile size; wordmark text size ≈ 0.625 × tile size (24px tile → 15px wordmark). In UI chrome the lockup links back to the product's start.
@@ -151,14 +191,15 @@ The wordmark is always two parts in **two different voices** from the system's t
 
 ## Adding a project mark
 
-1. Write 2–6 commands on the 4 × 4 grid — open the **Mark designer** tab (`#/designer`), start from a preset or generate a variant, then refine with intent.
-2. Check it at 16, 24, 32, and 64 px on both canvases. If it needs explanation to be seen, simplify it.
-3. Make sure it does not read as a letter or familiar symbol, and that its silhouette differs from the existing marks.
-4. Copy the standalone SVG from the editor (or render the notation: ink tile, paper glyph path, Signal square at `(17,17)` 11 × 11), save it as `identity/marks/<name>.oliumbi.svg`, and add the row to [`identity/README.md`](../../identity/README.md) and the family table above.
+1. Collect the identity in [`identity/marks.json`](../../identity/marks.json) first: add a `pending` entry with id, name, role and note while the identity is not final; when it is ready, set `notation` and `status` (`draft` or `final`), choose its `pairing` and set `svg` to `identity/marks/<name>.svg` (or `oliumbi.svg` for the root identity).
+2. Write 2–6 commands on the 4 × 4 grid in the **Mark designer** tab (`#/designer`), start from a preset or generate a variant, then refine with intent.
+3. Check it at 16, 24, 32, and 64 px on both canvases. If it needs explanation to be seen, simplify it.
+4. Make sure it does not read as a letter or familiar symbol, and that its silhouette differs from the existing marks.
+5. Generate the committed SVG from the manifest — never hand-edit it: `node scripts/marks.mjs export <id> --format svg --out identity/marks/<name>.svg`. Add the row to [`identity/README.md`](../../identity/README.md) and the family table above, add its preset in `site/js/notation.js` when final, and run `npm run check`. The checks assert every SVG equals the notation render and that presets, docs and Showcase stay in sync.
 
 ## Open
 
-- Whether the notation deserves a tiny shared parser/editor package used by web, print and generators (the current pure parser in `site/js/notation.js` is importable in Node and covered by tests).
+- Whether the notation deserves a tiny shared parser/editor package used by web, print and generators; the repo already ships an importable pure parser plus a zero-dependency export script. The open piece is a shared package/editor, not the renderer itself.
 - Whether the command set should grow beyond `sqr`, `tri`, `arc`.
 - Relationship between the 4 × 4 grid and Lucide icons ([icons.md](icons.md)).
 - Single-color / embossed / print variants; animated marks (none planned).
