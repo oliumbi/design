@@ -5,6 +5,8 @@
 - **Amends:** [0013](0013-reading-measure-global-header-and-first-class-feedback.md), [0012](0012-open-questions-resolved-fhnw-refinement-and-mark.md), [0011](0011-review-fixes-tokens-language-and-verification.md), [0009](0009-product-components-dark-products-and-study-flow.md)
 - **Supersedes:** —
 
+> **Amended by [0015](0015-module-cover-and-topic-led-quiz-overview.md).** The hub cover grows and loses its intro, section titles lose descriptions, quiz cards show counts and topics instead of question styles, and quiz navigator answer indicators are enlarged.
+
 ## Context
 
 The v0.13 reference header put module context, a shared tab row and an optional page action (`Print / PDF`) in the same bar. Feedback showed three problems: the page-specific print button changed the header layout on cheatsheets; `Summaries` and `Quizzes` tabs only returned to anchors on the overview hub; and a conditional arrow icon was inserted before the module name on every non-overview page, shifting the header between routes. On mobile the header also grew to two rows while the product's single-row rhythm stayed simpler. The header should be stable: same structure, same geometry, no page-specific chrome.

@@ -11,7 +11,7 @@ import path from "node:path";
 import { BrowserSession, startStaticServer, findBrowser } from "./lib/cdp.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SHOWCASE_TITLE = "design.oliumbi — Design Language · v0.14";
+const SHOWCASE_TITLE = "design.oliumbi — Design Language · v0.15";
 const DEFAULT_NOTATION = "arc 2-3,1-2 !br\nsqr 1,1-2\nsqr 1-2,3-4";
 
 const browserPath = findBrowser();
@@ -332,8 +332,8 @@ try {
     assertEqual(info.activeId, "docs-cover-title", "docs index focuses its cover heading");
     assertEqual(info.liveOnArticle, null, "#doc-article must not be aria-live");
     assertEqual(info.status, "status", "small doc status region exists");
-    assertEqual(info.indexLinks, 32, "docs index lists 32 documents");
-    assert(info.sidebarLinks >= 33, "sidebar includes index + 32 docs");
+    assertEqual(info.indexLinks, 33, "docs index lists 33 documents");
+    assert(info.sidebarLinks >= 34, "sidebar includes index + 33 docs");
 
     await gotoDoc("color", "Color");
     info = await browser.call(() => ({
@@ -1100,7 +1100,7 @@ try {
     assert(info.display !== "none", "docs mobile nav visible at 320px");
     assertEqual(info.scrollbarWidth, "auto", "docs mobile nav must not hide its scrollbar");
     assert(["auto", "scroll"].includes(info.overflowX), "docs mobile nav scrolls horizontally");
-    assertEqual(info.links, 33, "docs mobile nav lists index + 32 docs");
+    assertEqual(info.links, 34, "docs mobile nav lists index + 33 docs");
     assertEqual(info.sidebarDisplay, "none", "sidebar hidden below 75rem");
     await setViewport(1280, 900);
     await gotoHash("#/docs", waitDocsIndex);
