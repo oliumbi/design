@@ -54,13 +54,15 @@ Each role has one name in both modes. The formulas below are the source of truth
 | `--fg-subtle` | Tertiary text, metadata, placeholders | paper `l − 0.379` | `#7e7d7a` |
 | `--inverse-bg` / `--inverse-fg` | High-contrast emphasis blocks | paper / ink | `#f6f4f1` / `#0c0b0a` |
 | `--line` | Hairline | paper at 12% | — |
-| `--line-strong` | Input borders, emphasized rules | paper at 26% | — |
+| `--line-strong` | Strong rule / divider (never a control boundary) | paper at 26% | — |
+| `--line-control` | Control boundary (inputs, buttons, segmented, toggles, copy) | `--fg-subtle` (opaque) | `#7e7d7a` |
 | `--accent` | Signal root | `--signal` | `#f75800` |
 | `--accent-hover` | Signal hover (and accent text on dark) | signal `l + 0.075, c × 0.80, h + 3` | `#ff834c` |
 | `--accent-text` | Accent text, links, icons | `--accent-hover` | `#ff834c` |
 | `--accent-subtle` | Tinted accent surface | signal `l − 0.446, c × 0.29, h − 4` | `#310e05` |
 | `--accent-fg` | Ink on Signal | `--ink` | `#0c0b0a` |
-| `--focus` | Focus outline | `--accent-text` | `#ff834c` |
+| `--focus` | Focus outline on regular surfaces | `--accent-text` | `#ff834c` |
+| `--focus-inverse` | Focus outline inside inverse blocks | light accent-text formula: signal `l − 0.15, c × 0.855, h − 4.5` | `#b73100` |
 | `--success` / `--success-subtle` | Positive status | signal `l + 0.115, c × 0.625, h + 114` / `l − 0.427, c × 0.21, h + 115` | `#6ed092` / `#0b2516` |
 | `--warning` / `--warning-subtle` | Caution status | signal `l + 0.154, c × 0.6, h + 47` / `l − 0.416, c × 0.19, h + 45` | `#e7bf5d` / `#2a2009` |
 | `--danger` / `--danger-subtle` | Error, destructive | signal `l + 0.053, c × 0.82, h − 19` / `l − 0.426, c × 0.26, h − 18` | `#fd7274` / `#351313` |
@@ -80,13 +82,15 @@ Each role has one name in both modes. The formulas below are the source of truth
 | `--fg-muted` | Secondary text | paper `l − 0.578` | `#464542` |
 | `--fg-subtle` | Tertiary text | paper `l − 0.491` | `#5e5c5a` |
 | `--inverse-bg` / `--inverse-fg` | Emphasis blocks | ink / paper | `#0c0b0a` / `#f6f4f1` |
-| `--line` / `--line-strong` | Hairline / strong border | ink at 12% / 26% | — |
+| `--line` / `--line-strong` | Hairline / strong rule (dividers, not control boundaries) | ink at 12% / 26% | — |
+| `--line-control` | Control boundary | `--fg-subtle` (opaque) | `#5e5c5a` |
 | `--accent` | Signal root | `--signal` | `#f75800` |
 | `--accent-hover` | Signal hover | signal `l − 0.052, c × 0.94, h − 1` | `#e04b00` |
-| `--accent-text` | Accent text, links, icons | signal `l − 0.15, c × 0.855, h − 4.5` | `#b73000` |
+| `--accent-text` | Accent text, links, icons | signal `l − 0.15, c × 0.855, h − 4.5` | `#b73100` |
 | `--accent-subtle` | Tinted accent surface | signal `l + 0.298, c × 0.087, h + 8` | `#fef0e9` |
 | `--accent-fg` | Ink on Signal | `--ink` | `#0c0b0a` |
-| `--focus` | Focus outline | `--accent-text` | `#b73000` |
+| `--focus` | Focus outline on regular surfaces | `--accent-text` | `#b73100` |
+| `--focus-inverse` | Focus outline inside inverse blocks | dark accent-text formula: signal `l + 0.075, c × 0.80, h + 3` | `#ff834c` |
 | `--success` / `--success-subtle` | Positive status | signal `l − 0.166, c × 0.55, h + 115` / `l + 0.283, c × 0.13, h + 114` | `#177646` / `#e1f4e6` |
 | `--warning` / `--warning-subtle` | Caution status | signal `l − 0.136, c × 0.54, h + 47` / `l + 0.288, c × 0.19, h + 47` | `#876700` / `#fbefd3` |
 | `--danger` / `--danger-subtle` | Error, destructive | signal `l − 0.166, c × 0.865, h − 17` / `l + 0.283, c × 0.12, h − 17` | `#b3222d` / `#ffe8e6` |
@@ -121,22 +125,49 @@ Status colors are a last resort, not a palette. Reach for them only when words, 
 
 ## Contrast (verified)
 
-All text pairs are measured against WCAG 2.x relative luminance, rounded. Values are computed from the formulas above and checked live on the reference site in both modes:
+All pairs are computed from the formulas above in WCAG 2.x relative luminance and checked by `npm run check` in both modes; the reference site's live table recomputes them per mode. `tokens/base.json` is an internal manifest (not DTCG) and is synced to `tokens/tokens.css`, whose light and `@media print` blocks must stay identical.
 
-| Pair | Dark | Light | Requirement |
+**Text pairs** (threshold 4.5:1 AA, 7:1 AAA):
+
+| Pair | Dark | Light | Threshold |
 |---|---|---|---|
 | `--fg` on `--bg` | 17.9 | 17.9 | AA 4.5 · AAA 7 |
 | `--fg-muted` on `--bg` | 7.5 | 8.8 | AA 4.5 · AAA 7 |
-| `--fg-subtle` on `--bg` | 4.8 | 6.0 | AA 4.5 |
-| `--accent-fg` on `--accent` | 5.9 | 5.9 | AA 4.5 |
-| `--accent-text` on `--bg` | 8.1 | 5.6 | AA 4.5 |
-| `--success` on `--success-subtle` | 8.6 | 4.9 | AA 4.5 |
-| `--warning` on `--warning-subtle` | 9.1 | 4.6 | AA 4.5 |
-| `--danger` on `--danger-subtle` | 6.2 | 5.6 | AA 4.5 |
+| `--fg-subtle` on `--bg` | 4.8 | 6.0 | AA 4.5 · AAA 7 |
+| `--fg-muted` on `--bg-subtle` | 7.2 | 8.1 | AA 4.5 · AAA 7 |
+| `--fg-muted` on `--surface` | 6.9 | 9.6 | AA 4.5 · AAA 7 |
+| `--fg-muted` on `--surface-raised` | 6.1 | 9.6 | AA 4.5 · AAA 7 |
+| `--fg` on `--surface` | 16.6 | 19.7 | AA 4.5 · AAA 7 |
+| `--fg` on `--surface-raised` | 14.6 | 19.7 | AA 4.5 · AAA 7 |
+| `--accent-fg` on `--accent` | 5.9 | 5.9 | AA 4.5 · AAA 7 |
+| `--accent-fg` on `--accent-hover` | 8.1 | 4.8 | AA 4.5 · AAA 7 |
+| `--accent-text` on `--bg` | 8.1 | 5.5 | AA 4.5 · AAA 7 |
+| `--accent-text` on `--surface` | 7.5 | 6.1 | AA 4.5 · AAA 7 |
+| `--accent-text` on `--accent-subtle` | 7.2 | 5.5 | AA 4.5 · AAA 7 |
+| `--success` on `--success-subtle` | 8.6 | 4.9 | AA 4.5 · AAA 7 |
+| `--warning` on `--warning-subtle` | 9.1 | 4.6 | AA 4.5 · AAA 7 |
+| `--danger` on `--danger-subtle` | 6.2 | 5.6 | AA 4.5 · AAA 7 |
+| `--danger` on `--bg` | 7.3 | 6.0 | AA 4.5 · AAA 7 |
+| `--danger` on `--surface` | 6.8 | 6.6 | AA 4.5 · AAA 7 |
+| `--fg` on `--success-subtle` | 14.8 | 17.1 | AA 4.5 · AAA 7 |
+| `--fg` on `--warning-subtle` | 14.6 | 17.2 | AA 4.5 · AAA 7 |
+| `--fg` on `--danger-subtle` | 15.2 | 16.8 | AA 4.5 · AAA 7 |
 
-Additional verified pairs (≈): `--accent-fg` on `--accent-hover` 8.1 / 4.8; `--accent-text` on `--accent-subtle` 7.2 / 5.5; `--fg` on surfaces 16.6 / 19.7; `--fg-muted` on surface 6.9 / 9.6. Changing a root or a formula requires re-checking.
+**UI pairs** (boundaries, focus rings, glyphs: threshold 3:1):
 
-**Surface and composite rules:** `--fg-subtle` is verified on `--bg` (4.8 dark / 6.0 light) but drops to **4.43:1 on `--surface` in dark mode** (and ~4.6 on `--bg-subtle`). Use `--fg-muted` for small text/labels on raised surfaces. Translucent `--line` / `--line-strong` borders composite to only **~1.3–2.2:1** in both modes; they are hairlines/dividers, never the sole boundary of an input or control (needs ≥ 3:1 — use `--fg-subtle`/`--fg-muted` or a sufficiently opaque composite). Verify contrast against the actual composited background, not the raw token, and re-check status/selected markers when a state overrides a fill.
+| Pair | Dark | Light | Threshold |
+|---|---|---|---|
+| `--focus` on `--bg` | 8.1 | 5.5 | UI 3:1 |
+| `--focus` on `--bg-subtle` | 7.8 | 5.1 | UI 3:1 |
+| `--focus` on `--surface` | 7.5 | 6.1 | UI 3:1 |
+| `--focus` on `--surface-raised` | 6.6 | 6.1 | UI 3:1 |
+| `--focus-inverse` on `--inverse-bg` | 5.5 | 8.1 | UI 3:1 |
+| `--line-control` on `--bg` | 4.8 | 6.0 | UI 3:1 |
+| `--line-control` on `--bg-subtle` | 4.6 | 5.6 | UI 3:1 |
+| `--line-control` on `--surface` | 4.4 | 6.6 | UI 3:1 |
+| `--line-control` on `--surface-raised` | 3.9 | 6.6 | UI 3:1 |
+
+**Surface and composite rules:** small text uses `--fg-muted` on `--bg-subtle`, `--surface` and `--surface-raised`; `--fg-subtle` is verified on `--bg` (4.8 dark / 6.0 light) but drops to **4.41:1 on `--surface` in dark mode**. Translucent `--line` / `--line-strong` borders composite to only **1.30–1.38** (line) and **1.81–2.23** (line-strong) — hairlines/dividers, never control boundaries. **`--line-control`** is opaque and clears 3:1 on every surface (minimum 3.87 on dark `--surface-raised`). **`--focus-inverse`** clears 3:1 on `--inverse-bg` (5.55 dark / 8.07 light) where `--focus` fails in dark mode (2.22). Disabled Signal actions use `--surface` + `--line-control` + `--fg-muted` (6.9/9.6) at full opacity. Changing a root or formula requires re-running `npm run check`.
 
 ## Dark-only products
 

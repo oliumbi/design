@@ -46,6 +46,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Say it in fewer, exact words; one concept, one word. | Use hype, filler, jokes, exclamation marks or synonyms for the same concept. |
 | Name important things fully and carefully: **Documentation**, never "Docs"; navigation, not "nav"; button, not "btn". | Casually abbreviate meaningful words — shortcuts make a system feel careless. |
 | Let the wordmark mix two voices — it represents the system's typography. | Use the same family twice in a wordmark, or uppercase `.oliumbi`. |
+| Run UI chrome in one language (English for design.oliumbi and fhnw) with `<html lang="en">`, and tag content regions in their own language (`lang="de"`); keep module/exam content in its language, technical terms and code exact. | Mix two chrome languages, half-translate labels, or translate exam content into the chrome language. |
 
 ## Shape, geometry & marks
 
@@ -63,6 +64,8 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Do | Don't |
 |---|---|
 | Make feedback instant and precise: 90–140ms states, crisp `--ease-out` reveals. | Use bounce, spring, parallax, scale-on-hover or long intros. |
+| Keep content visible at frame 0 and replay specimens only on an explicit Replay click; keep timeline/state ticks transform/background only. | Hide hero or body content behind load animations or raw delays, autoplay on hover/scroll, fake a hover-only button, or animate tick width/height. |
+| Use `--line-control` for control boundaries and `--focus-inverse` for focus inside inverse blocks. | Use translucent lines as control borders or put `--focus` on paper/ink inverse surfaces. |
 | Use the signature vocabulary — **Rule draw**, **Block reveal**, **Step-in**, **Wipe reveal** — with restraint; add a named, documented move when it clarifies a state change. | Animate everything that appears, stack moves on one element, or animate gradients and noise. |
 | Use inversion for hover and emphasis; it is the only depth effect. | Add elevation to fake depth. |
 | Keep changing states in place: reserve space for errors, validation, readouts, counters and status labels before they appear. | Let error messages, invalid input or a slider preview push content around — layout shift breaks calm. |
@@ -97,7 +100,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Make utility controls obvious and calm: copy code is always visible, 44px, Lucide icon with a spoken label and fixed footprint. | Hide essential controls behind hover or opacity 0, or let their labels shift the layout. |
 | Treat lifecycle labels as quiet metadata; reserve status colors for real outcomes and errors. | Dress every progress state as a colored pill. |
 | Print on paper mode, with dedicated A4 artifacts where exam rules demand black/white and a mandated font — scoped to the sheet. | Print light-on-dark tokens, duplicate print hex in chrome, or let overflow warnings push pages around. |
-| Localize chrome fully and write copy that reads naturally in the product language; keep source terms exact. | Leak developer hints ("Läuft der Dev-Server?") or half-translate interface labels. |
+| Run chrome as one language (English for design.oliumbi and fhnw) and write copy that reads naturally in that language; keep content in its exam language and source terms exact. | Leak developer hints ("Läuft der Dev-Server?") or half-translate interface labels or translate content away from its exam language. |
 
 ## Tools & workspaces
 
@@ -109,6 +112,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Make inspection overlays (grid outlines, guides) toggleable so the clean artifact is one click away. | Bake guides permanently into previews with no way to hide them. |
 | Reserve error space invisibly; show only real errors, never a permanent "No errors" box. | Display empty validation callouts or success chrome that stays visible when everything is fine. |
 | Explain notation tokens where they are used — full words plus a visual map (for example `!tl` top-left, `!tr` top-right, `!bl` bottom-left, `!br` bottom-right). | Assume three-letter corner tokens explain themselves. |
+| Make every cell state truthful: free adds, single removes, covered-by-another-shape announces without editing; 4 × 4 cells are ≥44px targets, Copy is blocked on parse errors, notation survives reload/share. | Label covered cells as pressed toggles, shrink hit targets below 44px, copy partial SVG, or lose the mark on reload. |
 
 ## Fit the product
 
@@ -118,7 +122,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Give task screens compact headers so the task sits in the first viewport; reserve display type for reading and cover moments. | Put a showpiece masthead above a quiz, picker or working tool. |
 | Order navigation by the workflow and give sections unequal priority (summaries primary, practice contextual, reference quiet). | Give every content layer equal weight in one flat sidebar. |
 | Commit a focused personal product to **always dark** deliberately: fixed dark tokens, no switch, no light branches. | Ship a fake theme switch or half-maintained light mode nobody uses. |
-| Run product chrome in one language (for example English) while content keeps its source language; keep layer names consistent across chrome, notes and URLs. | Half-translate chrome labels or translate source content away from its exam language. |
+| Run product chrome in one language — English for design.oliumbi and fhnw — with `<html lang="en">`; keep module/exam content in its language (German by default, even when source material is English) and tag content regions with `lang`. | Half-translate chrome labels, mix two chrome languages, or translate source content away from its exam language. |
 | Build task screens on the base layer: space, weight and hairlines carry structure; raised surfaces only for true overlays or standalone cards. | Wrap rows, options, feedback or code in tinted cards and nested boxes. |
 | Span task workspaces across available width and fill the desktop viewport; dock step actions in a stable action slot whose button never jumps or scrolls away, with content scrolling above. | Leave half the desktop empty, jump the primary button on state change, or let it disappear while reading feedback. |
 | Let the module index use width and rhythm (full-width rows, large titles, mono counts, inversion hover) and give the module hub one static atmosphere cover. | Compress modules into cramped equal tile cards or put atmosphere behind every screen. |
@@ -136,6 +140,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Use real states: hover, active, focus-visible, disabled, pending, error, success. | Fake interactivity with static pictures of controls. |
 | Let empty space and small details do the work (a mono index, a hairline, a square). | Over-decorate with badges, dividers and chrome. |
 | Check both modes (or the deliberate dark-only mode), reduced motion, keyboard, 320px width. | Ship only the desktop dark-mode happy path; fake a light mode for a dark-only product. |
+| Respect performance budgets — LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 at p75 — keep fonts self-hosted/swap and blur/grain static and bounded. | Delay LCP with entrance animations, preload every face, or blur/animate huge scenery fields. |
 
 ## System & process
 

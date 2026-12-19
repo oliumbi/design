@@ -1,5 +1,5 @@
 {
-  "$description": "design.oliumbi — root tokens. Three color roots plus the few non-color scales. Everything else is derived in tokens/tokens.css: semantic colors via OKLCH relative color (lightness / chroma / hue math), mode roles by re-pointing the same names. Do not add fixed colors here.",
+  "$description": "design.oliumbi — internal token manifest (NOT a DTCG token file). Three color roots plus the non-color scales. tokens/tokens.css is the normative runtime source; this manifest mirrors roots, scales and a few derived color roles for review, and scripts/check.mjs asserts they stay in sync. Do not add fixed intermediate colors here.",
   "color": {
     "$type": "color",
     "ink": {
@@ -13,6 +13,24 @@
     "signal": {
       "$value": "#f75800",
       "$description": "Accent root. Every other hue — status colors included — is derived from it by OKLCH hue rotation and lightness/chroma scaling."
+    }
+  },
+  "derived": {
+    "$description": "Derived semantic color roles verified in the contrast matrix. Normative definitions are the formulas in tokens/tokens.css; the sync check compares these entries against the dark, light and print blocks.",
+    "line-control": {
+      "$value": "var(--fg-subtle)",
+      "$description": "Interactive control boundary — opaque on purpose; ≥ 3:1 on --bg, --bg-subtle, --surface and --surface-raised in both modes."
+    },
+    "focus": {
+      "$value": "var(--accent-text)",
+      "$description": "Focus outline on regular surfaces."
+    },
+    "focus-inverse": {
+      "$value": {
+        "dark": "oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5))",
+        "light": "oklch(from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3))"
+      },
+      "$description": "Focus outline inside inverse blocks: dark mode uses the light-mode accent-text formula and light mode uses the dark-mode accent-text formula, so the ring keeps ≥ 3:1 on --inverse-bg. Print follows light."
     }
   },
   "typography": {
@@ -45,9 +63,12 @@
     },
     "tracking": {
       "$type": "dimension",
-      "display": { "$value": "-0.04em" },
-      "tight": { "$value": "-0.015em" },
+      "display": { "$value": "-0.04em", "$description": "Poster display" },
+      "heading": { "$value": "-0.03em", "$description": "Large headings" },
+      "title": { "$value": "-0.02em", "$description": "Section and sub headings" },
+      "tight": { "$value": "-0.015em", "$description": "Compact headings and UI labels" },
       "normal": { "$value": "0em" },
+      "meta": { "$value": "0.04em", "$description": "Mono metadata that is not uppercase labels" },
       "label": { "$value": "0.08em", "$description": "Uppercase mono labels" }
     },
     "weight": {
@@ -78,17 +99,20 @@
   },
   "layout": {
     "max": { "$type": "dimension", "$value": "90rem", "$description": "1440px page frame" },
-    "prose": { "$type": "dimension", "$value": "42rem", "$description": "~68ch reading column" },
-    "measure": { "$type": "dimension", "$value": "68ch" },
+    "prose": { "$type": "dimension", "$value": "31rem", "$description": "496px reading column at 16px ≈ 69 average English characters in Geist" },
+    "measure": { "$type": "dimension", "$value": "31rem", "$description": "Body reading measure in rem, not ch — ch is digit width, not average character width" },
     "gridColumns": { "$type": "number", "$value": 12 },
     "gridGutter": { "$type": "dimension", "$value": "clamp(1rem, 1.8vw, 1.5rem)" },
     "gridMargin": { "$type": "dimension", "$value": "clamp(1.25rem, 4vw, 4rem)" },
     "controlHeight": { "$type": "dimension", "$value": "2.75rem", "$description": "44px minimum target for interactive controls" },
     "breakpoints": {
-      "$description": "Media-query thresholds. CSS custom properties cannot be used inside @media, so these are documented here and in docs/foundations/grid-and-space.md.",
-      "sm": { "$value": "40rem", "$description": "640px" },
-      "md": { "$value": "60rem", "$description": "960px" },
-      "lg": { "$value": "80rem", "$description": "1280px" }
+      "$description": "Media-query thresholds. CSS custom properties cannot be used inside @media, so these are documented here, in docs/foundations/grid-and-space.md and enforced by scripts/check.mjs (literal set + 0.001rem max-width companions).",
+      "xs": { "$value": "26rem", "$description": "416px — compact top bar adjustments" },
+      "topbarCompact": { "$value": "22rem", "$description": "352px — below this the top bar stacks as three compact rows" },
+      "sm": { "$value": "40rem", "$description": "640px — two-column grids" },
+      "topbar": { "$value": "56rem", "$description": "896px — top bar fits one row without clipping" },
+      "md": { "$value": "60rem", "$description": "960px — full grid; desktop mark designer" },
+      "lg": { "$value": "75rem", "$description": "1200px — sidebar and documentation navigation" }
     }
   },
   "shape": {
@@ -113,7 +137,7 @@
       "fast": { "$value": "140ms", "$description": "Hover, border and color changes" },
       "base": { "$value": "220ms", "$description": "Rule draw, small state transitions" },
       "slow": { "$value": "320ms", "$description": "Small block reveals, overlays" },
-      "deliberate": { "$value": "480ms", "$description": "Large block reveals, hero moments — used sparingly" }
+      "deliberate": { "$value": "480ms", "$description": "Large block reveals — used sparingly" }
     },
     "easing": {
       "$type": "cubicBezier",
@@ -137,10 +161,14 @@
   "z": {
     "$type": "number",
     "base": { "$value": 0 },
+    "content": { "$value": 1, "$description": "Local content above decorative layers inside a component" },
+    "subnav": { "$value": 50, "$description": "Sticky sub-navigation under the top bar" },
+    "grid": { "$value": 90, "$description": "Grid inspection overlay, below the top bar" },
     "sticky": { "$value": 100 },
     "overlay": { "$value": 200 },
     "modal": { "$value": 300 },
     "toast": { "$value": 400 },
-    "tooltip": { "$value": 500 }
+    "tooltip": { "$value": 500 },
+    "skipLink": { "$value": 600, "$description": "Skip link above every layer" }
   }
 }

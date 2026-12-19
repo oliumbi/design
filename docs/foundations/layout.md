@@ -19,13 +19,22 @@ The reference site itself is the canonical example:
 
 | Region | Rule |
 |---|---|
-| **Top bar** | Fixed, 64px (`--topbar-h` = `--space-8`), hairline bottom. Brand lockup left, primary view switch next to it, tools (grid/theme) right. On narrow screens it becomes two rows: brand + tools (icon-only grid on showcase, theme), and a full-width view switch beneath. |
+| **Top bar** | Fixed, 64px (`--topbar-h` = `--space-8`) at one row, hairline bottom. Brand lockup left, primary view switch next to it, tools (grid/theme) right. One row starts at **56rem** (896px) where everything fits; below that two rows (brand + tools; full-width view switch); below **22rem** (352px) three compact rows (brand + grid, view switch, full-width theme switch) so 320px never overlaps and every control stays ≥ 44px. `--topbar-h` always matches the actual height (64px / 7rem / 10.5rem). |
 | **Sidebar** | Sticky under the top bar, 12rem wide, only at ≥ 75rem. Mono index list (numbered sections or documents), active item gets `--accent-text` + `--fg`. Collapses into in-content navigation (like the documentation mobile navigation) on smaller screens. |
 | **Hero** | Meta row (mono kickers) → display statement (8 cols) + aside (4 cols: Signal square, lede, footnote) → facts strip (4 columns, hairline top). Minimum height `100svh − topbar`; one display per page. |
 | **Section opener** | Hairline (Rule draw) → kicker row: Signal square + `NN / NAME` + doc link(s) → title (`clamp(--text-2xl … --text-4xl)`, max 16ch, balanced) + intro (4 cols, `--fg-muted`). Margin below: `--space-8`. |
 | **Content bands** | Full-width 12-col rows; common splits 8/4, 7/5, 5/7, 4/4/4, 6 with air. Lattice grids (1px hairline gaps) for specimens; standalone cards/panels with `--radius-md` for single objects. |
 | **Inverse interlude** | One full-width inverse block (`--inverse-bg`/`--inverse-fg`, `--radius-md`) for a single editorial statement. Serif italic, large, with mono attribution. One per page at most. |
 | **Footer** | Hairline top, large wordmark + serif line, mono meta row. Ends the page with the same calm as the hero opens it. |
+
+## Language & tagging
+
+Chrome and content are separate languages, and every product follows the same rule ([Voice](voice.md)):
+
+- **Chrome is English as a whole** in `design.oliumbi` and `fhnw.oliumbi`: navigation, buttons, labels, statuses, help, errors, accessible names.
+- **Content follows the module or exam language** — German by default for `fhnw`, even for a module whose source material is English (for example SWA). Never translate summaries, quiz questions/options/explanations/answers or cheatsheet content into the chrome language.
+- **Tag the languages:** `<html lang="en">` for the chrome; `lang` on content regions in another language (`<main lang="de">`, `<article lang="de">` or each content layer), and on passages that quote another language. Technical terms, identifiers, formulas and code stay exact in their original form.
+- Do not mix two chrome languages. Labels and layer names stay consistent across chrome, content navigation, search kinds and URLs.
 
 ## Layout patterns
 
@@ -39,7 +48,7 @@ The reference site itself is the canonical example:
 - **Task shell (compact header + workspace):** when the user is doing rather than reading, lead with a compact title/meta block and put the working surface in the first viewport. Build task screens **base-layer first** (space, type weight, hairlines); raised surfaces stay for true overlays or standalone cards. Dedicated tools pair a persistent context rail (progress, navigator, stages) with one primary panel; navigation is ordered by workflow priority, not a flat list of every link. A step-based workspace spans available width and fills the desktop viewport: its **stable action dock** reserves height and button footprint at the bottom while content scrolls above (short windows scroll content internally; mobile uses page scroll + sticky dock). Do not wrap tools in documentation mastheads, hero copy or equal-weight card sidebars. Always-dark personal products are valid: fix the dark tokens and omit theme chrome instead of shipping an unused switch.
 - **Study flow (module index → module hub → summary → quiz → cheatsheet):** the home picker is a typographic **module index** — full-width hairline rows with code, large title, mono counts and arrow, full-row inversion on hover, no hero/search. The module hub opens with one static **atmosphere cover** (ink chip + display module title in paper, no controls on the field) then lists `Summaries → Quizzes → Cheatsheet`; a summary page uses a sticky contextual contents rail and closed `On this page` disclosure on mobile; the quiz is a dedicated full-width workspace with question navigator, shuffled choices, review, stable action dock and focus movement; the cheatsheet is an efficiency-first A4 artifact (page counter, dense sheet typography, monochrome, overflow guard covering extra columns) with token-built screen chrome around it. Only intended artifacts print. Example: `fhnw.oliumbi`.
 - **Atmosphere cover:** a page or document index may open with one atmosphere panel (cover moment) holding a short display line and ink chips; the index follows on calm surfaces. Module hub covers carry the module code/term chip and module title; controls never sit on the field. One cover field per view.
-- **Reading column:** body text never exceeds `--layout-measure` (68ch) even inside a wider layout. Documentation pages: breadcrumb masthead + chapter numeral → numbered in-page TOC → H1 with lead paragraph → numbered H2 chapters (hairline top, mono index) → ruled H3 subsections → tables/code/lists constrained to the measure or full content width with horizontal scroll. Wrap every table in a scroll container emitted by the renderer, keep math inside the column, and give copyable code blocks an always-visible 44px copy control. Generous whitespace separates each level; the document ends with an inverse-block timeline, not repeated prev/next boxes.
+- **Reading column:** body text never exceeds `--layout-measure` / `--layout-prose` — **31rem** at 16px Geist ≈ 69 average English characters (target 60–72, Butterick's 45–90). Measure is defined in `rem`, never `ch`: `ch` is the digit width, not average character width (`68ch` rendered ≈ 721px ≈ 100 characters). Documentation pages: working breadcrumb + chapter masthead → numbered in-page TOC → H1 with lead paragraph → numbered H2 chapters (hairline top, mono index) → ruled H3 subsections → tables/code/lists constrained to the measure or full content width with horizontal scroll. Wrap every table in a keyboard-focusable scroll region (`tabindex="0"`, `role="region"`, accessible name, focus outline), keep math inside the column, and give copyable code blocks an always-visible 44px copy/check control with reserved pre padding and print omission. The skip link focuses `main` on the current view without changing the route; routes reset the title, docs announce loading in a small status region and focus the H1, and load errors say what happened plus a retry. Generous whitespace separates each level; the document ends with an inverse-block timeline, not repeated prev/next boxes.
 - **Data table:** hairline header bottom (`--line-strong`), hairline rows, mono numerals right-aligned, no zebra stripes, no vertical borders. Reflows into stacked rows on small screens rather than hiding columns.
 
 ## Density: editorial vs. product
@@ -64,7 +73,7 @@ The same system carries beyond the browser. These are the starting rules; full t
 
 **Documents & reports**
 - Cover: tile mark + wordmark + title in display sans or editorial serif + mono date/version. One Signal square.
-- Contents page as a numbered hairline list (index labels in mono). Headings follow the type scale; body text in the reading voice (Geist 16px or, for long-form editorial documents, Newsreader 420 at `--leading-relaxed`), measure ≤ 68ch.
+- Contents page as a numbered hairline list (index labels in mono). Headings follow the type scale; body text in the reading voice (Geist 16px or, for long-form editorial documents, Newsreader 420 at `--leading-relaxed`), measure `--layout-measure` / `--layout-prose` (31rem, ≈ 69 average characters — never `ch`).
 - Tables, figures, code and callouts follow the same rules as on screen. Margins generous; no decorative header/footer bars.
 - Every document ends with a mono metadata row (version, date, owner).
 
@@ -86,12 +95,15 @@ The same system carries beyond the browser. These are the starting rules; full t
 - Actions that jump or scroll away between states; per-pane scrollbar overrides so a sidebar or pane disagrees with the page.
 - Documentation mastheads, heroes or flat equal-weight sidebars wrapped around a task flow; fake theme switches on a deliberately dark-only product.
 - Screen spacing, cards or design-token rituals applied to an efficiency-first print artifact.
+- Hiding hero or primary content behind load-triggered reveals or delays; mixing chrome languages or translating exam content into the chrome language; measuring body text in `ch`.
 
 ## Checklist
 
 - [ ] One sentence describes the composition; one primary action/idea
 - [ ] At most one bold device (atmosphere, inverse block, oversized display, large Signal block)
-- [ ] Everything aligned to the 12-column grid; text left-aligned; measure ≤ 68ch
+- [ ] Everything aligned to the 12-column grid; text left-aligned; measure `--layout-measure` / 31rem ≈ 69 average chars (never `ch`); labels ≤ 3 words
+- [ ] Chrome is one language (English) with `<html lang="en">`; content regions in another language carry `lang` and are not translated into chrome language
+- [ ] Content visible at frame 0 and within performance budgets ([performance.md](performance.md)); no load animation delaying LCP
 - [ ] Whitespace used before borders or boxes; density matches editorial or product context
 - [ ] Presentation frames (decks/documentation/print) keep identical margins, grid, and type scale across pages
 - [ ] Icons are Lucide only; navigation patterns are real and tested (breadcrumbs link, timelines slide, active states obvious)

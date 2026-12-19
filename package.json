@@ -1,0 +1,16 @@
+{
+  "name": "design.oliumbi",
+  "private": true,
+  "version": "0.11.0",
+  "type": "module",
+  "description": "design.oliumbi — design language, tokens, documentation and zero-build reference site with a zero-dependency check layer.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs && node --test tests/unit && node scripts/e2e.mjs",
+    "check:static": "node scripts/check.mjs",
+    "test": "node --test tests/unit",
+    "test:e2e": "node scripts/e2e.mjs"
+  }
+}

@@ -55,8 +55,11 @@
   --leading-relaxed: 1.65;
 
   --tracking-display: -0.04em;
+  --tracking-heading: -0.03em;
+  --tracking-title: -0.02em;
   --tracking-tight: -0.015em;
   --tracking-normal: 0em;
+  --tracking-meta: 0.04em;
   --tracking-label: 0.08em;
 
   --weight-regular: 400;
@@ -86,14 +89,20 @@
 /* ---------- Layout · grid ------------------------------------------------- */
 :root {
   --layout-max: 90rem;
-  --layout-prose: 42rem;
-  --layout-measure: 68ch;
+  /* Reading measure is defined in rem on purpose: `ch` is the width of the
+     digit "0" in Geist, not the average character width, so 68ch rendered
+     ~721px (~100 average characters). 31rem = 496px at 16px Geist ≈ 69
+     average English characters (target 60–72; Butterick's 45–90). */
+  --layout-prose: 31rem;
+  --layout-measure: 31rem;
   --grid-columns: 12;
   --grid-gutter: clamp(1rem, 1.8vw, 1.5rem);
   --grid-margin: clamp(1.25rem, 4vw, 4rem);
   --control-height: 2.75rem;
-  /* breakpoints (media queries cannot read variables):
-     sm 40rem / 640px · md 60rem / 960px · lg 80rem / 1280px */
+  /* breakpoints (media queries cannot read variables; mirrored in tokens/base.json
+     and docs/foundations/grid-and-space.md):
+     xs 26rem / 416px · sm 40rem / 640px · topbar 56rem / 896px ·
+     md 60rem / 960px · lg 75rem / 1200px */
 }
 
 /* ---------- Shape --------------------------------------------------------- */
@@ -127,11 +136,15 @@
 /* ---------- Layers -------------------------------------------------------- */
 :root {
   --z-base: 0;
+  --z-content: 1;      /* local content above decorative layers inside a component */
+  --z-subnav: 50;      /* sticky sub-navigation under the top bar */
+  --z-grid: 90;        /* grid inspection overlay, below the top bar */
   --z-sticky: 100;
   --z-overlay: 200;
   --z-modal: 300;
   --z-toast: 400;
   --z-tooltip: 500;
+  --z-skip-link: 600;  /* skip link above every layer */
 }
 
 /* ---------- Atmosphere · one field, built from Signal only -----------------
@@ -152,8 +165,9 @@
 /* ---------- Semantic color · shared roles --------------------------------- */
 :root {
   --accent: var(--signal);
-  --accent-fg: var(--ink);          /* ink on signal — never white */
-  --focus: var(--accent-text);      /* mode-tuned accent text doubles as focus */
+  --accent-fg: var(--ink);           /* ink on signal — never white */
+  --focus: var(--accent-text);       /* mode-tuned accent text doubles as focus */
+  --line-control: var(--fg-subtle);  /* interactive boundary — opaque, >= 3:1 on every surface */
 }
 
 /* ---------- Semantic color · dark (default) -------------------------------
@@ -180,6 +194,7 @@
   --accent-hover: oklch(from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3));
   --accent-text: var(--accent-hover);
   --accent-subtle: oklch(from var(--signal) calc(l - 0.446) calc(c * 0.29) calc(h - 4));
+  --focus-inverse: oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5));
 
   --success: oklch(from var(--signal) calc(l + 0.115) calc(c * 0.625) calc(h + 114));
   --success-subtle: oklch(from var(--signal) calc(l - 0.427) calc(c * 0.21) calc(h + 115));
@@ -214,6 +229,7 @@
   --accent-hover: oklch(from var(--signal) calc(l - 0.052) calc(c * 0.94) calc(h - 1));
   --accent-text: oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5));
   --accent-subtle: oklch(from var(--signal) calc(l + 0.298) calc(c * 0.087) calc(h + 8));
+  --focus-inverse: oklch(from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3));
 
   --success: oklch(from var(--signal) calc(l - 0.166) calc(c * 0.55) calc(h + 115));
   --success-subtle: oklch(from var(--signal) calc(l + 0.283) calc(c * 0.13) calc(h + 114));
@@ -252,6 +268,7 @@
     --accent-hover: oklch(from var(--signal) calc(l - 0.052) calc(c * 0.94) calc(h - 1));
     --accent-text: oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5));
     --accent-subtle: oklch(from var(--signal) calc(l + 0.298) calc(c * 0.087) calc(h + 8));
+    --focus-inverse: oklch(from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3));
 
     --success: oklch(from var(--signal) calc(l - 0.166) calc(c * 0.55) calc(h + 115));
     --success-subtle: oklch(from var(--signal) calc(l + 0.283) calc(c * 0.13) calc(h + 114));

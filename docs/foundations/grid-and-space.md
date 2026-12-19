@@ -16,18 +16,21 @@ Space is not leftover. It is the first material, and the way the system gets to 
 | Gutter | `--grid-gutter` | `clamp(1rem, 1.8vw, 1.5rem)` (16–24px) |
 | Outer margin | `--grid-margin` | `clamp(1.25rem, 4vw, 4rem)` (20–64px) |
 | Page frame | `--layout-max` | `90rem` (1440px) |
-| Reading column | `--layout-prose` | `42rem` |
-| Measure | `--layout-measure` | `68ch` |
+| Reading column | `--layout-prose` | `31rem` (496px ≈ 69 average English chars at 16px Geist) |
+| Measure | `--layout-measure` | `31rem` — defined in `rem`, not `ch` (`ch` is Geist's digit width, not average character width; `68ch` rendered ≈ 721px ≈ 100 characters) |
 
-Reference breakpoints (also in `base.json` → `layout.breakpoints`; media queries cannot read CSS variables, so restate them in your stack):
+Reference breakpoints (mirrored in `base.json` → `layout.breakpoints` and enforced by `npm run check`; media queries cannot read CSS variables, so restate them in your stack):
 
 | Name | Min width | Columns | Typical behavior |
 |---|---|---|---|
-| `sm` | 40rem / 640px | 6 (use as 12 halves) | Stack spans; single column for prose |
-| `md` | 60rem / 960px | 12 | Full grid; sidebars may appear |
-| `lg` | 80rem / 1280px | 12 | Full page frame with generous margins |
+| `xs` | 26rem / 416px | 12 | Compact mark, control padding and tight label tracking tweaks |
+| `topbarCompact` | 22rem / 352px | 12 | Below this: top bar stacks into three compact rows (brand + grid, view switch, theme) so 320px never overlaps |
+| `sm` | 40rem / 640px | 6 (use as 12 halves) | Stack spans; single column for prose; Mark designer actions stack full-width below `sm` |
+| `topbar` | 56rem / 896px | 12 | At and above this the top bar returns to one row (verified where all controls fit); below it two rows |
+| `md` | 60rem / 960px | 12 | Full grid; desktop Mark designer workspace |
+| `lg` | 75rem / 1200px | 12 | Sticky sidebar and Documentation navigation appear |
 
-Below 640px everything collapses to **one column** unless it is numeric or iconographic. Never shrink a 12-column layout into unreadable slivers.
+Below 640px everything collapses to **one column** unless it is numeric or iconographic. Never shrink a 12-column layout into unreadable slivers. The reference site's `--topbar-h` matches the actual rendered top bar at each step: 64px one row, 7rem two rows, 10.5rem three compact rows.
 
 ## Choosing spans
 
@@ -45,7 +48,7 @@ Spans are decisions, not defaults. Common compositions:
 Rules:
 - **Whitespace is intentional.** An empty column is not wasted — it is the pause between blocks. Never stretch a 5-column paragraph to 12 to "fill" the row.
 - **Alignment is absolute.** Elements share edges. Hairlines and text blocks start on the same grid line. Asymmetry is welcome as long as the edges agree.
-- **Text measure beats span.** A paragraph inside a 7-column block still stops at `68ch` / `--layout-prose`.
+- **Text measure beats span.** A paragraph inside a 7-column block still stops at `--layout-measure` / `--layout-prose` (31rem ≈ 69 average English characters at 16px Geist; target 60–72, never `ch`).
 - **Vertical order is linear.** One idea per row, one job per section, top to bottom.
 - **Left-align** headings and prose. Numeric columns may right-align.
 
@@ -81,11 +84,12 @@ Rules:
   - No large radii, no fully rounded surfaces.
 - **Strokes:** `--stroke-hairline` (1px) for quiet separation and borders; `--stroke-strong` (2px) for emphasis rules, active indicators, focus, status callouts; `--stroke-heavy` (4px) for rare editorial/poster rules or geometric marks.
 - **Elevation:** none. There are no shadows in `design.oliumbi`.
-- **Layering** is expressed by value steps plus a scrim:
+- **Layering** is expressed by value steps plus a scrim, and interactive boundaries use the opaque `--line-control` token (≥ 3:1 on every surface) while `--line` / `--line-strong` stay dividers and emphasis rules:
   - `--bg` → `--bg-subtle` → `--surface` → `--surface-raised`
   - Overlays: `--surface-raised`, `1px solid var(--line-strong)`, `--radius-md`, over `--scrim`. Modal enters with Block reveal.
 - **Inversion blocks:** `--inverse-bg` / `--inverse-fg` create high-contrast rectangular blocks (paper-on-ink in dark mode, ink-on-paper in light mode). Tiles and marks behave like inverse blocks too ([Identity](identity.md)).
 - **Atmosphere layer:** the Signal-built atmosphere field may sit behind a threshold/cover moment as scenery ([Atmosphere](atmosphere.md)). It is a background layer built from tokens, not a structural shape, and never changes the rules above.
+- **Layers (z-index):** use the token scale only — `--z-base`, `--z-content`, `--z-subnav`, `--z-grid`, `--z-sticky`, `--z-overlay`, `--z-modal`, `--z-toast`, `--z-tooltip`, `--z-skip-link`. Never write a raw z-index in UI code; the checks enforce `var(--z-*)` on the reference site.
 
 ## When the grid may become visible
 

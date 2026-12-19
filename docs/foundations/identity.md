@@ -3,7 +3,7 @@
 One tile, one fixed Signal square, one shared 4 × 4 grid and a tiny three-letter notation. A mark is **written, not drawn**: commands compose connected geometric shapes, so every project gets a distinct abstract logo while the family stays unmistakable. Build them live in the **Mark designer** tab (`#/designer`).
 
 - Marks: [`identity/marks/`](../../identity/marks/) · notation examples: [`identity/kit/`](../../identity/kit/) · index: [`identity/README.md`](../../identity/README.md)
-- Mark designer: reference site → **Mark designer** tab (`#/designer`)
+- Mark designer: reference site → **Mark designer** tab (`#/designer`) — notation deep-links as `#/designer?notation=…`
 
 ## The tile & grid
 
@@ -26,7 +26,7 @@ Standalone SVGs in `identity/` are the **light-canvas variant** (ink tile, paper
 
 ## Notation — three commands, three letters each
 
-A mark is a few lines of plain text. One command per line (or separated by `;`), `#` for comments. Shapes are filled paper and merged into one path, so neighbouring commands connect seamlessly when they share edges.
+A mark is a few lines of plain text. One command per line (or separated by `;`), `#` starts a comment (whole-line or trailing, to the end of the line). Shapes are filled paper and merged into one path, so neighbouring commands connect seamlessly when they share edges.
 
 | Command | Meaning | Example |
 |---|---|---|
@@ -95,13 +95,14 @@ All three use only `--ink` and `--paper` for the glyph; the only color in any ma
 
 The reference site gives the editor its own tab — **Mark designer** (`#/designer`) — beside Showcase and Documentation. On desktop it is a full-viewport, single-purpose workspace below the top bar built as **one connected surface**: a compact header, then one shell with a workspace bar (status, toggleable **Grid** overlay for the cell outlines, Family presets as a segmented switch), a 7/5 body (large preview stage + borderless first-class notation editor), and a flat reference strip (commands plus a 2 × 2 corner key explaining `!tl` top-left, `!tr` top-right, `!bl` bottom-left, `!br` bottom-right):
 
-- Type notation directly in the editor field; valid commands redraw immediately, invalid lines are reported inline with their line number.
+- Type notation directly in the editor field; whole-line and trailing `#` comments are allowed. Valid commands redraw immediately, invalid lines are reported inline with their line number.
 - The parser feedback area always reserves its height but stays **invisible while valid** — no "No errors." text, border or background until an actual error appears, so showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
-- **Click cells** on the 4 × 4 grid to toggle single squares (`sqr x,y`); occupied cells show a dashed accent outline. The Signal region (`x3–4, y3–4`) is fixed and disabled.
-- **Family presets in the workspace bar** load the design / apps / fhnw marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square, Lucide copy → check).
+- **The 4 × 4 overlay has 16 buttons:** 12 free-cell buttons covering quarter-tile hit targets (≥ 44px at the 13rem minimum preview; the 4.5-unit cell outline is drawn inside by `::before`) plus 4 disabled Signal-region buttons (`x3–4, y3–4`, labelled fixed Signal square). A free cell reads “Add sqr x,y” (`aria-pressed="false"`); a single-square cell reads “Remove sqr x,y” (`aria-pressed="true"`) and removes it; a cell covered by a stretched/`tri`/`arc` shape has **no** `aria-pressed`, reads “Cell x, y is covered by another shape” and announces that state on click without editing. Single squares draw a dashed Signal outline, covered cells a dotted one.
+- **Family presets in the workspace bar** load the design / apps / fhnw marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square, Lucide copy → check). Copy SVG is **disabled while parse errors exist** and never copies partial SVG; clipboard failure is detected and announced. The standalone SVG uses the single root constants in `site/js/design-tokens.js`.
+- **Persistence & deep links:** notation is saved in `localStorage` and reflected in the address as `#/designer?notation=…` (`history.replaceState`, malformed encoding handled safely). Plain `#/designer` restores stored notation or the default; a shared link reopens the same mark.
 - Shapes can tuck under the Signal square; the square is always drawn last on top.
 - The showcase Identity section keeps the family, the construction grid and a link to the Mark designer.
-- On desktop the whole workspace fits one viewport without scrolling at typical heights; short windows scroll the page instead of compressing controls, and mobile stacks bar → stage → inspector → reference strip. The **Grid** toggle hides cell and occupancy outlines for a clean preview while cells remain clickable (hover/focus reveals the target).
+- On desktop the whole workspace fits one viewport without scrolling at typical heights; short windows scroll the page instead of compressing controls, and mobile stacks bar → stage → inspector → reference strip, with editor actions stacking full-width so nothing clips at 320px. The **Grid** toggle hides cell and occupancy outlines for a clean preview while cells remain clickable (hover/focus reveals the target); focus inside the tile uses `--focus-inverse`.
 
 ## Adaptive inline mark (design.oliumbi)
 
@@ -157,7 +158,7 @@ The wordmark is always two parts in **two different voices** from the system's t
 
 ## Open
 
-- Whether the notation deserves a tiny shared parser/editor package used by web, print and generators.
+- Whether the notation deserves a tiny shared parser/editor package used by web, print and generators (the current pure parser in `site/js/notation.js` is importable in Node and covered by tests).
 - Whether the command set should grow beyond `sqr`, `tri`, `arc`.
 - Relationship between the 4 × 4 grid and Lucide icons ([icons.md](icons.md)).
 - Single-color / embossed / print variants; animated marks (none planned).

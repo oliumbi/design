@@ -64,7 +64,7 @@ Feedback on the v0.7 full-viewport designer:
 - **[layout.md](../foundations/layout.md):** the Tool workspace pattern now specifies one surface, hairline bands, workspace bar contents (status, overlay toggle, presets), first-class stage/inspector proportions, flat reference strip and toggleable guides.
 - **[interaction.md](../foundations/interaction.md):** stable states explicitly require reserved space to be invisible when empty; inspection overlays are toggles that reveal hover/focus targets without changing the artifact.
 - **[identity.md](../foundations/identity.md):** corner token table + updated mark designer description (surface, Grid toggle, invisible valid feedback, first-class input, presets in bar, corner key).
-- **[vocabulary.md](../docs/vocabulary.md):** adds **Corner token**, **Inspection overlay** and **Workspace surface**; updates **Mark designer**.
+- **[vocabulary.md](../vocabulary.md):** adds **Corner token**, **Inspection overlay** and **Workspace surface**; updates **Mark designer**.
 - **AGENTS.md:** rules, Definition of Done and Never-do list updated (no nested tool cards, no permanent "No errors" chrome, no unexplained corner tokens, toggleable overlays, first-class inputs).
 - **ADR 0007** amended.
 

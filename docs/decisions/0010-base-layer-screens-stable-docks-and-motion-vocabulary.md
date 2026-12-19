@@ -1,6 +1,8 @@
 # 0010 · Base-layer product screens, stable action docks, module atmosphere & motion playroom
 
-- **Status:** Accepted
+> **Amended by [0011](0011-review-fixes-tokens-language-and-verification.md).** Motion content is visible at frame 0 (no load reveals, Rule draw uses `--duration-base`, ticks are transform/background only, specimens replay on click); inverse blocks use `--focus-inverse`; control boundaries use `--line-control`; measure is `31rem` not `ch`; docs/Mark designer accessibility and checks are tightened.
+
+- **Status:** Amended by [0011](0011-review-fixes-tokens-language-and-verification.md)
 - **Date:** 2026-12-18
 - **Amends:** [0009 · Product components, dark-only products, study flow & efficient print artifacts](0009-product-components-dark-products-and-study-flow.md)
 - **Supersedes:** —

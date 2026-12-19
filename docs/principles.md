@@ -81,8 +81,8 @@ Geist is the interface voice. Geist Mono carries labels, metadata, index numbers
 
 **In practice**
 - Display statements are sans, weight 600, tight tracking, 2–3 lines maximum, one per page.
-- Labels are mono, uppercase, 11–12px, tracked out, ≤ 3 words.
-- Body is sans 16px, relaxed measure (≤ 68ch), left-aligned.
+- Everything visible at frame 0: labels are mono, uppercase, 11–12px, tracked out, ≤ 3 words; longer explanations are sentence-case captions.
+- Body is sans 16px, left-aligned, reading measure `--layout-measure` (31rem ≈ 69 average characters at 16px Geist; `rem`, never `ch`).
 - Serif is large and deliberate: weight 300 for display, 420 for reading, italic for emphasis. Always near a mono label.
 
 **Anti-pattern:** decorative typefaces, more than three families, tiny gray text as the main hierarchy, all-caps sentences, serif in buttons or inputs.

@@ -29,6 +29,12 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Base-layer screen** | A task or product screen built directly on `--bg` with space, type weight and hairline rules; raised/tinted surfaces stay reserved for true overlays, menus, dialogs and standalone cards. |
 | **Raised surface** | Overlay, menu, or dialog layer (`--surface-raised`) — solid fill + strong line + `--radius-md`, never a shadow. |
 | **Hairline** | 1px line (`--line`) for quiet separation. |
+| **Control boundary** | Opaque `--line-control` (alias of `--fg-subtle`, ≥ 3:1 on `--bg`, `--bg-subtle`, `--surface`, `--surface-raised` in both modes). Inputs, Default buttons, segmented controls, toggles, replay and copy controls use it; translucent `--line`/`--line-strong` are dividers only. |
+| **Inverse focus** | `--focus-inverse`: the focus-ring color inside inverse blocks — dark mode uses the light accent-text formula, light mode the dark accent-text formula, keeping ≥ 3:1 on `--inverse-bg`. Inverse containers set `--focus: var(--focus-inverse)`. |
+| **Reading measure** | `--layout-measure` / `--layout-prose` = 31rem (496px at 16px Geist ≈ 69 average English characters, target 60–72). Defined in `rem`, never `ch` (digit width ≠ average character width). |
+| **Chrome language** | The one language of the product frame — navigation, buttons, labels, statuses, help, errors, accessible names. English for `design.oliumbi` and `fhnw.oliumbi`; never mixed. |
+| **Content language** | The language of the material itself — module/exam language; German by default for `fhnw`, even when source material is English. Never translated into the chrome language. |
+| **Language tagging** | `<html lang="en">` for English chrome plus `lang` on content regions in another language (`<main lang="de">`, per summary/quiz/cheatsheet block, or a quoted passage). |
 | **Rule / Strong rule** | 2px line (`--line-strong` or solid ink) for emphasis, active indicators, status callouts. "Heavy rule" (4px) is rare and editorial. |
 | **Block** | A solid rectangular region — content block, inverse block, signal block — used to structure or punctuate a layout. Square corners. |
 | **Inverse block** | A rectangle using `--inverse-bg` / `--inverse-fg` to flip the mode's contrast (paper block on dark canvas, ink block on paper). |
@@ -44,9 +50,9 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Tile** | The 32 × 32 base of every mark, corner radius 4, behaving as an inverse block. Holds the 4 × 4 coordinate grid. |
 | **Coordinate grid** | 4 × 4 cells of 4.5 units with 2-unit gutters and a 4-unit margin (starts 4, 10.5, 17, 23.5); `x1…x4` left → right, `y1…y4` top → bottom. Single squares stay separate; stretched `sqr` ranges bridge gutters explicitly. |
 | **Signal square** | The fixed 11 × 11 Signal rectangle combining `x3–4, y3–4` at (17,17). Implied in every mark, drawn last on top; never moved, resized, recolored, or removed. |
-| **Notation** | The three-command, three-letter grammar (plus `#` comments) that writes a mark: `sqr` (cell or stretched rectangle), `tri !corner`, `arc !corner`. Marks are text first, rendered as one paper path. 91 free-area base shapes. |
+| **Notation** | The three-command, three-letter grammar (plus whole-line and trailing `#` comments) that writes a mark: `sqr` (cell or stretched rectangle), `tri !corner`, `arc !corner`. Marks are text first, rendered as one paper path. 91 free-area base shapes. |
 | **Stretched square** | `sqr x1-x2,y1-y2` — a square stretched across coordinates (2, 3 or 4 cells long, or any block), bridging the gutters between them. Replaces the old `half` and `block` range commands. |
-| **Mark designer** | The editor tab (`#/designer`) beside Showcase and Documentation: one connected surface with workspace bar (status, Grid overlay toggle, Family presets), 7/5 preview + first-class notation editor, and a flat reference strip. Reserved feedback is invisible while valid. |
+| **Mark designer** | The editor tab (`#/designer`) beside Showcase and Documentation: one connected surface with workspace bar (status, Grid overlay toggle, Family presets), 7/5 preview + first-class notation editor, and a flat reference strip. The overlay is 16 cells: 12 free buttons (add/remove/covered states, ≥ 44px targets) + 4 disabled Signal-region buttons. Reserved feedback is invisible while valid; Copy SVG is disabled on parse errors; notation persists in `localStorage` and `#/designer?notation=…`. |
 | **Workspace surface** | The single outer surface of a tool (one background, one border, hairline-separated bands) — no nested cards or elevation changes inside one tool. |
 | **Inspection overlay** | Removable guides on a live preview such as cell/grid outlines. Toggleable; off shows the clean artifact while hover/focus still reveals targets. |
 | **Corner token** | `!tl`, `!tr`, `!bl`, `!br` — the corner **left out** of a 2 × 2 region: top-left, top-right, bottom-left, bottom-right. `tri` cuts it off diagonally; `arc` rounds it off. |
@@ -84,7 +90,7 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | Term | Meaning |
 |---|---|
 | **Rule draw** | Signature move: a 1–2px rule reveals left → right via `scaleX(0→1)`, `--duration-base`, `--ease-out`. |
-| **Block reveal** | Signature move: an element unveils in place via `clip-path: inset(0 0 100% 0 → 0)`, `--duration-slow` or `--duration-deliberate`, `--ease-out`. |
+| **Block reveal** | Signature move: an element unveils in place via `clip-path: inset(0 0 100% 0 → 0)`, `--duration-slow` or `--duration-deliberate`, `--ease-out`. For user-triggered or in-place reveals only — never initial page content (content is visible at frame 0). |
 | **Step-in** | Signature move for task steps: `opacity 0→1` with a 6px rise, `--duration-fast`, `--ease-out`; used when advancing a question or compact panel in place. |
 | **Wipe reveal** | Signature move for feedback/status: horizontal `clip-path` sweep from the leading edge + fade, `--duration-fast`, `--ease-out`. |
 | **Signature vocabulary** | The open, documented set of named moves (Rule draw, Block reveal, Step-in, Wipe reveal, …). Add a move when it clarifies a state; document purpose, duration, properties and reduced-motion behavior. One move per element. |
@@ -101,3 +107,5 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **ADR** | Architecture/design decision record in [`docs/decisions/`](decisions/). Numbered, immutable once accepted; superseded or amended by a later record. |
 | **Open question** | A decision deliberately not made yet, listed in the latest ADR and on the reference site. Not a bug. |
 | **Living spec** | Documentation + tokens + identity + reference site. The spec changes when the tokens, documentation, and site change together, in one commit. |
+| **Performance budget** | Guidance budget at the 75th percentile: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; no load animation delaying content, self-hosted swap fonts, bounded static blur/grain ([performance.md](foundations/performance.md)). |
+| **Verification layer** | Zero-dependency Node checks in `scripts/` + `tests/` (`npm run check`): links, registry/version/open questions, token sync, contrast matrix, raw-value/encoding lint, measure, unit tests and headless Chrome behavior checks. |

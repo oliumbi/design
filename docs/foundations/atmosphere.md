@@ -84,7 +84,7 @@ The field is always **ink-based with paper text**, in dark and light mode alike.
 ## Motion & performance
 
 - Static. Atmosphere fields do not animate and are unaffected by reduced-motion settings.
-- The blurred pseudo-element is composited once. On very large full-height panels, keep `--atmosphere-blur` moderate; if a project rasterizes the field for performance, keep the same tokens and visual result.
+- The blurred pseudo-element is composited once. On very large full-height panels, keep `--atmosphere-blur` moderate; if a project rasterizes the field for performance, keep the same tokens and visual result. Budgets and cost direction: [performance.md](performance.md).
 
 ## Open
 

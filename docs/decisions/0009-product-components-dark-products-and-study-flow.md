@@ -1,8 +1,10 @@
 # 0009 · Product components, dark-only products, study flow & efficient print artifacts
 
 > **Amended by [0010](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md).** Task screens are base-layer first; the home picker becomes a typographic module index; the module hub carries one static atmosphere cover; the quiz workspace spans width/viewport with a stable action dock; scrollbars stay global; the motion vocabulary is open.
+>
+> **Amended by [0011](0011-review-fixes-tokens-language-and-verification.md).** Chrome/content language is tagged (`<html lang="en">` plus `lang` regions; English chrome around German content by default in fhnw); control boundaries use `--line-control`; disabled Signal actions demote to neutral; reading measure is `31rem`; surface small text uses `--fg-muted`; `tokens/base.json` is an internal manifest synced by checks.
 
-- **Status:** Accepted
+- **Status:** Amended by [0010](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md) and [0011](0011-review-fixes-tokens-language-and-verification.md)
 - **Date:** 2026-12-18
 - **Amends:** [0007 · Mark designer workspace, fhnw field test, print mode & content patterns](0007-mark-designer-workspace-and-fhnw-field-test.md)
 - **Supersedes:** —
@@ -61,9 +63,10 @@ Dark is still the default and light remains a first-class opt-in. A product may 
 
 A product may run its entire static chrome in the owner's system language while keeping content in its source language. For `fhnw.oliumbi`, chrome is **English** and summaries, quiz questions, explanations and cheatsheets stay **German**. Consistency rules:
 
-- translate all chrome: navigation, buttons, labels, statuses, empty/error states, quiz type/feedback labels, cheatsheet toolbar/help, 404, accessibility names;
+- translate all chrome: navigation, buttons, labels, statuses, empty/error states, quiz type/feedback labels, cheatsheet toolbar/help, 404, accessibility names and titles;
 - do not translate content layers or mandatory source terms/code;
-- never mix two chrome languages, and never show internal metadata/preset names in either.
+- never mix two chrome languages, and never show internal metadata/preset names in either;
+- tag languages explicitly: `<html lang="en">` for the English chrome, `lang="de"` (or the content's language) on content regions; content stays German by default even when a module's source material is English (see [0011](0011-review-fixes-tokens-language-and-verification.md)).
 
 ### 5. Quiz as a learning tool
 
@@ -107,7 +110,7 @@ The system's contrast table covers `--fg-subtle on --bg` (4.78 dark). Measured o
 - **[interaction.md](../foundations/interaction.md):** disabled filled actions stay readable; quiz/assessment rules for navigation, shuffling, review, new-tab sources, focus, selected-marker contrast.
 - **[userflow.md](../foundations/userflow.md):** fhnw study flow rewritten to the actual workflow; notes on learner-first scope and dark-only chrome.
 - **[color.md](../foundations/color.md):** surface contrast caveat and border composite warning.
-- **[vocabulary.md](../docs/vocabulary.md):** adds **Product component**, **Task header**, **Dark-only product**, **Question navigator**; sharpens **Print artifact** and **Assessment state**.
+- **[vocabulary.md](../vocabulary.md):** adds **Product component**, **Task header**, **Dark-only product**, **Question navigator**; sharpens **Print artifact** and **Assessment state**.
 - **AGENTS.md:** playbooks, rules, Definition of Done and Never-do list updated (no forced documentation anatomy, no fake-dev chrome, no unreadable disabled Signal, no flat equal-weight study navigation).
 
 ### 9. Version & registry

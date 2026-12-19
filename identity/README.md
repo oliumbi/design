@@ -12,7 +12,7 @@ Marks for the `.oliumbi` family. Every mark is the same 32-unit tile on a **4 ×
 
 ## Notation
 
-One command per line (or `;`-separated). `#` starts a comment. `x1…x4` left → right, `y1…y4` top → bottom; cell starts are `4`, `10.5`, `17`, `23.5`; each cell is 4.5 × 4.5 with a 2-unit gutter.
+One command per line (or `;`-separated). `#` starts a comment (whole-line or trailing). `x1…x4` left → right, `y1…y4` top → bottom; cell starts are `4`, `10.5`, `17`, `23.5`; each cell is 4.5 × 4.5 with a 2-unit gutter.
 
 | Command | Meaning | Example tile |
 |---|---|---|
@@ -25,7 +25,7 @@ Single squares keep the 2-unit gutters; stretched `sqr` ranges bridge them into 
 
 The SVGs are the **light-canvas variant** (ink tile, paper glyph). On dark surfaces use the adaptive inline markup or flip the tile to `--paper` and the glyph to `--ink`; Signal is always `--signal` (`#f75800` at `x17 y17 11×11`).
 
-Try marks in the **Mark designer** tab of the reference site (`#/designer`) — live notation, clickable grid, presets, random generator, Copy SVG.
+Try marks in the **Mark designer** tab of the reference site (`#/designer`) — live notation with `#` comments, 16-cell 4 × 4 overlay (12 free + 4 fixed Signal cells), presets, random generator, Copy SVG (disabled while errors exist) and notation deep links (`#/designer?notation=…`).
 
 ## Wordmark pairings
 

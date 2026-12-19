@@ -9,7 +9,9 @@ Language is half the system. [Naming](naming.md) covers what things are called; 
 - **Plain.** Short sentences, common words, active verbs. No jargon unless the user's domain requires it.
 - **Exact.** Say what happened, what it affects, and what to do next. No vagueness, no "something went wrong".
 - **Quiet.** No exclamation marks, no emoji, no jokes, no hype words ("magical", "seamless", "revolutionary", "blazing"). Confidence is calm.
-- **Sentence case.** Everywhere: headings, buttons, labels, menu items, callouts. Uppercase is reserved for mono index labels (≤ 3 words, e.g. `WARNING`, `NEW PROJECT`, `03 / TYPOGRAPHY`).
+- **Sentence case.** Everywhere in English chrome: headings, buttons, labels, menu items, callouts. Uppercase is reserved for mono index labels (≤ 3 words, e.g. `WARNING`, `NEW PROJECT`, `03 / TYPOGRAPHY`).
+
+> **Chrome vs. content language.** The system's UI chrome is English; content keeps its module/exam language (German by default in `fhnw`). Tag with `<html lang="en">` and `lang` on content regions — see [Localization](#localization).
 
 ## Microcopy patterns
 
@@ -43,13 +45,17 @@ Avoid "Please", "Oops", "Whoops", "Successfully", "Are you sure?", "Submit", "OK
 
 ## Localization
 
-System principles are language-agnostic; products may speak German, English or another language while keeping technical terms and source wording intact.
+System principles are language-agnostic. **Chrome and content have separate languages**, and the rule is reusable across products.
 
-- **Localize the whole chrome consistently** — navigation, buttons, labels, states, errors, dates, metadata. Keep content in the exam/source language; don't translate fixed source terms or code.
-- **Adapt sentence case to the language.** German capitalizes nouns and sentence starts as German requires; button labels stay verb + object/infinitive ("Modul öffnen", "Quiz starten", "Falsche wiederholen"), never English title case. Keep one address form across the product.
-- **Labels are shared vocabulary.** Layer terms (Module, Quizzes, Cheatsheets, Summary, Notes, Agent context) stay identical across UI, search kinds, docs and URLs.
+- **Chrome is one language as a whole — English for `design.oliumbi` and `fhnw.oliumbi`.** Navigation, buttons, labels, statuses, empty/error states, help text, frame copy, metadata, tooltips, accessibility names and titles are all English. Never mix a second chrome language, and never half-translate the frame.
+- **Content follows the product, module or exam language.** Summaries, quiz questions, options, explanations, answers and cheatsheets for `fhnw` stay **German** by default — even for a module such as SWA whose source material is English. Never translate exam content into the chrome language.
+- **Tag languages explicitly.** `<html lang="en">` names the chrome language. Wrap content in another language with its own `lang` (`<main lang="de">`, `<article lang="de">`, or per summary/quiz/cheatsheet region). If a passage switches language — an English source quotation inside German notes — tag that passage too.
+- **Keep technical terms, identifiers, formulas and code exact.** Source wording stays in its language; do not translate fixed terms or code.
+- **Adapt capitalization to the content language, keep chrome English.** English chrome labels stay sentence case verb + object ("Open module", "Start quiz", "Retry wrong answers"); German content capitalizes nouns and sentence starts as German requires, and German source terms keep their capitalization. If a future product ever declares German chrome, its chrome applies the same complete-localization rule ("Modul öffnen"). Keep one address form across the product.
+- **Labels are shared vocabulary.** Layer terms (Module, Quizzes, Cheatsheets, Summary, Notes, Agent context) stay identical across UI, search kinds, docs and URLs; translated content headings use the content language.
 - **Errors stay user-facing in every language.** No developer instructions ("Läuft der Dev-Server?") — say what happened and what to do next.
 - **Test the typography with real words.** Umlauts, ß, long compounds and localized button labels may wrap; mono uppercase labels are tested at their longest, never silently truncated.
+- **Performance of interface copy.** Keep labels short enough for 44px controls at 320px, and avoid hidden or delayed text: chrome and content are present at frame 0 ([performance.md](performance.md)).
 
 ## Numbers, time, units
 

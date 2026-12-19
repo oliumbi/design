@@ -14,10 +14,11 @@ Every interactive element must define all five states before it is considered do
 | **Default** | Resting appearance from semantic tokens | — |
 | **Hover** | Inversion, one token step, or underline thickens | `--duration-fast` (140ms) |
 | **Active (pressed)** | `translateY(1px)` + opacity `--opacity-active` (0.85) | `--duration-instant` (90ms) |
-| **Focus-visible** | `outline: 2px solid var(--focus); outline-offset: 2px` | Instant — never animated |
-| **Disabled** | readable neutral state; a filled Signal button demotes to neutral surface / ≥3:1 border / `--fg-muted` text at full opacity; other variants may use `--opacity-disabled` | none |
+| **Focus-visible** | `outline: 2px solid var(--focus); outline-offset: 2px` — inside inverse blocks use `--focus-inverse` | Instant — never animated |
+| **Disabled** | readable neutral state; a filled Signal button demotes to neutral surface (`--surface`) / `--line-control` boundary / `--fg-muted` text at full opacity; other variants may use `--opacity-disabled` | none |
 
 - Focus rings use **outline**, never `box-shadow`, never `border`. They are always visible on keyboard focus. Never set `outline: none` without an equivalent replacement.
+- **Focus on inverse blocks:** `--focus` (= `--accent-text`) is tuned for the normal canvas and fails 3:1 on `--inverse-bg` in dark mode (2.22:1). Inverse blocks (document timeline, editorial interlude, Mark designer tile preview) set `--focus: var(--focus-inverse)`: dark mode uses the light-mode accent-text formula (5.55:1 on paper), light mode uses the dark-mode formula (8.07:1 on ink). Print follows light.
 - Hover styles never apply on touch-only devices in a way that sticks. Use `@media (hover: hover)` when a hover style is essential.
 - Disabled controls keep readable labels and use `disabled` / `aria-disabled`, not just a muted color. Never fade a filled Signal action until its label fails contrast; demote filled disabled actions to a neutral readable state instead.
 
@@ -45,9 +46,11 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 | Variant | Default | Hover | Use |
 |---|---|---|---|
 | **Signal** | bg `--accent`, text `--accent-fg`, border 1px `--accent` | bg `--accent-hover`, border `--accent-hover` | The single primary action in a view |
-| **Default** | transparent, text `--fg`, border 1px `--line-strong` | **Inversion:** bg `--fg`, text `--bg`, border `--fg` | Secondary actions |
+| **Default** | transparent, text `--fg`, border 1px `--line-control` | **Inversion:** bg `--fg`, text `--bg`, border `--fg` | Secondary actions |
 | **Ghost** | transparent, text `--fg-muted`, no border | bg `--bg-subtle`, text `--fg` | Tertiary / low-emphasis actions |
-| **Disabled** | filled Signal demotes to neutral surface + ≥3:1 divider/border + `--fg-muted` readable label at full opacity; Default/Ghost may use 40% opacity | none | Unavailable action |
+| **Disabled** | Signal demotes to `--surface` + `--line-control` boundary + `--fg-muted` readable label at full opacity; Default/Ghost may use `--opacity-disabled` | none | Unavailable action |
+
+All control boundaries (buttons, inputs, segmented controls, toggle/replay controls, copy controls) use the opaque **`--line-control`** token (alias of `--fg-subtle`, ≥ 3:1 on `--bg`, `--bg-subtle`, `--surface` and `--surface-raised` in both modes). Translucent `--line` / `--line-strong` are dividers only.
 
 - **One Signal button per view.** If a view seems to need two, one of them is a Default button.
 - Destructive actions are Default-style buttons with `--danger` text/border (or a danger callout confirmation) — they never use Signal.
@@ -75,15 +78,18 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 
 ## Code blocks & copy control
 
-- A code block that can be copied carries an **always-visible** 44px square control (never opacity 0 or hover-only) with a 15px Lucide `copy` icon and accessible name + title ("Code kopieren"); on success it switches to `check` and "Kopiert", on failure keeps the icon and announces the failure.
-- The control keeps a fixed footprint (no width/height change, no layout shift), sits in reserved pre padding so code never runs underneath it, and is omitted in print and inside cheatsheet sheets.
-- Feedback stays textual and stateful (label + aria-label), not color alone.
+- A code block that can be copied carries an **always-visible** 44px square control (never opacity 0 or hover-only) with a 15px Lucide `copy` icon and accessible name + title ("Copy code" in English chrome; content-language equivalent where chrome is localized); on success it switches to `check` and the label/aria-label "Copied" plus a live status "Code copied.", on failure it keeps the copy icon, marks the failure textually and announces what to do next.
+- States: default, hover (inversion), active (`translateY(1px)` + `--opacity-active`), focus-visible outline, disabled (`--opacity-disabled`, no hover), copied (inverted, check icon), failed (`--danger` boundary + stable text state). `--line-control` bounds it.
+- The control keeps a fixed footprint (44 × 44px, no width/height change, no layout shift), sits in reserved pre padding so code never runs underneath it, and is omitted in print and inside cheatsheet sheets.
+- Feedback stays textual and stateful (label + aria-label + live status), not color alone.
+- In the **Mark designer**, Copy SVG follows the same pattern but is **disabled while parser errors exist** — partial SVG can never be copied; when valid it copies the standalone ink-tile/paper-glyph/Signal-square SVG, detects clipboard failure and announces it with a fixed-width `Copied` / `Copy SVG` label.
+- **Mark designer cell controls:** the 4 × 4 overlay is 12 free-cell buttons + 4 disabled Signal-region buttons (`x3–4, y3–4`). Free cells are ≥ 44px quarter-tile targets; a free cell reads "Add sqr x,y" (`aria-pressed="false"`), a single-square cell reads "Remove sqr x,y" (`aria-pressed="true"`) and removes it, and a cell covered by another shape has **no** `aria-pressed`, reads "Cell x, y is covered by another shape" and announces that state on activation without changing the notation. Grid-off still reveals the target on hover/focus. The notation deep-links (`#/designer?notation=…`) and persists in storage.
 
 ## Inputs & forms
 
 - Label **above** the field: mono, uppercase, `--text-xs`, tracked, `--fg-muted`. Placeholders are not labels.
-- Field: height 44px, background transparent or `--surface`, 1px boundary with a ≥ 3:1 composite against the field/page (for example `--fg-subtle`; translucent `--line-strong` composites to only ~1.8–2.2:1 and is a divider, not a boundary), radius `--radius-sm` (4px), text 15–16px sans `--fg`, padding-inline 12px.
-- Hover: border `--fg-subtle`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
+- Field: height 44px, background transparent or `--surface`, 1px **`--line-control`** boundary (opaque, ≥ 3:1 against the field/page; translucent `--line-strong` composites to only ~1.8–2.2:1 and is a divider, not a boundary), radius `--radius-sm` (4px), text 15–16px sans `--fg`, padding-inline 12px.
+- Hover: border `--fg-muted`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
 - Placeholder: `--fg-subtle`. Helper text: 13–14px, `--fg-muted`, below the field.
 - Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone. The message area is already reserved, so showing an error never moves the form.
 - Every field has a visible label or an accessible name. Required/optional is stated in text, not just an asterisk.
@@ -104,7 +110,7 @@ The only sanctioned use of status color surfaces:
 
 ## Inversion blocks
 
-Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks/tiles, and high-contrast moments (paper block on dark canvas, ink block on paper). Inversion is the system's only "depth" effect — embrace it.
+Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks/tiles, and high-contrast moments (paper block on dark canvas, ink block on paper). Inversion is the system's only "depth" effect — embrace it. Interactive elements inside an inverse block inherit `--focus: var(--focus-inverse)` so focus stays ≥ 3:1 on the inverted surface.
 
 ## Overlays, menus, dialogs
 
@@ -130,5 +136,6 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 - [ ] Works in dark and light without mode-specific hacks — or is a deliberately dark-only product with fixed dark tokens and no theme controls/branches (recorded in its ADR)
 - [ ] State changes (errors, validation, readouts, changing labels) never shift the layout
 - [ ] Selection is neutral; correctness pairs status color + glyph + label + text; code copy controls are always visible, 44px and fixed-size; progress uses transform, never width
-- [ ] Disabled filled actions demote to a readable neutral state; control boundaries composite to ≥ 3:1 on their surface
+- [ ] Disabled filled actions demote to a readable neutral state; control boundaries use `--line-control` and composite to ≥ 3:1 on their surface; focus in inverse blocks uses `--focus-inverse`
+- [ ] Mark designer exposes 16 cells (12 free + 4 fixed Signal), truthful add/remove/covered states, ≥ 44px targets, Copy SVG disabled on errors, notation persisted/deep-linked
 - [ ] Learning workspaces allow jump/review, shuffle choices with remapped answers, open sources in a new tab, preserve state, move focus deliberately and keep post-answer markers readable; the stable action dock keeps its button footprint across every state and scrolls content above it

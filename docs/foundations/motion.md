@@ -14,7 +14,7 @@ Fast, precise, quiet. Motion confirms a state change or explains where something
 | `--duration-fast` | 140ms | Step-in, Wipe reveal, hover, border/color changes, exits |
 | `--duration-base` | 220ms | **Rule draw**, small state transitions, expand/collapse |
 | `--duration-slow` | 320ms | Small block reveals, overlays, dialogs |
-| `--duration-deliberate` | 480ms | Large block reveals, hero moments — used sparingly |
+| `--duration-deliberate` | 480ms | Large user-triggered block reveals — used sparingly, never on initial load |
 
 Nothing in `design.oliumbi` runs longer than 480ms. If a transition feels like it needs more time, the choreography is wrong.
 
@@ -58,9 +58,9 @@ A block unveils by clipping upward, revealing its content in place — the way a
 transition: clip-path var(--duration-deliberate) var(--ease-out); /* --duration-slow for small blocks */
 ```
 
-- Use for: display statements on load, media and specimen panels, dialogs/overlays (`--duration-slow`), cover titles, menu panels.
+- Use for: dialogs/overlays (`--duration-slow`), cover titles and panels revealed by a user action, in-place specimen replays, menu panels. **Not on initial page load** — primary content is visible at frame 0 so LCP is never delayed ([performance.md](performance.md)).
 - No scale, no fade, no blur, no slide offset. The element stays put; only the clip moves.
-- Stagger only direct siblings, 60–80ms apart, maximum 4–5 elements.
+- Stagger only direct siblings of a user-triggered reveal, 60–80ms apart, maximum 4–5 elements. Never hide hero or body content behind an entrance animation.
 
 ### 3 · Step-in
 
@@ -102,11 +102,14 @@ Playroom is encouraged: when a product state change reads more clearly with a br
 
 ## Choreography rules
 
-- Motion must not delay reading or interaction. Content is visible and interactive at frame 0.
+- Motion must not delay reading or interaction. **Content is visible and interactive at frame 0.** No load-triggered reveal, replayed hero intro, opacity-0/clip-hidden start or raw animation delay on primary content; page-to-page transitions are not animated — the new view simply appears.
+- Specimens and demos replay **only on an explicit Replay button click**. Never auto-play on hover, mouseenter or scroll into view. A hover demonstration (for example inversion) is a non-interactive target and is not a fake button; keyboard users replay it.
 - No scroll-jacking, no parallax, no cursor followers, no infinite decorative loops, no animated gradients (atmosphere fields are static scenery), no noise animation.
 - Hover may move only the 4px arrow glyph of a link/button, never the whole target.
-- Only animate compositor-friendly properties: `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate `width`, `height`, `top`, `left`, or `box-shadow` (there are no shadows anyway).
+- Only animate compositor-friendly properties: `transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`. Never animate `width`, `height`, `top`, `left`, or `box-shadow` (there are no shadows anyway). Timeline/state ticks keep a fixed footprint and change only `transform` (e.g. `scaleY`) and background/color.
 - One signature move per element. A rule-drawn header does not also block-reveal; a step-in panel does not also wipe in.
+- **Section-opening rules use `--duration-base` (220ms)** for Rule draw — not the slower Block reveal duration.
+- Keep the performance cost in mind: compositor-only properties and short durations, no animated filters; budgets live in [performance.md](performance.md).
 
 ## Reduced motion (required)
 
@@ -125,4 +128,4 @@ Every implementation must honor `prefers-reduced-motion: reduce`: reveals become
 
 ## Implementation
 
-CSS transitions and keyframe animations first. JavaScript only orchestrates: triggering a reveal via `IntersectionObserver`, replaying a specimen, or toggling state on interaction. Do not reach for an animation library unless a concrete interaction cannot be expressed cleanly in CSS + a few lines of JS.
+CSS transitions and keyframe animations first. JavaScript only orchestrates: triggering an in-place state change, replaying a specimen from its explicit Replay button, or toggling state on interaction. Do not reach for an animation library unless a concrete interaction cannot be expressed cleanly in CSS + a few lines of JS.

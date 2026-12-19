@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="design.oliumbi — a design language for all kinds of design: consistent, calm, angular, essence-first. Showcase and documentation in one.">
-  <title>design.oliumbi — Design Language · v0.10</title>
+  <title>design.oliumbi — Design Language · v0.11</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     try {
@@ -35,14 +35,14 @@
   <!-- Top bar -->
   <header class="topbar">
     <div class="frame topbar-inner">
-      <a class="brand" href="#top" aria-label="design.oliumbi — back to top">
+      <a class="brand" href="#top" aria-label="design.oliumbi v0.11 — back to top">
         <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="4" fill="currentColor"/>
           <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
           <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
         </svg>
         <span class="wordmark brand-word" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
-        <span class="brand-version">v0.10</span>
+        <span class="brand-version">v0.11</span>
       </a>
 
       <nav class="segmented view-switch" aria-label="View">
@@ -52,7 +52,7 @@
       </nav>
 
       <div class="topbar-tools">
-        <button class="control" type="button" data-toggle-grid aria-pressed="false" aria-label="Toggle grid overlay" title="Grid overlay">
+        <button class="control" type="button" data-toggle-grid aria-pressed="false" aria-label="Grid overlay" title="Grid overlay">
           <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
           <span class="control-label">Grid</span>
         </button>
@@ -92,27 +92,27 @@
       </dl>
     </aside>
 
-    <main class="main" id="main">
+    <main class="main" id="main" tabindex="-1">
       <!-- ==================================================== SHOWCASE VIEW -->
-      <div class="view view-showcase" data-view-panel="showcase">
+      <div class="view view-showcase" data-view-panel="showcase" tabindex="-1">
 
         <!-- ============================================================ HERO -->
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-meta">
-            <p class="label">design.oliumbi — Design language</p>
-            <p class="label">v0.10 · Base layer · Motion playroom</p>
+            <p class="label">Design language</p>
+            <p class="label">v0.11 · Living spec</p>
           </div>
 
           <div class="hero-main">
             <h1 class="hero-title" id="hero-title">
-              <span class="hero-line"><span class="hero-line-inner">Quiet grid.</span></span>
-              <span class="hero-line"><span class="hero-line-inner hero-line-delay">One <em>signal.</em></span></span>
+              <span class="hero-line">Quiet grid.</span>
+              <span class="hero-line">One <em>signal.</em></span>
             </h1>
 
             <div class="hero-aside">
               <div class="hero-square" aria-hidden="true"></div>
               <p class="hero-lede">A design language for consistent, calm, angular interfaces — and for the language, type and space around them. A shared reference for people and AI.</p>
-              <p class="label hero-footnote">Not a component library</p>
+              <p class="caption hero-footnote">Not a component library.</p>
             </div>
           </div>
 
@@ -131,7 +131,7 @@
             </div>
             <div class="fact">
               <span class="label">Documentation</span>
-              <span class="fact-value">Showcase = documentation</span>
+              <span class="fact-value">Specimens and Documentation</span>
             </div>
           </div>
         </section>
@@ -214,7 +214,7 @@
 
           <div class="swatch-head">
             <h3 class="subhead">Roots</h3>
-            <p class="label">The only fixed colors in the system</p>
+            <p class="caption">The only fixed colors in the system.</p>
           </div>
           <div class="root-tiles">
             <article class="root-tile" style="background: var(--ink); color: var(--paper)">
@@ -237,7 +237,7 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Semantic surfaces &amp; text</h3>
-              <p class="label">Derived live from the roots · per mode</p>
+              <p class="caption">Derived live from the roots for each mode.</p>
             </div>
             <div class="color-tiles">
             <article class="color-tile" style="background: var(--bg); color: var(--fg)">
@@ -309,7 +309,7 @@
               <span class="signal-glyph" aria-hidden="true">Aa</span>
               <div class="signal-block-bottom">
                 <span class="mono-strong">#f75800</span>
-                <span class="label">Ink on signal · 5.95:1</span>
+                <span class="caption signal-contrast">Ink on Signal · 5.95:1</span>
               </div>
             </div>
 
@@ -329,7 +329,7 @@
                   <li><span class="ramp-chip" style="--dl:0.22;--dc:0.22;--dh:6"></span><span class="label">+.22</span></li>
                   <li><span class="ramp-chip" style="--dl:0.30;--dc:0.09;--dh:8"></span><span class="label">+.30</span></li>
                 </ol>
-                <p class="label ramp-legend">ΔL ladder from signal · chroma and hue scale toward the ends</p>
+                <p class="caption ramp-legend">Lightness ladder from Signal — chroma and hue scale toward the ends.</p>
               </div>
 
               <dl class="signal-notes">
@@ -349,7 +349,7 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Status — only when clarity demands it</h3>
-              <p class="label">Signal rotated +114° / +47° / −18° · glyph + label + words</p>
+              <p class="caption">Signal rotated +114° / +47° / −18°, always with glyph, label and words.</p>
             </div>
             <div class="status-grid">
               <article class="status-card status-success">
@@ -383,57 +383,167 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Contrast — measured live</h3>
-              <p class="label">WCAG 2.x · recomputed per mode</p>
+              <p class="caption">WCAG 2.x thresholds, recomputed per mode.</p>
             </div>
             <div class="table-scroll">
-              <table class="data-table" id="contrast-table" role="table" aria-label="Contrast pairs, measured per mode">
+              <table class="data-table" id="contrast-table" aria-label="Contrast pairs, measured per mode">
                 <thead>
-                  <tr role="row">
-                    <th scope="col" role="columnheader">Pair</th>
-                    <th scope="col" role="columnheader" class="col-num">Ratio</th>
-                    <th scope="col" role="columnheader">Level</th>
+                  <tr>
+                    <th scope="col">Pair</th>
+                    <th scope="col" class="col-num">Ratio</th>
+                    <th scope="col">Result</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr role="row" data-fg="--fg" data-bg="--bg">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg" data-bg="--bg">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--fg-muted" data-bg="--bg">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg-muted" data-bg="--bg">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--fg-subtle" data-bg="--bg">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-subtle</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg-subtle" data-bg="--bg">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-subtle</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--accent-fg" data-bg="--accent">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--accent</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg-muted" data-bg="--bg-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--accent-text" data-bg="--bg">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-text</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg-muted" data-bg="--surface">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--success" data-bg="--success-subtle">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--success</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--success-subtle</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg-muted" data-bg="--surface-raised">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-raised</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--warning" data-bg="--warning-subtle">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--warning</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--warning-subtle</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg" data-bg="--surface">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
-                  <tr role="row" data-fg="--danger" data-bg="--danger-subtle">
-                    <td role="cell"><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--danger</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--danger-subtle</code></span></td>
-                    <td role="cell" class="col-num" data-ratio>—</td>
-                    <td role="cell" data-level>—</td>
+                  <tr data-fg="--fg" data-bg="--surface-raised">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-raised</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--accent-fg" data-bg="--accent">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--accent</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--accent-fg" data-bg="--accent-hover">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--accent-hover</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--accent-text" data-bg="--bg">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-text</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--accent-text" data-bg="--surface">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-text</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--accent-text" data-bg="--accent-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--accent-text</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--accent-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--success" data-bg="--success-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--success</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--success-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--warning" data-bg="--warning-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--warning</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--warning-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--danger" data-bg="--danger-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--danger</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--danger-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--danger" data-bg="--bg">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--danger</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--danger" data-bg="--surface">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--danger</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--fg" data-bg="--success-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--success-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--fg" data-bg="--warning-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--warning-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--fg" data-bg="--danger-subtle">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--danger-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--focus" data-bg="--bg" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--focus" data-bg="--bg-subtle" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--focus" data-bg="--surface" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--focus" data-bg="--surface-raised" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-raised</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--focus-inverse" data-bg="--inverse-bg" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus-inverse</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--inverse-bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--line-control" data-bg="--bg" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--line-control</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--line-control" data-bg="--bg-subtle" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--line-control</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--bg-subtle</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--line-control" data-bg="--surface" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--line-control</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--line-control" data-bg="--surface-raised" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--line-control</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-raised</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
                   </tr>
                 </tbody>
               </table>
@@ -444,18 +554,18 @@
           <div class="sub-block" id="atmosphere-specimen">
             <div class="swatch-head">
               <h3 class="subhead">Atmosphere — Signal, made air</h3>
-              <p class="label">One field · built only from --signal · static</p>
+              <p class="caption">One static field, built only from --signal.</p>
             </div>
             <div class="atmosphere atmo-panel">
               <div class="atmosphere-grid" aria-hidden="true"></div>
               <div class="atmo-top">
-                <span class="atmo-tag label">Atmosphere · login scenery</span>
-                <span class="atmo-tag label">One field · one color</span>
+                <span class="atmo-tag label">Atmosphere</span>
+                <span class="atmo-tag label">One field</span>
               </div>
               <p class="atmo-display">Studio.</p>
               <div class="atmo-foot">
-                <span class="atmo-tag label">core · deep · bright · soft</span>
-                <span class="atmo-tag label">blur 80 · grain .055 · grid .08</span>
+                <span class="atmo-tag label">Four pools</span>
+                <span class="atmo-tag label">Static only</span>
               </div>
             </div>
             <dl class="signal-notes atmo-notes">
@@ -492,22 +602,22 @@
           <div class="type-specimens">
             <div class="type-specimen">
               <div class="specimen-meta">
-                <span class="label">Sans — Interface voice</span>
-                <span class="label">Geist · 400–700</span>
+                <span class="label">Sans · Interface</span>
+                <span class="label">Geist 400–700</span>
               </div>
               <p class="specimen-word specimen-sans" aria-hidden="true">Geist</p>
             </div>
             <div class="type-specimen">
               <div class="specimen-meta">
-                <span class="label">Serif — Editorial voice</span>
-                <span class="label">Newsreader · 300 / 420 · Italic</span>
+                <span class="label">Serif · Editorial</span>
+                <span class="label">Newsreader · 300/420</span>
               </div>
               <p class="specimen-word specimen-serif" aria-hidden="true">Newsreader</p>
             </div>
             <div class="type-specimen type-specimen-mono">
               <div class="specimen-meta">
-                <span class="label">Mono — Labels, metadata, code</span>
-                <span class="label">Geist Mono · 400–500</span>
+                <span class="label">Mono · Labels</span>
+                <span class="label">Geist Mono 400–500</span>
               </div>
               <p class="specimen-mono-line" aria-hidden="true">01 / INDEX — Aa Bb Cc 0123456789 — var(--token) — 220ms →</p>
             </div>
@@ -631,7 +741,7 @@
           </header>
 
           <div class="grid-toolbar">
-            <p class="label">12 columns · gutter clamp(16–24px) · margin clamp(20–64px)</p>
+            <p class="caption">12 columns · gutter 16–24px · margin 20–64px</p>
             <button class="control" type="button" data-toggle-grid aria-pressed="false">
               <span class="control-dot" aria-hidden="true"></span>Show grid overlay
             </button>
@@ -651,15 +761,15 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Spans are decisions</h3>
-              <p class="label">8 / 4 · 7 / 5 · 4 / 4 / 4 · 3 · 6 with air</p>
+              <p class="caption">Common spans: 8 / 4, 7 / 5, 4 / 4 / 4, 3 and 6 with air.</p>
             </div>
             <div class="span-demo" aria-hidden="true">
               <div class="span-block span-7 span-ink">
-                <span class="label">A — 7 cols · statement</span>
+                <span class="label">7 cols</span>
                 <span class="span-title">Quiet grid.</span>
               </div>
               <div class="span-block span-5 span-surface">
-                <span class="label">B — 5 cols · support</span>
+                <span class="label">5 cols</span>
                 <span class="span-text">Structure first. Whitespace does the separating.</span>
               </div>
               <div class="span-block span-4 span-outline">
@@ -667,7 +777,7 @@
                 <span class="span-num">01</span>
               </div>
               <div class="span-block span-4 span-signal">
-                <span class="label">Signal — 4 cols</span>
+                <span class="label">4 cols</span>
                 <span class="span-text">The one thing that matters now.</span>
               </div>
               <div class="span-block span-4 span-surface">
@@ -679,7 +789,7 @@
                 <span class="span-text">Order.</span>
               </div>
               <div class="span-block span-6-start span-surface">
-                <span class="label">6 cols · starts column 5</span>
+                <span class="label">6 cols</span>
                 <span class="span-serif">Whitespace is structure.</span>
               </div>
             </div>
@@ -688,7 +798,7 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Space scale</h3>
-              <p class="label">4px base · smallest step that groups clearly</p>
+              <p class="caption">4px base — use the smallest step that groups clearly.</p>
             </div>
             <div class="space-scale">
               <div class="space-row"><span class="space-meta"><code>--space-1</code><span>4px</span></span><span class="space-bar" style="width: var(--space-1)"></span></div>
@@ -708,7 +818,7 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Corners, rules, no effects</h3>
-              <p class="label">Round where the hand touches · square where structure lives</p>
+              <p class="caption">Round where the hand touches; square where structure lives.</p>
             </div>
             <div class="shape-grid">
               <article class="shape-card">
@@ -762,7 +872,7 @@
                 </div>
                 <span class="demo-caption">Section openers, nav underlines, progress.</span>
               </div>
-              <p class="demo-desc">A rule draws left to right along the grid. Hover the specimen or replay it.</p>
+              <p class="demo-desc">A rule draws left to right along the grid. Replay it.</p>
               <button class="demo-replay" type="button" data-replay aria-label="Replay rule draw">
                 <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 Replay
@@ -793,10 +903,10 @@
                 <span class="label">140ms · state</span>
               </header>
               <div class="demo-stage demo-stage-invert">
-                <button class="btn btn-default" type="button" data-invert>Hover to invert</button>
-                <span class="demo-caption">A Default button on hover.</span>
+                <span class="demo-target" data-invert aria-hidden="true">Hover to invert</span>
+                <span class="demo-caption">A Default button style on hover.</span>
               </div>
-              <p class="demo-desc">Hover swaps background and text instantly. The system's only depth effect is a full value flip.</p>
+              <p class="demo-desc">Hover swaps background and text instantly; Replay shows the same inversion without a pointer. The system's only depth effect is a full value flip.</p>
               <button class="demo-replay" type="button" data-replay aria-label="Replay inversion">
                 <svg class="icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3"/></svg>
                 Replay
@@ -867,7 +977,7 @@
             <div class="motion-easings">
               <div class="swatch-head">
                 <h3 class="subhead">Easings</h3>
-                <p class="label">Crisp settle, no bounce</p>
+                <p class="caption">Crisp settle, no bounce.</p>
               </div>
               <div class="easing-grid">
                 <article class="easing-card">
@@ -916,12 +1026,13 @@
 
           <div class="specimen-panel">
             <div class="specimen-controls">
-              <p class="label">Buttons — one state each</p>
+              <p class="label">Buttons</p>
               <div class="button-row">
                 <button class="btn btn-signal" type="button">Start a project</button>
                 <button class="btn btn-default" type="button">View details</button>
                 <button class="btn btn-ghost" type="button">Dismiss</button>
                 <button class="btn btn-default" type="button" disabled>Unavailable</button>
+                <button class="btn btn-signal" type="button" disabled>Publish changes</button>
               </div>
 
               <div class="form-specimen">
@@ -951,6 +1062,7 @@
                 <li><span class="rule-num label">04</span><span><strong>One Signal button.</strong> If two actions compete for it, one becomes a Default button.</span></li>
                 <li><span class="rule-num label">05</span><span><strong>Press is 1px.</strong> <code>translateY(1px)</code> plus <code>--opacity-active</code>. No scale, no spring.</span></li>
                 <li><span class="rule-num label">06</span><span><strong>Errors are actionable.</strong> Border, glyph, label and a sentence that says what to do next.</span></li>
+                <li><span class="rule-num label">07</span><span><strong>Disabled stays readable.</strong> A disabled Signal button demotes to a neutral surface with a visible boundary and muted label — never a faded accent.</span></li>
               </ol>
             </div>
           </div>
@@ -1027,7 +1139,7 @@
 
           <div class="identity-detail">
             <div class="construction-card">
-              <p class="label">Grid · 32 × 32 · 4 × 4 cells · 2-unit gutters</p>
+              <p class="label">Construction grid</p>
               <svg class="construction-svg" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                 <rect x="0.5" y="0.5" width="31" height="31" rx="4" fill="none" stroke="var(--line-strong)"/>
                 <g fill="none" stroke="var(--fg-subtle)" stroke-width="0.4" stroke-dasharray="1 1">
@@ -1083,32 +1195,38 @@
           <div class="sub-block">
             <div class="swatch-head">
               <h3 class="subhead">Wordmark — one name, six voices</h3>
-              <p class="label">Always two different families · suffix muted · lowercase</p>
+              <p class="caption">Two different families, lowercase, suffix in --fg-muted.</p>
             </div>
             <div class="pairing-grid">
             <article class="pairing-cell">
-              <p class="label">Sans + Serif italic · design default</p>
+              <p class="label">Sans + Serif italic</p>
               <p class="wordmark pairing-sample" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></p>
+              <p class="caption pairing-note">Design default</p>
             </article>
             <article class="pairing-cell">
-              <p class="label">Sans + Mono · apps default</p>
+              <p class="label">Sans + Mono</p>
               <p class="wordmark pairing-sample" data-pairing="sans-mono"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
+              <p class="caption pairing-note">Apps default</p>
             </article>
             <article class="pairing-cell">
-              <p class="label">Serif + Sans · editorial</p>
+              <p class="label">Serif + Sans</p>
               <p class="wordmark pairing-sample" data-pairing="serif-sans"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></p>
+              <p class="caption pairing-note">Editorial brand</p>
             </article>
             <article class="pairing-cell">
-              <p class="label">Serif + Mono · editorial</p>
+              <p class="label">Serif + Mono</p>
               <p class="wordmark pairing-sample" data-pairing="serif-mono"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
+              <p class="caption pairing-note">Editorial, technical</p>
             </article>
             <article class="pairing-cell">
-              <p class="label">Mono + Sans · technical</p>
+              <p class="label">Mono + Sans</p>
               <p class="wordmark pairing-sample" data-pairing="mono-sans"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
+              <p class="caption pairing-note">Technical pairing</p>
             </article>
             <article class="pairing-cell">
-              <p class="label">Mono + Serif italic · fhnw default</p>
+              <p class="label">Mono + Serif italic</p>
               <p class="wordmark pairing-sample" data-pairing="mono-serif"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
+              <p class="caption pairing-note">fhnw default</p>
             </article>
             </div>
           </div>
@@ -1187,10 +1305,10 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">09 / Working Draft</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0010">Decision 0010 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0011">Decision 0011 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="draft-title">Built to change.</h2>
-            <p class="section-intro">This is v0.10 — task screens move to the base layer: space, weight and hairlines instead of wrapper cards, a typographic module index with full-row inversion, one static atmosphere cover on each module hub, a full-width quiz workspace with a stable action dock whose button never jumps, and matching global scrollbars. Motion opens into a documented signature vocabulary (Rule draw, Block reveal, Step-in, Wipe reveal) with room to experiment — while product-specific components, dark-only products, assessment patterns and print integrity remain in the contract.</p>
+            <p class="section-intro">This is v0.11 — a correctness and verification pass. Control boundaries and inverse focus rings get their own tokens, reading measure moves from <code>ch</code> to rem, content stays visible at frame 0, chrome stays English while content keeps its module or exam language with explicit <code>lang</code> regions, and a zero-dependency check layer guards links, tokens, contrast, labels and browser behaviour.</p>
           </header>
 
           <div class="use-grid">
@@ -1223,19 +1341,23 @@ no build step</code></pre>
           <div class="open-questions">
             <div class="swatch-head">
               <h3 class="subhead">Open questions</h3>
-              <p class="label">Open — not finalized yet</p>
+              <p class="caption">Open — not finalized yet.</p>
             </div>
             <ul class="open-list">
-              <li><span class="open-letter label">A</span><span class="open-q">Apps adapter</span><span class="open-note">apps uses Tailwind v4 + TanStack/Base UI — how does the design.oliumbi adapter look there? fhnw’s vanilla adapter is now concrete.</span></li>
+              <li><span class="open-letter label">A</span><span class="open-q">Apps adapter</span><span class="open-note">apps uses Tailwind v4 + TanStack/Base UI — how does the design.oliumbi adapter look there? fhnw’s vanilla adapter is concrete.</span></li>
               <li><span class="open-letter label">B</span><span class="open-q">Data visualization</span><span class="open-note">Monochrome series plus one Signal series? Charts, tables, sparklines.</span></li>
-              <li><span class="open-letter label">C</span><span class="open-q">Imagery &amp; illustration</span><span class="open-note">Photography treatment — duotone or halftone? — and illustration rules.</span></li>
+              <li><span class="open-letter label">C</span><span class="open-q">Imagery and illustration</span><span class="open-note">Photography treatment — duotone or halftone — and illustration rules.</span></li>
               <li><span class="open-letter label">D</span><span class="open-q">Pattern documentation scope</span><span class="open-note">Dialogs, tables, forms, toasts — how much pattern guidance belongs here versus in projects?</span></li>
-              <li><span class="open-letter label">E</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">Pool positions and grain strength against Studio’s login; print/halftone grain; large-panel performance.</span></li>
-              <li><span class="open-letter label">F</span><span class="open-q">Documentation experience</span><span class="open-note">Search, print/PDF, versioning.</span></li>
-              <li><span class="open-letter label">G</span><span class="open-q">Beyond the screen</span><span class="open-note">Slides and full A4 document templates beyond cheatsheets.</span></li>
+              <li><span class="open-letter label">E</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">Pool positions and grain strength against Studio’s login; print and halftone grain; large-panel performance.</span></li>
+              <li><span class="open-letter label">F</span><span class="open-q">Documentation search, print and versioning</span><span class="open-note">Search, print or PDF output, versioning.</span></li>
+              <li><span class="open-letter label">G</span><span class="open-q">Slides and A4 templates</span><span class="open-note">Slides and full A4 document templates beyond cheatsheets.</span></li>
               <li><span class="open-letter label">H</span><span class="open-q">Notation tooling</span><span class="open-note">A small shared parser and editor so code, documentation and print use one implementation of the notation.</span></li>
               <li><span class="open-letter label">I</span><span class="open-q">Progressive enhancement</span><span class="open-note">Static quizzes and search need JavaScript today; what should work without it?</span></li>
-              <li><span class="open-letter label">J</span><span class="open-q">Icons &amp; commands growth</span><span class="open-note">When (if ever) to add custom icons; whether sqr, tri, arc need a fourth command; wordmark defaults for future products.</span></li>
+              <li><span class="open-letter label">J</span><span class="open-q">Shared study components</span><span class="open-note">Portable navigator and quiz behavior shared across learning products?</span></li>
+              <li><span class="open-letter label">K</span><span class="open-q">Dark-only product boundary</span><span class="open-note">Which focused products may commit to always dark, and how is that recorded per product?</span></li>
+              <li><span class="open-letter label">L</span><span class="open-q">Icons and commands growth</span><span class="open-note">When (if ever) to add custom icons; whether sqr, tri, arc need a fourth command; wordmark defaults for future products.</span></li>
+              <li><span class="open-letter label">M</span><span class="open-q">Stable action dock adoption</span><span class="open-note">Should other step-based tools adopt the stable action dock, or only assessment workspaces?</span></li>
+              <li><span class="open-letter label">N</span><span class="open-q">Signature-move vocabulary pruning</span><span class="open-note">How many signature moves stay readable before the vocabulary needs pruning?</span></li>
             </ul>
           </div>
 
@@ -1250,33 +1372,33 @@ no build step</code></pre>
               <span class="footer-serif">Essence first. A quiet grid. One signal.</span>
             </div>
             <div class="footer-meta">
-              <span class="label">v0.10 · Living spec</span>
-              <span class="label">Dark first · Three roots · Signal atmosphere</span>
-              <span class="label">Showcase = Documentation</span>
+              <span class="label">v0.11 · Living spec</span>
+              <span class="label">Showcase + Documentation</span>
+              <span class="caption footer-note">Dark first · three roots · Signal atmosphere</span>
             </div>
           </footer>
         </section>
       </div>
 
       <!-- ====================================================== MARK DESIGNER -->
-      <div class="view view-designer" data-view-panel="designer" hidden>
+      <div class="view view-designer" data-view-panel="designer" tabindex="-1" hidden>
         <header class="designer-head">
           <div class="designer-heading">
-            <p class="designer-kicker"><span class="signal-mark" aria-hidden="true"></span><span class="label">Tool / Mark designer</span></p>
+            <p class="designer-kicker"><span class="signal-mark" aria-hidden="true"></span><span class="label">Mark designer</span></p>
             <h1 class="designer-title" id="designer-title">Design a mark.</h1>
           </div>
-          <p class="designer-intro">Write notation or click the free grid cells. Preview, parser feedback and the Signal square stay in place.</p>
+          <p class="designer-intro">Write notation or click the free grid cells. Preview, parser feedback and the Signal square stay in place; the notation is saved in the page address.</p>
           <a class="doc-link label designer-doc-link" href="#/docs/identity">Identity <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </header>
 
         <div class="designer-shell">
           <div class="designer-bar">
             <div class="designer-bar-info">
-              <p class="label">Canvas · 4 × 4 grid</p>
-              <p class="label editor-status" id="editor-status" role="status" aria-live="polite">3 shapes</p>
+              <p class="label">Canvas</p>
+              <p class="editor-status" id="editor-status" role="status" aria-live="polite">3 shapes</p>
             </div>
             <div class="designer-bar-controls">
-              <button class="control designer-grid-toggle" id="editor-grid-toggle" type="button" aria-pressed="true" aria-label="Toggle grid outlines" title="Toggle grid outlines">
+              <button class="control designer-grid-toggle" id="editor-grid-toggle" type="button" aria-pressed="true" aria-label="Grid outlines" title="Grid outlines">
                 <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M3 12h18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
                 <span class="control-label">Grid</span>
               </button>
@@ -1295,7 +1417,7 @@ no build step</code></pre>
             <div class="designer-stage">
               <div class="editor-canvas">
                 <div class="editor-preview">
-                  <svg id="kit-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+                  <svg id="mark-preview-svg" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
                     <rect width="32" height="32" rx="4" fill="currentColor"/>
                     <path fill="var(--bg)" d="M4 4H8.5V15H4Z M21.5 4A11 11 0 0 1 10.5 15V4Z M4 17H15V28H4Z"/>
                     <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
@@ -1303,28 +1425,28 @@ no build step</code></pre>
                   <div class="editor-cells" id="editor-cells"></div>
                 </div>
               </div>
-              <p class="editor-hint designer-stage-hint">Click free cells to toggle <code>sqr x,y</code>. Occupied cells outline in Signal; the Signal region stays fixed. Shapes may tuck under it.</p>
+              <p class="editor-hint designer-stage-hint">Click free cells to add or remove <code>sqr x,y</code>. Cells covered by another shape announce their state; the Signal region stays fixed. Shapes may tuck under it.</p>
             </div>
 
             <div class="designer-panel">
               <div class="editor-field-head">
-                <label class="label editor-field-label" for="kit-code">Notation</label>
-                <span class="label editor-field-note"><code>x1…x4</code> left → right · <code>y1…y4</code> top → bottom</span>
+                <label class="label editor-field-label" for="notation-input">Notation</label>
+                <span class="caption editor-field-note"><code>x1…x4</code> left → right · <code>y1…y4</code> top → bottom</span>
               </div>
-              <textarea class="editor-input" id="kit-code" rows="6" spellcheck="false" autocomplete="off" aria-describedby="editor-hint">arc 2-3,1-2 !br
+              <textarea class="editor-input" id="notation-input" rows="6" spellcheck="false" autocomplete="off" aria-describedby="editor-hint">arc 2-3,1-2 !br
 sqr 1,1-2
 sqr 1-2,3-4</textarea>
               <ul class="editor-errors" id="editor-errors" aria-live="polite"></ul>
               <div class="editor-foot">
-                <p class="editor-hint" id="editor-hint">One command per line or <code>;</code>-separated. Click a free cell to toggle <code>sqr x,y</code>.</p>
+                <p class="editor-hint" id="editor-hint">One command per line or <code>;</code>-separated. <code>#</code> starts a comment. Click free cells to toggle <code>sqr x,y</code>.</p>
                 <div class="editor-actions">
-                  <button class="btn btn-default btn-with-icon" type="button" id="kit-generate">
+                  <button class="btn btn-default btn-with-icon" type="button" id="notation-generate">
                     <svg class="icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg>
                     <span>Generate</span>
                   </button>
-                  <button class="btn btn-default btn-with-icon" type="button" id="kit-copy">
-                    <svg class="icon" id="kit-copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-                    <span id="kit-copy-label">Copy SVG</span>
+                  <button class="btn btn-default btn-with-icon" type="button" id="notation-copy">
+                    <svg class="icon" id="copy-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span id="copy-label">Copy SVG</span>
                   </button>
                 </div>
               </div>
@@ -1332,49 +1454,49 @@ sqr 1-2,3-4</textarea>
           </div>
 
           <section class="designer-reference" aria-label="Notation reference">
-            <div class="kit-options">
-              <div class="kit-option">
+            <div class="notation-options">
+              <div class="notation-option">
                 <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
                   <path fill="var(--bg)" d="M4 4H8.5V8.5H4Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
-                <div class="kit-option-text">
-                  <span class="kit-option-name">Sqr</span>
-                  <span class="kit-option-meta">sqr 1,1 · 4.5 × 4.5 cell</span>
+                <div class="notation-option-text">
+                  <span class="notation-option-name">Sqr</span>
+                  <span class="notation-option-meta">sqr 1,1 · 4.5 × 4.5 cell</span>
                 </div>
               </div>
-              <div class="kit-option">
+              <div class="notation-option">
                 <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
                   <path fill="var(--bg)" d="M4 4H28V8.5H4Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
-                <div class="kit-option-text">
-                  <span class="kit-option-name">Sqr, stretched</span>
-                  <span class="kit-option-meta">sqr 1-4,1 · stretched across cells</span>
+                <div class="notation-option-text">
+                  <span class="notation-option-name">Sqr, stretched</span>
+                  <span class="notation-option-meta">sqr 1-4,1 · stretched across cells</span>
                 </div>
               </div>
-              <div class="kit-option">
+              <div class="notation-option">
                 <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
                   <path fill="var(--bg)" d="M4 4H15L4 15Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
-                <div class="kit-option-text">
-                  <span class="kit-option-name">Tri</span>
-                  <span class="kit-option-meta">tri 1-2,1-2 !br · cuts bottom-right</span>
+                <div class="notation-option-text">
+                  <span class="notation-option-name">Tri</span>
+                  <span class="notation-option-meta">tri 1-2,1-2 !br · cuts bottom-right</span>
                 </div>
               </div>
-              <div class="kit-option">
+              <div class="notation-option">
                 <svg viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
                   <rect width="32" height="32" rx="4" fill="currentColor"/>
                   <path fill="var(--bg)" d="M4 4H15A11 11 0 0 1 4 15Z"/>
                   <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
                 </svg>
-                <div class="kit-option-text">
-                  <span class="kit-option-name">Arc</span>
-                  <span class="kit-option-meta">arc 1-2,1-2 !br · rounds bottom-right</span>
+                <div class="notation-option-text">
+                  <span class="notation-option-name">Arc</span>
+                  <span class="notation-option-meta">arc 1-2,1-2 !br · rounds bottom-right</span>
                 </div>
               </div>
             </div>
@@ -1395,14 +1517,15 @@ sqr 1-2,3-4</textarea>
       </div>
 
       <!-- ================================================ DOCUMENTATION VIEW -->
-      <div class="view view-docs" data-view-panel="docs" hidden>
+      <div class="view view-docs" data-view-panel="docs" tabindex="-1" hidden>
         <nav class="docs-mobile-nav" aria-label="Documentation"></nav>
-        <article class="doc" id="doc-article" aria-live="polite"></article>
+        <p class="visually-hidden" id="doc-status" role="status" aria-live="polite"></p>
+        <article class="doc" id="doc-article"></article>
       </div>
     </main>
   </div>
 
   <script src="vendor/marked.min.js"></script>
-  <script src="site.js"></script>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
