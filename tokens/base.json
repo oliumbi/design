@@ -99,8 +99,8 @@
   },
   "layout": {
     "max": { "$type": "dimension", "$value": "90rem", "$description": "1440px page frame" },
-    "prose": { "$type": "dimension", "$value": "31rem", "$description": "496px reading column at 16px ≈ 69 average English characters in Geist" },
-    "measure": { "$type": "dimension", "$value": "31rem", "$description": "Body reading measure in rem, not ch — ch is digit width, not average character width" },
+    "prose": { "$type": "dimension", "$value": "38rem", "$description": "608px reading column at 16px ≈ 80 average English characters in Geist" },
+    "measure": { "$type": "dimension", "$value": "38rem", "$description": "Body reading measure in rem, not ch — ch is digit width, not average character width" },
     "gridColumns": { "$type": "number", "$value": 12 },
     "gridGutter": { "$type": "dimension", "$value": "clamp(1rem, 1.8vw, 1.5rem)" },
     "gridMargin": { "$type": "dimension", "$value": "clamp(1.25rem, 4vw, 4rem)" },

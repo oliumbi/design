@@ -16,8 +16,8 @@ Space is not leftover. It is the first material, and the way the system gets to 
 | Gutter | `--grid-gutter` | `clamp(1rem, 1.8vw, 1.5rem)` (16–24px) |
 | Outer margin | `--grid-margin` | `clamp(1.25rem, 4vw, 4rem)` (20–64px) |
 | Page frame | `--layout-max` | `90rem` (1440px) |
-| Reading column | `--layout-prose` | `31rem` (496px ≈ 69 average English chars at 16px Geist) |
-| Measure | `--layout-measure` | `31rem` — defined in `rem`, not `ch` (`ch` is Geist's digit width, not average character width; `68ch` rendered ≈ 721px ≈ 100 characters) |
+| Reading column | `--layout-prose` | `38rem` (608px ≈ 80 average English chars at 16px Geist) |
+| Measure | `--layout-measure` | `38rem` — defined in `rem`, not `ch` (`ch` is Geist's digit width, not average character width; `68ch` rendered ≈ 721px ≈ 95 characters); text blocks cap at the measure, code/tables/math may use the full content column |
 
 Reference breakpoints (mirrored in `base.json` → `layout.breakpoints` and enforced by `npm run check`; media queries cannot read CSS variables, so restate them in your stack):
 
@@ -48,7 +48,7 @@ Spans are decisions, not defaults. Common compositions:
 Rules:
 - **Whitespace is intentional.** An empty column is not wasted — it is the pause between blocks. Never stretch a 5-column paragraph to 12 to "fill" the row.
 - **Alignment is absolute.** Elements share edges. Hairlines and text blocks start on the same grid line. Asymmetry is welcome as long as the edges agree.
-- **Text measure beats span.** A paragraph inside a 7-column block still stops at `--layout-measure` / `--layout-prose` (31rem ≈ 69 average English characters at 16px Geist; target 60–72, never `ch`).
+- **Text measure beats span.** A paragraph inside a 7-column block still stops at `--layout-measure` / `--layout-prose` (38rem ≈ 80 average English characters at 16px Geist; 74–88 target, 45–90 allowed, never `ch`). Code blocks, tables and display math may span the wider content column.
 - **Vertical order is linear.** One idea per row, one job per section, top to bottom.
 - **Left-align** headings and prose. Numeric columns may right-align.
 

@@ -11,7 +11,7 @@ import path from "node:path";
 import { BrowserSession, startStaticServer, findBrowser } from "./lib/cdp.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SHOWCASE_TITLE = "design.oliumbi — Design Language · v0.12";
+const SHOWCASE_TITLE = "design.oliumbi — Design Language · v0.13";
 const DEFAULT_NOTATION = "arc 2-3,1-2 !br\nsqr 1,1-2\nsqr 1-2,3-4";
 
 const browserPath = findBrowser();
@@ -332,8 +332,8 @@ try {
     assertEqual(info.activeId, "docs-cover-title", "docs index focuses its cover heading");
     assertEqual(info.liveOnArticle, null, "#doc-article must not be aria-live");
     assertEqual(info.status, "status", "small doc status region exists");
-    assertEqual(info.indexLinks, 30, "docs index lists 30 documents");
-    assert(info.sidebarLinks >= 31, "sidebar includes index + 30 docs");
+    assertEqual(info.indexLinks, 31, "docs index lists 31 documents");
+    assert(info.sidebarLinks >= 32, "sidebar includes index + 31 docs");
 
     await gotoDoc("color", "Color");
     info = await browser.call(() => ({
@@ -913,7 +913,7 @@ try {
   });
 
   /* ---------- 6. Rendered measure ----------------------------------------- */
-  await test("Reading measure renders at ≈ 60–72 average characters at 16px Geist", async () => {
+  await test("Reading measure renders at ≈ 76–84 average characters at 16px Geist", async () => {
     await setViewport(1280, 900);
     await openBase();
     const measure = await browser.call(() => {
@@ -935,12 +935,12 @@ try {
       };
     });
     assert(measure.hasGeist, "Geist font is loaded");
-    assertEqual(measure.measureToken, "31rem", "--layout-measure token is 31rem");
-    assertEqual(measure.proseToken, "31rem", "--layout-prose token is 31rem");
-    assertEqual(Math.round(measure.maxWidth), 496, ".prose max-width resolves to 496px");
+    assertEqual(measure.measureToken, "38rem", "--layout-measure token is 38rem");
+    assertEqual(measure.proseToken, "38rem", "--layout-prose token is 38rem");
+    assertEqual(Math.round(measure.maxWidth), 608, ".prose max-width resolves to 608px");
     assert(
-      measure.charsPerLine >= 60 && measure.charsPerLine <= 72,
-      `rendered measure ${measure.charsPerLine.toFixed(1)} chars/line outside 60–72 (avg char ${measure.avgWidth.toFixed(2)}px)`
+      measure.charsPerLine >= 74 && measure.charsPerLine <= 88,
+      `rendered measure ${measure.charsPerLine.toFixed(1)} chars/line outside 74–88 (avg char ${measure.avgWidth.toFixed(2)}px)`
     );
     assert(parseFloat(measure.maxWidth) / 16 !== 68 * 9.6, "measure is not ch-derived");
     await gotoDoc("color", "Color");
@@ -948,8 +948,8 @@ try {
       const p = document.querySelector("#doc-article .doc-body p");
       return { maxWidth: parseFloat(getComputedStyle(p).maxWidth), width: p.getBoundingClientRect().width };
     });
-    assertEqual(Math.round(docMeasure.maxWidth), 496, "documentation paragraph max-width uses --layout-measure");
-    assert(docMeasure.width <= 496.5, "documentation paragraph does not exceed the measure");
+    assertEqual(Math.round(docMeasure.maxWidth), 608, "documentation paragraph max-width uses --layout-measure");
+    assert(docMeasure.width <= 608.5, "documentation paragraph does not exceed the measure");
   });
 
   /* ---------- 7. Responsive widths ---------------------------------------- */
@@ -1100,7 +1100,7 @@ try {
     assert(info.display !== "none", "docs mobile nav visible at 320px");
     assertEqual(info.scrollbarWidth, "auto", "docs mobile nav must not hide its scrollbar");
     assert(["auto", "scroll"].includes(info.overflowX), "docs mobile nav scrolls horizontally");
-    assertEqual(info.links, 31, "docs mobile nav lists index + 30 docs");
+    assertEqual(info.links, 32, "docs mobile nav lists index + 31 docs");
     assertEqual(info.sidebarDisplay, "none", "sidebar hidden below 75rem");
     await setViewport(1280, 900);
     await gotoHash("#/docs", waitDocsIndex);

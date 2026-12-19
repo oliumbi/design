@@ -91,10 +91,10 @@
   --layout-max: 90rem;
   /* Reading measure is defined in rem on purpose: `ch` is the width of the
      digit "0" in Geist, not the average character width, so 68ch rendered
-     ~721px (~100 average characters). 31rem = 496px at 16px Geist ≈ 69
-     average English characters (target 60–72; Butterick's 45–90). */
-  --layout-prose: 31rem;
-  --layout-measure: 31rem;
+     ~721px (~100 average characters). 38rem = 608px at 16px Geist ≈ 80
+     average English characters (within Butterick's 45–90; widened in v0.13). */
+  --layout-prose: 38rem;
+  --layout-measure: 38rem;
   --grid-columns: 12;
   --grid-gutter: clamp(1rem, 1.8vw, 1.5rem);
   --grid-margin: clamp(1.25rem, 4vw, 4rem);

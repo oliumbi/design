@@ -123,7 +123,7 @@ const groups = DOCS.map((d) => d.group).filter((g, i, arr) => i === 0 || arr[i -
 check(new Set(groups).size === groups.length, `Registry groups must be contiguous; got ${groups.join(" / ")}`);
 const readme = read("README.md");
 const agents = read("AGENTS.md");
-const adrLatest = read("docs/decisions/0012-open-questions-resolved-fhnw-refinement-and-mark.md");
+const adrLatest = read("docs/decisions/0013-reading-measure-global-header-and-first-class-feedback.md");
 const indexHtml = read("site/index.html");
 check(readme.includes(`> ${VERSION} ·`), `README version marker must be "> ${VERSION} ·"`);
 check(agents.includes(`Current version: **${VERSION}**`), `AGENTS must state Current version: **${VERSION}**`);
@@ -138,7 +138,7 @@ check(!/29 documents/.test(readme) && !/29 documents/.test(adrLatest), "Stale 29
 okLine(`registry covers ${DOCS.length} documents, version ${VERSION}, count ${DOCS.length}`);
 
 /* ---------- 3. Open questions canonical list ----------------------------- */
-section("Canonical open questions (README, Showcase, ADR 0012)");
+section("Canonical open questions (README, Showcase, ADR 0013)");
 const EXPECTED_OPEN_QUESTIONS = [
   "Apps adapter",
   "Atmosphere in real screens",
@@ -158,10 +158,10 @@ const readmeTitles = [...readmeOpen.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((m) =>
 const showcaseQuestions = [...indexHtml.matchAll(/<span class="open-q">([\s\S]*?)<\/span>/g)].map((m) =>
   m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
 );
-check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0012 open questions mismatch: ${JSON.stringify(adrTitles)}`);
+check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0013 open questions mismatch: ${JSON.stringify(adrTitles)}`);
 check(JSON.stringify(readmeTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `README open questions mismatch: ${JSON.stringify(readmeTitles)}`);
 check(JSON.stringify(showcaseQuestions) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `Showcase open questions mismatch: ${JSON.stringify(showcaseQuestions)}`);
-okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0012`);
+okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0013`);
 
 /* ---------- 4. Token sync: base.json <-> tokens.css ---------------------- */
 section("Token sync (base.json manifest ↔ tokens.css)");
@@ -557,7 +557,7 @@ check(/^\d+(\.\d+)?rem$/.test(remMeasure), `--layout-measure must be a rem value
 check(/^\d+(\.\d+)?rem$/.test(remProse), `--layout-prose must be a rem value, got ${remProse}`);
 check(base.layout.measure.$value === remMeasure && base.layout.prose.$value === remProse, "base.json measure/prose must match tokens.css");
 const measurePx = parseFloat(remMeasure) * 16;
-check(measurePx >= 450 && measurePx <= 560, `Measure ${measurePx}px is outside the 60–72 average-character window heuristic`);
+check(measurePx >= 560 && measurePx <= 660, `Measure ${measurePx}px is outside the widened 74–88 average-character window heuristic`);
 const readingSelectors = [".prose", ".hero-lede", ".section-intro", ".principle-text", ".note-line", ".note-text", ".doc-body p", ".doc-lead", ".docs-cover-lead", ".designer-intro", ".editor-hint", ".corner-key-copy p", ".mark-role", ".doc-body p,"];
 for (const sel of readingSelectors.slice(0, -1)) {
   const rules = siteRules.filter((r) => r.selector.split(",").map((s) => s.trim()).includes(sel));

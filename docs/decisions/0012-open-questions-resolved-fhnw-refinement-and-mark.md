@@ -5,6 +5,8 @@
 - **Amends:** [0011 · Review fixes](0011-review-fixes-tokens-language-and-verification.md), [0010 · Base-layer product screens](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md), [0006 · Notation v2](0006-notation-v2-mark-designer-documentation-rework-and-icons.md)
 - **Supersedes:** —
 
+> **Amended by [0013](0013-reading-measure-global-header-and-first-class-feedback.md).** Reading measure widens to 38rem; one global header replaces the module strip and separate cheatsheet header; summaries keep `On this page` always visible, code blocks become lifted with language labels, `Context` becomes a structured overview, quiz result feedback becomes a first-class callout and the cheatsheet uses a compact meta strip.
+
 ## Context
 
 The v0.11 review left fourteen open questions. They have now been answered, three remaining deferred. At the same time a design pass on the reference study product (`fhnw.oliumbi`) found practical problems in the hub overview, navigation, quiz and cheatsheet flow, and a new mark notation for `fhnw.oliumbi` was supplied.

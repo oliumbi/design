@@ -3859,7 +3859,16 @@ body[data-view="designer"] .layout {
 
 .code-block pre {
   margin-block: 0;
+  padding-top: calc(var(--control-height) + var(--space-3));
   padding-right: calc(var(--control-height) + var(--space-5));
+}
+
+.code-block .code-lang {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-5);
+  z-index: var(--z-content);
+  color: var(--fg-muted);
 }
 
 /* Always-visible 44px copy control; fixed footprint, reserved pre padding. */

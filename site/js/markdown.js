@@ -106,7 +106,7 @@ export function renderMarkdown(markdown, doc, { parseMarkdown } = {}) {
     }
   });
 
-  // Copyable code blocks: wrap the pre and add the always-visible copy control.
+  // Copyable code blocks: wrap the pre, add the language label and the always-visible copy control.
   container.querySelectorAll("pre").forEach((pre) => {
     const code = pre.querySelector("code");
     const isCopyable = Boolean(code && code.textContent.trim().length > 0);
@@ -114,6 +114,12 @@ export function renderMarkdown(markdown, doc, { parseMarkdown } = {}) {
     wrap.className = "code-block";
     pre.replaceWith(wrap);
     wrap.appendChild(pre);
+    const langClass = Array.from(code?.classList ?? []).find((name) => name.startsWith("language-"));
+    const langLabel = langClass ? langClass.slice("language-".length) : "Code";
+    const label = document.createElement("span");
+    label.className = "label code-lang";
+    label.textContent = langLabel;
+    wrap.appendChild(label);
     if (!isCopyable) return;
     const { button, status } = createCopyControl();
     wrap.append(button, status);
