@@ -15,7 +15,7 @@ export const NOTATION_ADJACENT = Object.freeze({ tl: ["tr", "bl"], tr: ["tl", "b
 export const NOTATION_PRESETS = Object.freeze({
   design: "tri 1-2,1-2 !bl\nsqr 1,2\nsqr 3,1\nsqr 3,2\nsqr 4,1-2\narc 1-2,3-4 !tr",
   apps: "arc 1-2,1-2 !bl\nsqr 3-4,1-2\nsqr 1-2,3-4",
-  fhnw: "sqr 1-4,1\ntri 1-2,3-4 !tr",
+  fhnw: "arc 1-2,1-2 !tl\nsqr 3,2\nsqr 3-4,1\ntri 1-2,3-4 !br",
 });
 
 export const DEFAULT_NOTATION = "arc 2-3,1-2 !br\nsqr 1,1-2\nsqr 1-2,3-4";

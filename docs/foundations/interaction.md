@@ -29,7 +29,7 @@ Every interactive element must define all five states before it is considered do
 - The error area belongs to the form whether or not an error is showing. An error message that pushes the field, button or following content down is a defect — but **reserved space is invisible when empty**: render nothing (no border, background or permanent "No errors." placeholder) until there is a real message.
 - **Inspection overlays are toggles.** Editor guides such as grid/cell outlines switch off to show the clean artifact; hover and focus still reveal the target without changing the artifact. Never bake inspection guides permanently into a preview.
 - Measure the region in its default, invalid and longest-content states; if anything moves, reserve more space or shorten the state.
-- Practical reserves: search status + results regions, quiz shell minimum height, cheatsheet overflow status band, fixed 44px copy control, timeline readout lines, tabular counters.
+- Practical reserves: search status + results regions, quiz shell minimum height, cheatsheet overflow status line, fixed 44px copy control, timeline readout lines, tabular counters.
 - Animate progress with `transform: scaleX()` (never `width`); borders count against measured control height — outer wrappers with borders grow by `2 × hairline` so inner targets stay at `--control-height`.
 
 ## Targets
@@ -73,7 +73,7 @@ All control boundaries (buttons, inputs, segmented controls, toggle/replay contr
 - **Source links open in a new tab** (`target="_blank" rel="noopener noreferrer"`, with an accessible new-tab hint) so unfinished quiz state is never destroyed by navigation.
 - Self-assessment (flipcards) uses Default + Ghost actions — no visual bias toward "known".
 - Focus moves deliberately on re-render: prompt/question heading on navigation, feedback after checking, results heading on completion. Controls never silently lose focus to `body`.
-- **Stable action dock:** step-based workspaces reserve a bottom action slot with fixed minimum height and a stable primary-button footprint. Selecting an option, checking, showing feedback and advancing change only the content above; the button never jumps or scrolls away. On desktop the workspace spans available width and fills the viewport with the content pane scrolling internally in short windows; on mobile the dock is sticky in normal page scroll. Base-layer first: no wrapper cards around options, feedback or content.
+- **Stable top action bar (fhnw-local):** the reference quiz workspace reserves a top action bar with fixed minimum height and a stable primary-button footprint (15rem on desktop; full-width on mobile). Selecting an option, checking, showing feedback and advancing change only the question content below; the button never jumps, resizes or scrolls away. On desktop the workspace spans available width and fills the viewport with the content pane scrolling internally in short windows; on mobile the bar stacks meta above the action and sticks under the fixed top bar while the page scrolls. Base-layer first: no wrapper cards around options, feedback or content.
 - Bars animate `transform: scaleX()` with `--ease-out`; cards reserve a minimum stage height so advancing does not jump the footer. Results offer retry-wrong (Signal when wrong answers exist), restart and a clear exit, plus a review list that links back to every question.
 
 ## Code blocks & copy control
@@ -138,4 +138,4 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 - [ ] Selection is neutral; correctness pairs status color + glyph + label + text; code copy controls are always visible, 44px and fixed-size; progress uses transform, never width
 - [ ] Disabled filled actions demote to a readable neutral state; control boundaries use `--line-control` and composite to ≥ 3:1 on their surface; focus in inverse blocks uses `--focus-inverse`
 - [ ] Mark designer exposes 16 cells (12 free + 4 fixed Signal), truthful add/remove/covered states, ≥ 44px targets, Copy SVG disabled on errors, notation persisted/deep-linked
-- [ ] Learning workspaces allow jump/review, shuffle choices with remapped answers, open sources in a new tab, preserve state, move focus deliberately and keep post-answer markers readable; the stable action dock keeps its button footprint across every state and scrolls content above it
+- [ ] Learning workspaces allow jump/review, shuffle choices with remapped answers, open sources in a new tab, preserve state, move focus deliberately and keep post-answer markers readable; the primary step action keeps a fixed footprint across states and stays anchored while content scrolls below (fhnw: stable top action bar, stacked/sticky on mobile)

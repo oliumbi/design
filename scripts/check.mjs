@@ -123,7 +123,7 @@ const groups = DOCS.map((d) => d.group).filter((g, i, arr) => i === 0 || arr[i -
 check(new Set(groups).size === groups.length, `Registry groups must be contiguous; got ${groups.join(" / ")}`);
 const readme = read("README.md");
 const agents = read("AGENTS.md");
-const adr0011 = read("docs/decisions/0011-review-fixes-tokens-language-and-verification.md");
+const adrLatest = read("docs/decisions/0012-open-questions-resolved-fhnw-refinement-and-mark.md");
 const indexHtml = read("site/index.html");
 check(readme.includes(`> ${VERSION} ·`), `README version marker must be "> ${VERSION} ·"`);
 check(agents.includes(`Current version: **${VERSION}**`), `AGENTS must state Current version: **${VERSION}**`);
@@ -132,28 +132,17 @@ check(indexHtml.includes(`<span class="brand-version">${VERSION}</span>`), "site
 check(indexHtml.includes(`${VERSION} · Living spec`), "site/index.html hero/footer version mismatch");
 check(indexHtml.includes(`This is ${VERSION}`), "site/index.html draft section version mismatch");
 check(readme.includes(`${DOCS.length} documents`), `README must state ${DOCS.length} documents`);
-check(adr0011.includes(`**${DOCS.length} documents**`), `ADR 0011 must state **${DOCS.length} documents**`);
+check(adrLatest.includes(`**${DOCS.length} documents**`), `Latest ADR must state **${DOCS.length} documents**`);
 check(!/v0\.10/.test(readme) && !/v0\.10/.test(agents) && !/v0\.10/.test(indexHtml), "Stale v0.10 reference in README/AGENTS/site index");
-check(!/27 documents/.test(readme) && !/27 documents/.test(adr0011), "Stale 27 documents count");
+check(!/29 documents/.test(readme) && !/29 documents/.test(adrLatest), "Stale 29 documents count");
 okLine(`registry covers ${DOCS.length} documents, version ${VERSION}, count ${DOCS.length}`);
 
 /* ---------- 3. Open questions canonical list ----------------------------- */
-section("Canonical open questions (README, Showcase, ADR 0011)");
+section("Canonical open questions (README, Showcase, ADR 0012)");
 const EXPECTED_OPEN_QUESTIONS = [
   "Apps adapter",
-  "Data visualization",
-  "Imagery and illustration",
-  "Pattern documentation scope",
   "Atmosphere in real screens",
-  "Documentation search, print and versioning",
-  "Slides and A4 templates",
   "Notation tooling",
-  "Progressive enhancement",
-  "Shared study components",
-  "Dark-only product boundary",
-  "Icons and commands growth",
-  "Stable action dock adoption",
-  "Signature-move vocabulary pruning",
 ];
 function extractSection(text, heading) {
   const start = text.indexOf(heading);
@@ -162,17 +151,17 @@ function extractSection(text, heading) {
   const next = rest.search(/\n## /);
   return next === -1 ? rest : rest.slice(0, next);
 }
-const adrOpen = extractSection(adr0011, "## Open questions");
+const adrOpen = extractSection(adrLatest, "## Open questions");
 const readmeOpen = extractSection(readme, "## Open questions");
 const adrTitles = [...adrOpen.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((m) => m[1].trim());
 const readmeTitles = [...readmeOpen.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((m) => m[1].trim());
 const showcaseQuestions = [...indexHtml.matchAll(/<span class="open-q">([\s\S]*?)<\/span>/g)].map((m) =>
   m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
 );
-check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0011 open questions mismatch: ${JSON.stringify(adrTitles)}`);
+check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0012 open questions mismatch: ${JSON.stringify(adrTitles)}`);
 check(JSON.stringify(readmeTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `README open questions mismatch: ${JSON.stringify(readmeTitles)}`);
 check(JSON.stringify(showcaseQuestions) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `Showcase open questions mismatch: ${JSON.stringify(showcaseQuestions)}`);
-okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0011`);
+okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0012`);
 
 /* ---------- 4. Token sync: base.json <-> tokens.css ---------------------- */
 section("Token sync (base.json manifest ↔ tokens.css)");

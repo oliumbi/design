@@ -83,8 +83,8 @@ Notation examples, each rendered in the top-left of the grid (tiles in `identity
     <tr>
       <td><img src="../../identity/marks/fhnw.oliumbi.svg" width="44" height="44" alt="fhnw.oliumbi mark"></td>
       <td><strong>fhnw.oliumbi</strong></td>
-      <td class="notation-cell"><code>sqr 1-4,1</code><br><code>tri 1-2,3-4 !tr</code></td>
-      <td>A full-width line above a sharp turn: notes, summaries, checks. The personal learning tool.</td>
+      <td class="notation-cell"><code>arc 1-2,1-2 !tl</code><br><code>sqr 3,2</code><br><code>sqr 3-4,1</code><br><code>tri 1-2,3-4 !br</code></td>
+      <td>A rounded corner, stepped blocks and a cut turn: structure that turns. The personal learning tool.</td>
     </tr>
   </tbody>
 </table>

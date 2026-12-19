@@ -169,9 +169,14 @@ All pairs are computed from the formulas above in WCAG 2.x relative luminance an
 
 **Surface and composite rules:** small text uses `--fg-muted` on `--bg-subtle`, `--surface` and `--surface-raised`; `--fg-subtle` is verified on `--bg` (4.8 dark / 6.0 light) but drops to **4.41:1 on `--surface` in dark mode**. Translucent `--line` / `--line-strong` borders composite to only **1.30–1.38** (line) and **1.81–2.23** (line-strong) — hairlines/dividers, never control boundaries. **`--line-control`** is opaque and clears 3:1 on every surface (minimum 3.87 on dark `--surface-raised`). **`--focus-inverse`** clears 3:1 on `--inverse-bg` (5.55 dark / 8.07 light) where `--focus` fails in dark mode (2.22). Disabled Signal actions use `--surface` + `--line-control` + `--fg-muted` (6.9/9.6) at full opacity. Changing a root or formula requires re-running `npm run check`.
 
+## Data & imagery
+
+- **Charts, tables and sparklines:** neutral monochrome series; at most one Signal-highlighted series or key point. Status colors appear only for real status, always with glyph + label + text.
+- **Photography and illustration:** treat photography as ink/paper **duotone or halftone**; no glossy full-color photography by default. Illustrations use flat ink/paper geometric forms.
+
 ## Dark-only products
 
-Dark is the default and light remains a first-class opt-in. A product may deliberately commit to **always dark** when its context is single and focused (for example a personal exam-prep workspace): fix `data-theme="dark"` and `color-scheme: dark`, consume the dark semantic tokens only, and ship no theme switch, stored preference or light-mode branches. Record the decision in the product ADR/readme so it is a deliberate choice; other products keep both modes ([0009](../decisions/0009-product-components-dark-products-and-study-flow.md)).
+Dark is the default and light remains a first-class opt-in. Any product may deliberately commit to **always dark** by explicit decision (ADR 0012): fix `data-theme="dark"` and `color-scheme: dark`, consume the dark semantic tokens only, and ship no theme switch, stored preference or light-mode branches. Record the decision in the product ADR/readme so it is a deliberate choice; other products keep both modes ([0009](../decisions/0009-product-components-dark-products-and-study-flow.md)).
 
 ## Atmosphere — Signal made air
 
@@ -197,5 +202,4 @@ Fixed colors beyond the three roots · raw hex/oklch values in product code · s
 
 ## Open
 
-- Data-visualization palette: monochrome series + one Signal series? Undecided.
-- Atmosphere pool positions and grain strength need refinement against real screens.
+- Atmosphere pool positions and grain strength in real screens (revisit with the next product).

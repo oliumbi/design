@@ -8,7 +8,7 @@ Marks for the `.oliumbi` family. Every mark is the same 32-unit tile on a **4 ×
 |---|---|---|---|
 | [`marks/design.oliumbi.svg`](marks/design.oliumbi.svg) | design.oliumbi | `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr` | The whole grid in one mark — triangle, small square, loose cells, bar and a rounded corner |
 | [`marks/apps.oliumbi.svg`](marks/apps.oliumbi.svg) | apps.oliumbi | `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4` | Three modules and one softened corner — a suite of tools |
-| [`marks/fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | `sqr 1-4,1` · `tri 1-2,3-4 !tr` | A full-width line above a sharp turn — notes, summaries, checks |
+| [`marks/fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | `arc 1-2,1-2 !tl` · `sqr 3,2` · `sqr 3-4,1` · `tri 1-2,3-4 !br` | A rounded corner, stepped blocks and a cut turn — structure that turns |
 
 ## Notation
 

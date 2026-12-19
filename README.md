@@ -2,7 +2,7 @@
 
 **A design language for all kinds of design — consistent, calm, angular, essence-first. A shared reference for people and AI systems.**
 
-> v0.11 · Living spec, deliberately unfinished.
+> v0.12 · Living spec, deliberately unfinished.
 
 `design.oliumbi` is not a component library. It is a living spec made of written principles and taste, three color roots with everything else derived in OKLCH, an AI contract, a written mark notation with a live editor, layout and flow foundations, and a reference site that is both **showcase** and **documentation**: the same Markdown files in `docs/` rendered inside the design.
 
@@ -40,7 +40,7 @@ npx serve .
 ```
 
 - **Showcase** is the living visual proof: principles, live colors and derivations, the atmosphere, type, grid, motion, interaction, the written-mark identity and wordmark pairings, voice, working draft.
-- **Documentation** renders the actual Markdown files from this repo (`README.md`, `docs/**`, `AGENTS.md`) inside the same design — 29 documents with a roomy numbered sidebar, working breadcrumbs, numbered chapters, in-page TOC, a stable document timeline and an atmosphere cover on the index.
+- **Documentation** renders the actual Markdown files from this repo (`README.md`, `docs/**`, `AGENTS.md`) inside the same design — 30 documents with a roomy numbered sidebar, working breadcrumbs, numbered chapters, in-page TOC, a stable document timeline and an atmosphere cover on the index.
 - **Mark designer** is the live notation editor in its own tab (`#/designer`): on desktop a full-viewport, single-purpose workspace built as one connected surface — workspace bar (status, toggleable Grid overlay, Family presets), large preview stage, borderless first-class notation editor, flat reference strip with a 2 × 2 corner key (`!tl` top-left …), reserved feedback that stays invisible while valid. Type `sqr`, `tri`, `arc` (with `#` comments), click the 4 × 4 grid cells (12 free + 4 fixed Signal cells), load presets, generate valid marks and copy a standalone SVG. Notation persists in the address (`#/designer?notation=…`) and storage; Copy SVG stays disabled while errors exist.
 - Top bar: **Showcase / Documentation / Mark designer**, **Grid** overlay (hidden by default; Showcase only), **Dark / Light**, and a Signal reading-progress line. Dark is the default mode.
 
@@ -54,21 +54,22 @@ npx serve .
 | **Color** | Three roots — `--ink #0c0b0a`, `--paper #f6f4f1`, `--signal #f75800`. Every semantic, status and atmosphere color is an OKLCH formula on those roots; dark-first, light opt-in. `--line-control` (opaque, ≥ 3:1) bounds controls; `--focus-inverse` keeps focus visible in inverse blocks |
 | **Type** | Interface voice: **Geist** + **Geist Mono**. Editorial voice: **Newsreader** + **Geist Mono**. Reading measure is `31rem` (≈ 69 average characters at 16px Geist), not `ch` |
 | **Language** | UI chrome is one language (English for `design.oliumbi` and `fhnw.oliumbi`); content keeps its module/exam language (German by default) with `<html lang="en">` and `lang` on content regions |
+| **Data & imagery** | Charts use neutral monochrome series plus at most one Signal-highlighted series or key point; status colors only for real status. Photography uses ink/paper duotone or halftone; illustrations stay flat ink/paper geometry (ADR 0012) |
 | **Shape** | `--radius-none` for structure & lattice cells, `--radius-sm` 4px for controls, `--radius-md` 8px for standalone cards/panels/overlays, `--radius-full` circles only. No shadows, no pills |
 | **Atmosphere** | One Signal-built field: `--atmosphere-core/deep/bright/soft` derived from `--signal`, over ink, with blur and grain. Static scenery, max one per view — no presets, no second hue |
 | **Grid** | Quiet grid: 12 columns, fluid gutters/margins, generous whitespace; grid overlay only as inspection tool |
 | **Motion** | Precise & quiet: 90–480ms tokens, crisp ease-out; open signature vocabulary — **Rule draw**, **Block reveal**, **Step-in**, **Wipe reveal** — with documented playroom for new moves. Content is visible at frame 0; no load reveals, no layout-property animation |
-| **Identity** | 32-unit tile on a 4 × 4 grid (4.5-unit cells, 2-unit gutters); fixed 11 × 11 Signal square at `x3–4, y3–4`; three-letter notation `sqr` (cell or stretched rectangle), `tri !corner`, `arc !corner`; 91 base shapes; design = `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr`, apps = `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4`, fhnw = `sqr 1-4,1` · `tri 1-2,3-4 !tr`. Wordmark: six pairings of two different voices |
+| **Identity** | 32-unit tile on a 4 × 4 grid (4.5-unit cells, 2-unit gutters); fixed 11 × 11 Signal square at `x3–4, y3–4`; three-letter notation `sqr` (cell or stretched rectangle), `tri !corner`, `arc !corner`; 91 base shapes; design = `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr`, apps = `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4`, fhnw = `arc 1-2,1-2 !tl` · `sqr 3,2` · `sqr 3-4,1` · `tri 1-2,3-4 !br`. Wordmark: six pairings of two different voices |
 | **Icons** | **Lucide** line icons only — 24-grid, stroke 2, currentColor, 14–16px inline / 16–20px nav; status glyphs stay geometric shapes |
 | **Layout & flow** | Composition rules, page anatomy, deck/document/print presentation (`layout.md`); entrance → orientation → action → feedback → exit, states, forms, search, assessment (quiz) and print flows, threshold moments (`userflow.md`) |
-| **Task & study flow** | Product components from tokens, base-layer-first task screens, typographic module index, compact task headers, workflow-weighted navigation, module hub atmosphere cover, full-width quiz workspace with stable action dock, navigator/shuffled choices/review, deliberate dark-only products and efficiency-first cheatsheet artifacts (ADR 0009, 0010; `layout.md`, `userflow.md`, `interaction.md`) |
+| **Task & study flow** | Product components from tokens, base-layer-first task screens, typographic module index, compact task headers, workflow-weighted navigation, contained module hub atmosphere cover with distinct summary/quiz/cheatsheet elements, consistent module strip, full-width quiz workspace with stable top action bar (fhnw-local), navigator/shuffled choices/review, deliberate dark-only products and efficiency-first cheatsheet artifacts (ADR 0009–0012; `layout.md`, `userflow.md`, `interaction.md`) |
 | **Print & content** | Paper mode tokens under `@media print`; only intended artifacts print — dense A4 cheatsheets are efficiency-first monochrome print artifacts with optional exam-mandated fonts and extra-column overflow detection; math (KaTeX) is content, tables wrap in focusable scroll containers, code blocks carry always-visible 44px Lucide copy controls with reserved padding and textual state (`layout.md`, `typography.md`, `interaction.md`) |
 | **Performance** | Budgets at p75: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; self-hosted variable fonts, content visible at frame 0, static atmosphere blur/grain kept to scenery (`performance.md`) |
 | **Verification** | `npm run check` (static checks + Node unit tests + headless Chrome end-to-end) and `npm test` (unit): links, registry, version/doc counts, token sync, contrast matrix, raw-value lint, measure, language/labels, responsive and accessibility behavior |
 
-Details and rationale: [`docs/decisions/0011-review-fixes-tokens-language-and-verification.md`](docs/decisions/0011-review-fixes-tokens-language-and-verification.md) (amends [`0010`](docs/decisions/0010-base-layer-screens-stable-docks-and-motion-vocabulary.md) and [`0009`](docs/decisions/0009-product-components-dark-products-and-study-flow.md)), building on [`0008`](docs/decisions/0008-mark-designer-surface-overlay-and-corner-documentation.md), [`0007`](docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md), and the chain through [`0006`](docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md), [`0005`](docs/decisions/0005-gutters-and-docs-navigation.md), [`0004`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md), [`0003`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md), [`0002`](docs/decisions/0002-language-identity-and-derivation.md) and [`0001`](docs/decisions/0001-foundation.md).
+Details and rationale: [`docs/decisions/0012-open-questions-resolved-fhnw-refinement-and-mark.md`](docs/decisions/0012-open-questions-resolved-fhnw-refinement-and-mark.md) (resolves the open questions and refines fhnw; amends [`0011`](docs/decisions/0011-review-fixes-tokens-language-and-verification.md), [`0010`](docs/decisions/0010-base-layer-screens-stable-docks-and-motion-vocabulary.md) and [`0006`](docs/decisions/0006-notation-v2-mark-designer-documentation-rework-and-icons.md)), building on the v0.11 review, [`0008`](docs/decisions/0008-mark-designer-surface-overlay-and-corner-documentation.md) and [`0007`](docs/decisions/0007-mark-designer-workspace-and-fhnw-field-test.md), and the chain through [`0005`](docs/decisions/0005-gutters-and-docs-navigation.md), [`0004`](docs/decisions/0004-grid-notation-color-tiles-wordmark-voices.md), [`0003`](docs/decisions/0003-atmosphere-kit-and-bolder-surface.md), [`0002`](docs/decisions/0002-language-identity-and-derivation.md) and [`0001`](docs/decisions/0001-foundation.md).
 
-The `fhnw` repository is the reference study-tool adapter: it copies tokens + fonts into a vanilla `markdown-it` build with the `fhnw` mark and wordmark and is deliberately always dark with English chrome around content in its module/exam language (German by default, even when source material is English; content regions carry `lang` attributes derived from module metadata). The adapter has adopted the v0.11 tokens, language tags and check layer. Its workflow is module index → hub with one atmosphere cover (Summaries, Quizzes, Cheatsheet) → compact reader → full-width dedicated quiz workspace with stable action dock (navigator, shuffled options, review, new-tab sources) → efficiency-first A4 cheatsheet artifact; Agent context & sources stays as one quiet verification link. Findings and resolved gaps are recorded in ADRs 0007–0011.
+The `fhnw` repository is the reference study-tool adapter: it copies tokens + fonts into a vanilla `markdown-it` build with the `fhnw` mark and wordmark and is deliberately always dark with English chrome around content in its module/exam language (German by default, even when source material is English; content regions carry `lang` attributes derived from module metadata). The adapter follows the current spec (tokens, language tags and check layer) with the v0.12 fhnw refinement. Its workflow is module index → hub with a contained atmosphere cover and differentiated summaries, quiz cards and cheatsheet artifact → compact reader → quiz workspace with a stable top action bar (navigator, shuffled options, review, new-tab sources) → efficiency-first A4 cheatsheet with a compact header; Agent context & sources stays as one quiet verification link. Findings and resolved gaps are recorded in ADRs 0007–0012.
 
 ## How to use it in a project
 
@@ -94,22 +95,11 @@ tokens/base.json + tokens/tokens.css  →  docs/  →  site/  →  identity/ (if
 - **Nothing is final yet.** Open questions live in the latest ADR and at the end of the Showcase.
 - **Run `npm run check`** before committing: it verifies links, tokens, contrast, labels, measure, encoding and browser behavior.
 
-## Open questions (v0.11)
+## Open questions (v0.12)
 
-- **Apps adapter** — apps uses Tailwind v4 + TanStack/Base UI; how does the design.oliumbi adapter look there? fhnw's vanilla adapter is concrete.
-- **Data visualization** — monochrome series plus one Signal series? Charts, tables, sparklines.
-- **Imagery and illustration** — photography treatment (duotone or halftone) and illustration rules.
-- **Pattern documentation scope** — dialogs, tables, forms, toasts: how much guidance belongs here versus in projects?
-- **Atmosphere in real screens** — pool positions and grain strength against Studio's login; print/halftone grain; large-panel performance.
-- **Documentation search, print and versioning** — search, print/PDF output and versioning.
-- **Slides and A4 templates** — slides and full A4 document templates beyond cheatsheets.
-- **Notation tooling** — a small shared parser and editor so code, documentation and print use one implementation of the notation.
-- **Progressive enhancement** — static quizzes and search need JavaScript today; what should work without it?
-- **Shared study components** — portable navigator and quiz behavior shared across learning products?
-- **Dark-only product boundary** — which focused products may commit to always dark, and how is that recorded per product?
-- **Icons and commands growth** — when (if ever) to add custom icons; whether `sqr`, `tri`, `arc` need a fourth command; wordmark defaults for future products.
-- **Stable action dock adoption** — should other step-based tools adopt the stable action dock, or only assessment workspaces?
-- **Signature-move vocabulary pruning** — how many signature moves stay readable before the vocabulary needs pruning?
+- **Apps adapter** — deferred: apps uses Tailwind v4 + TanStack/Base UI; how the design.oliumbi adapter looks there stays open while fhnw's vanilla adapter is concrete.
+- **Atmosphere in real screens** — revisit with the next product: pool positions and grain strength against Studio's login; print/halftone grain; large-panel performance.
+- **Notation tooling** — deferred: a small shared parser and editor so code, documentation and print use one implementation of the notation.
 
 ## Fonts
 

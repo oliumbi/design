@@ -1,5 +1,7 @@
 # 0011 · Review fixes: control boundaries, inverse focus, rem measure, language tagging & verification
 
+> **Amended by [0012](0012-open-questions-resolved-fhnw-refinement-and-mark.md).** The open questions are resolved/deferred; fhnw's step action becomes a stable top action bar and the fhnw mark is recomposed.
+
 > **Amends [0009](0009-product-components-dark-products-and-study-flow.md) and [0010](0010-base-layer-screens-stable-docks-and-motion-vocabulary.md).** The three roots, derived OKLCH color model, open motion vocabulary, base-layer task screens and study flow stand. This record fixes token gaps, reading measure, language rules, motion and Mark designer behavior, and adds an automated check layer. It also refines the Mark designer details recorded in [0006](0006-notation-v2-mark-designer-documentation-rework-and-icons.md), [0007](0007-mark-designer-workspace-and-fhnw-field-test.md) and [0008](0008-mark-designer-surface-overlay-and-corner-documentation.md).
 
 - **Status:** Accepted
