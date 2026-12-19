@@ -2608,6 +2608,10 @@ body[data-view="designer"] .layout {
   gap: var(--space-3);
 }
 
+.editor-presets .segmented {
+  flex-wrap: wrap;
+}
+
 .editor-presets-label {
   color: var(--fg-muted);
 }
@@ -3177,6 +3181,22 @@ body[data-view="designer"] .layout {
   line-height: 1.5;
   color: var(--fg-muted);
   max-width: var(--layout-measure);
+}
+
+.mark-status {
+  display: inline-block;
+  margin-left: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+.mark-card-catalogue {
+  justify-content: space-between;
+  gap: var(--space-6);
 }
 
 .identity-detail {

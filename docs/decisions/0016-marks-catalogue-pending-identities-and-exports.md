@@ -4,6 +4,7 @@
 - **Date:** 2026-12-19
 - **Amends:** [0006](0006-notation-v2-mark-designer-documentation-rework-and-icons.md), [0004](0004-grid-notation-color-tiles-wordmark-voices.md), [0012](0012-open-questions-resolved-fhnw-refinement-and-mark.md)
 - **Supersedes:** —
+- **Amended by:** [0017](0017-studio-and-oliumbi-marks-and-apps-adoption.md) — `studio.oliumbi` and `oliumbi` promoted from pending to draft marks and adopted by apps.
 
 ## Context
 

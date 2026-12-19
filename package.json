@@ -1,7 +1,7 @@
 {
   "name": "design.oliumbi",
   "private": true,
-  "version": "0.16.0",
+  "version": "0.17.0",
   "type": "module",
   "description": "design.oliumbi — design language, tokens, documentation and zero-build reference site with a zero-dependency check layer.",
   "engines": {

@@ -16,6 +16,8 @@ export const NOTATION_PRESETS = Object.freeze({
   design: "tri 1-2,1-2 !bl\nsqr 1,2\nsqr 3,1\nsqr 3,2\nsqr 4,1-2\narc 1-2,3-4 !tr",
   apps: "arc 1-2,1-2 !bl\nsqr 3-4,1-2\nsqr 1-2,3-4",
   fhnw: "arc 1-2,1-2 !tl\nsqr 3,2\nsqr 3-4,1\ntri 1-2,3-4 !br",
+  studio: "sqr 1,1-2\ntri 1-2,3-4 !br\nsqr 3-4,1\nsqr 3,2",
+  oliumbi: "arc 3-4,1-2 !tr\nsqr 1,1\narc 1-2,3-4 !bl",
 });
 
 export const DEFAULT_NOTATION = "arc 2-3,1-2 !br\nsqr 1,1-2\nsqr 1-2,3-4";

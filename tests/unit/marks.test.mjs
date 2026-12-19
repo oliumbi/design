@@ -21,7 +21,7 @@ import { NOTATION_PRESETS } from "../../site/js/notation.js";
 
 const script = path.join(REPO_ROOT, "scripts", "marks.mjs");
 
-test("marks catalogue collects final and pending family identities", () => {
+test("marks catalogue collects final and draft family identities", () => {
   const manifest = loadMarks();
   const byName = new Map(manifest.marks.map((mark) => [mark.name, mark]));
   for (const name of ["design.oliumbi", "apps.oliumbi", "fhnw.oliumbi"]) {
@@ -35,12 +35,15 @@ test("marks catalogue collects final and pending family identities", () => {
   for (const name of ["studio.oliumbi", "oliumbi"]) {
     const mark = byName.get(name);
     assert.ok(mark, `missing ${name}`);
-    assert.equal(mark.status, "pending");
-    assert.equal(mark.notation, null);
-    assert.equal(mark.svg, null);
-    assert.ok(mark.note && mark.note.length > 10);
+    assert.equal(mark.status, "draft");
+    assert.ok(mark.notation);
+    assert.ok(mark.svg);
+    assert.ok(fs.existsSync(path.join(REPO_ROOT, mark.svg)));
   }
+  assert.equal(byName.get("studio.oliumbi").pairing, "sans-mono");
+  assert.equal(byName.get("oliumbi").pairing, "serif-mono");
   const ready = manifest.marks.filter((mark) => mark.status !== "pending");
+  assert.equal(ready.length, 5);
   assert.deepEqual(Object.keys(NOTATION_PRESETS).sort(), ready.map((mark) => mark.id).sort());
   for (const mark of ready) {
     assert.equal(NOTATION_PRESETS[mark.id], mark.notation);
@@ -52,7 +55,8 @@ test("mark lookup accepts id or name and rejects unknown marks", () => {
   const manifest = loadMarks();
   assert.equal(findMark(manifest, "fhnw").name, "fhnw.oliumbi");
   assert.equal(findMark(manifest, "Design.Oliumbi").id, "design");
-  assert.equal(findMark(manifest, "studio").status, "pending");
+  assert.equal(findMark(manifest, "studio").status, "draft");
+  assert.equal(findMark(manifest, "oliumbi").name, "oliumbi");
   assert.throws(() => findMark(manifest, "nope"), /Unknown mark/);
 });
 
@@ -92,21 +96,27 @@ test("every export format renders a marked, token-adaptive or standalone mark", 
 });
 
 test("pending identities refuse every export format", () => {
-  const manifest = loadMarks();
-  for (const name of ["studio.oliumbi", "oliumbi"]) {
-    const mark = findMark(manifest, name);
-    for (const format of EXPORT_FORMATS) {
-      assert.throws(() => renderMark(mark, format), /is pending: no notation is chosen yet/);
-    }
+  const mark = {
+    id: "future",
+    name: "future.oliumbi",
+    status: "pending",
+    pairing: null,
+    role: "Reserved identity without a notation yet.",
+    notation: null,
+    svg: null,
+    note: "Identity not final; no notation mark is chosen yet.",
+  };
+  for (const format of EXPORT_FORMATS) {
+    assert.throws(() => renderMark(mark, format), /is pending: no notation is chosen yet/);
   }
 });
 
-test("marks CLI lists identities, exports files and refuses pending marks", () => {
+test("marks CLI lists identities and exports files for ready marks", () => {
   const listed = spawnSync(process.execPath, [script, "list"], { cwd: REPO_ROOT, encoding: "utf8" });
   assert.equal(listed.status, 0, listed.stderr);
   assert.match(listed.stdout, /final\s+design\s+design\.oliumbi/);
-  assert.match(listed.stdout, /pending\s+studio\s+studio\.oliumbi/);
-  assert.match(listed.stdout, /pending\s+oliumbi\s+oliumbi/);
+  assert.match(listed.stdout, /draft\s+studio\s+studio\.oliumbi/);
+  assert.match(listed.stdout, /draft\s+oliumbi\s+oliumbi/);
 
   const exported = spawnSync(process.execPath, [script, "export", "fhnw", "--format", "react", "--component", "FhnwMark"], {
     cwd: REPO_ROOT,
@@ -130,10 +140,17 @@ test("marks CLI lists identities, exports files and refuses pending marks", () =
     fs.rmSync(dir, { recursive: true, force: true });
   }
 
-  const pending = spawnSync(process.execPath, [script, "export", "studio", "--format", "svg"], {
+  const studio = spawnSync(process.execPath, [script, "export", "studio", "--format", "inline"], {
     cwd: REPO_ROOT,
     encoding: "utf8",
   });
-  assert.equal(pending.status, 1);
-  assert.match(pending.stderr, /studio\.oliumbi" is pending/);
+  assert.equal(studio.status, 0, studio.stderr);
+  assert.match(studio.stdout, /fill="currentColor"/);
+
+  const unknown = spawnSync(process.execPath, [script, "export", "nope", "--format", "svg"], {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+  });
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stderr, /Unknown mark/);
 });

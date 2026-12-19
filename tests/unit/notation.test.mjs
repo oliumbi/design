@@ -46,6 +46,8 @@ test("family presets parse cleanly and keep the fixed Signal region free", () =>
   assert.equal(parseNotation(NOTATION_PRESETS.design).commands.length, 6);
   assert.equal(parseNotation(NOTATION_PRESETS.apps).commands.length, 3);
   assert.equal(parseNotation(NOTATION_PRESETS.fhnw).commands.length, 4);
+  assert.equal(parseNotation(NOTATION_PRESETS.studio).commands.length, 4);
+  assert.equal(parseNotation(NOTATION_PRESETS.oliumbi).commands.length, 3);
   assert.equal(parseNotation(DEFAULT_NOTATION).errors.length, 0);
 });
 

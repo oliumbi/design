@@ -88,21 +88,21 @@ Notation examples, each rendered in the top-left of the grid (tiles in `identity
       <td>A rounded corner, stepped blocks and a cut turn: structure that turns. The personal learning tool.</td>
     </tr>
     <tr>
-      <td>Pending</td>
+      <td><img src="../../identity/marks/studio.oliumbi.svg" width="44" height="44" alt="studio.oliumbi mark"></td>
       <td><strong>studio.oliumbi</strong></td>
-      <td class="notation-cell">—</td>
-      <td>Shared content and account administration app. Identity not final; Studio currently uses a generic interface icon, no notation mark is chosen yet.</td>
+      <td class="notation-cell"><code>sqr 1,1-2</code><br><code>tri 1-2,3-4 !br</code><br><code>sqr 3-4,1</code><br><code>sqr 3,2</code></td>
+      <td>A workspace: sidebar, header bar, content cell and a cut foot. The shared content and account administration app (draft).</td>
     </tr>
     <tr>
-      <td>Pending</td>
+      <td><img src="../../identity/marks/oliumbi.svg" width="44" height="44" alt="oliumbi mark"></td>
       <td><strong>oliumbi</strong></td>
-      <td class="notation-cell">—</td>
-      <td>Personal site and root oliumbi identity at oliumbi.ch. Identity not final; the current favicon is a temporary ring, not a notation mark.</td>
+      <td class="notation-cell"><code>arc 3-4,1-2 !tr</code><br><code>sqr 1,1</code><br><code>arc 1-2,3-4 !bl</code></td>
+      <td>The root: two arcs wrap the fixed Signal square around one square cell. The personal site at oliumbi.ch (draft).</td>
     </tr>
   </tbody>
 </table>
 
-All final marks use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal square. Statuses in [`identity/marks.json`](../../identity/marks.json) are `final` (approved), `draft` (provisional but exportable) and `pending` (reserved identity, no notation yet). Pending identities are collected too: `studio.oliumbi` (shared administration app; Studio currently uses a generic interface icon, no notation mark chosen) and `oliumbi` (personal site and root oliumbi identity at oliumbi.ch; its current favicon is a temporary ring, not a notation mark). `apps.oliumbi` is the suite identity for apps and shared tools only.
+All ready marks use only `--ink` and `--paper` for the glyph; the only color in any mark is the Signal square. Statuses in [`identity/marks.json`](../../identity/marks.json) are `final` (approved), `draft` (provisional but exportable) and `pending` (reserved identity, no notation yet). `design.oliumbi`, `apps.oliumbi` and `fhnw.oliumbi` are final; `studio.oliumbi` and `oliumbi` are draft marks adopted by the Studio app and the oliumbi.ch root site in v0.17. Pending entries remain supported in the catalogue for future identities. `apps.oliumbi` is the suite identity for apps and shared tools only.
 
 ## Catalogue & exports
 
@@ -136,7 +136,7 @@ The reference site gives the editor its own tab — **Mark designer** (`#/design
 - Type notation directly in the editor field; whole-line and trailing `#` comments are allowed. Valid commands redraw immediately, invalid lines are reported inline with their line number.
 - The parser feedback area always reserves its height but stays **invisible while valid** — no "No errors." text, border or background until an actual error appears, so showing an error never moves the preview, field, buttons or presets. Status labels keep a stable footprint; the copy button keeps its width when it changes to "Copied".
 - **The 4 × 4 overlay has 16 buttons:** 12 free-cell buttons covering quarter-tile hit targets (≥ 44px at the 13rem minimum preview; the 4.5-unit cell outline is drawn inside by `::before`) plus 4 disabled Signal-region buttons (`x3–4, y3–4`, labelled fixed Signal square). A free cell reads “Add sqr x,y” (`aria-pressed="false"`); a single-square cell reads “Remove sqr x,y” (`aria-pressed="true"`) and removes it; a cell covered by a stretched/`tri`/`arc` shape has **no** `aria-pressed`, reads “Cell x, y is covered by another shape” and announces that state on click without editing. Single squares draw a dashed Signal outline, covered cells a dotted one.
-- **Family presets in the workspace bar** load the design / apps / fhnw marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square, Lucide copy → check). Copy SVG is **disabled while parse errors exist** and never copies partial SVG; clipboard failure is detected and announced. The standalone SVG uses the single root constants in `site/js/design-tokens.js`.
+- **Family presets in the workspace bar** load the design / apps / fhnw / studio / oliumbi marks; **Generate** composes a random valid mark from disjoint free-area shapes; **Copy SVG** copies a standalone SVG (ink tile, paper glyph, Signal square, Lucide copy → check). Copy SVG is **disabled while parse errors exist** and never copies partial SVG; clipboard failure is detected and announced. The standalone SVG uses the single root constants in `site/js/design-tokens.js`.
 - **Persistence & deep links:** notation is saved in `localStorage` and reflected in the address as `#/designer?notation=…` (`history.replaceState`, malformed encoding handled safely). Plain `#/designer` restores stored notation or the default; a shared link reopens the same mark.
 - Shapes can tuck under the Signal square; the square is always drawn last on top.
 - The showcase Identity section keeps the family, the construction grid and a link to the Mark designer.
@@ -163,13 +163,13 @@ The wordmark is always two parts in **two different voices** from the system's t
 | Pairing | Product part | `.oliumbi` part | Default for |
 |---|---|---|---|
 | **Sans + Serif italic** | Geist 600 | Newsreader italic, weight 420 | **design.oliumbi** |
-| **Sans + Mono** | Geist 600 | Geist Mono 400, slightly smaller | **apps.oliumbi** |
+| **Sans + Mono** | Geist 600 | Geist Mono 400, slightly smaller | **apps.oliumbi**, **studio.oliumbi** |
 | **Serif + Sans** | Newsreader 500 | Geist 400 | — |
-| **Serif + Mono** | Newsreader 500 | Geist Mono 400 | — |
+| **Serif + Mono** | Newsreader 500 | Geist Mono 400 | **oliumbi** (root) |
 | **Mono + Sans** | Geist Mono 600 | Geist 400 | — |
 | **Mono + Serif italic** | Geist Mono 600 | Newsreader italic, weight 420 | **fhnw.oliumbi** |
 
-Pending identities (`studio.oliumbi`, `oliumbi`) choose their pairing when the identity is final.
+**The root identity `oliumbi`** is the exception with only one part: the wordmark is the single lowercase word `oliumbi` in Newsreader 500, paired with Geist Mono for its labels; it carries no `.oliumbi` suffix. Pending identities choose their pairing when their identity is final.
 
 - **Product chrome** uses the product's default pairing consistently. **Brand surfaces** (site footer, covers, slides, campaign headers) may use any of the six — even pick one at random per load. The showcase footer does exactly that.
 - Never pair a voice with itself; never use more than two families in one wordmark; never uppercase, never bold the suffix, never add a space before the dot. The product part carries the weight.

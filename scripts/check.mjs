@@ -130,7 +130,7 @@ const groups = DOCS.map((d) => d.group).filter((g, i, arr) => i === 0 || arr[i -
 check(new Set(groups).size === groups.length, `Registry groups must be contiguous; got ${groups.join(" / ")}`);
 const readme = read("README.md");
 const agents = read("AGENTS.md");
-const adrLatest = read("docs/decisions/0016-marks-catalogue-pending-identities-and-exports.md");
+const adrLatest = read("docs/decisions/0017-studio-and-oliumbi-marks-and-apps-adoption.md");
 const indexHtml = read("site/index.html");
 check(readme.includes(`> ${VERSION} ·`), `README version marker must be "> ${VERSION} ·"`);
 check(agents.includes(`Current version: **${VERSION}**`), `AGENTS must state Current version: **${VERSION}**`);
@@ -145,7 +145,7 @@ check(!/29 documents/.test(readme) && !/29 documents/.test(adrLatest), "Stale 29
 okLine(`registry covers ${DOCS.length} documents, version ${VERSION}, count ${DOCS.length}`);
 
 /* ---------- 3. Open questions canonical list ----------------------------- */
-section("Canonical open questions (README, Showcase, ADR 0016)");
+section("Canonical open questions (README, Showcase, ADR 0017)");
 const EXPECTED_OPEN_QUESTIONS = [
   "Apps adapter",
   "Atmosphere in real screens",
@@ -165,16 +165,16 @@ const readmeTitles = [...readmeOpen.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((m) =>
 const showcaseQuestions = [...indexHtml.matchAll(/<span class="open-q">([\s\S]*?)<\/span>/g)].map((m) =>
   m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
 );
-check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0016 open questions mismatch: ${JSON.stringify(adrTitles)}`);
+check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0017 open questions mismatch: ${JSON.stringify(adrTitles)}`);
 check(JSON.stringify(readmeTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `README open questions mismatch: ${JSON.stringify(readmeTitles)}`);
 check(JSON.stringify(showcaseQuestions) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `Showcase open questions mismatch: ${JSON.stringify(showcaseQuestions)}`);
-okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0016`);
+okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0017`);
 
 /* ---------- 3b. Marks catalogue, exports & sync -------------------------- */
 section("Marks catalogue, exports & sync");
 const marksManifest = loadMarks();
 const markEntries = marksManifest.marks;
-check(markEntries.length >= 5, "marks.json must collect every family identity, including pending ones");
+check(markEntries.length >= 5, "marks.json must collect every family identity, including draft and pending ones");
 check(new Set(markEntries.map((mark) => mark.id)).size === markEntries.length, "marks.json ids must be unique");
 check(new Set(markEntries.map((mark) => mark.name)).size === markEntries.length, "marks.json names must be unique");
 const requiredMarkNames = ["design.oliumbi", "apps.oliumbi", "fhnw.oliumbi", "studio.oliumbi", "oliumbi"];
@@ -183,8 +183,10 @@ for (const name of requiredMarkNames) {
 }
 const markName = (name) => markEntries.find((mark) => mark.name === name);
 for (const name of ["studio.oliumbi", "oliumbi"]) {
-  check(markName(name)?.status === "pending", `${name} must stay pending until its identity is final`);
+  check(markName(name)?.status === "draft", `${name} must be a draft mark adopted by apps`);
 }
+check(markName("studio.oliumbi")?.pairing === "sans-mono", "studio.oliumbi pairing must be sans-mono");
+check(markName("oliumbi")?.pairing === "serif-mono", "oliumbi root pairing must be serif-mono");
 for (const name of ["design.oliumbi", "apps.oliumbi", "fhnw.oliumbi"]) {
   check(markName(name)?.status === "final", `${name} must be a final mark`);
 }
@@ -241,7 +243,7 @@ for (const file of ["identity/README.md", "docs/foundations/identity.md", "AGENT
 for (const format of EXPORT_FORMATS) {
   check(read("docs/foundations/identity.md").includes(`\`${format}\``), `docs/foundations/identity.md: export format ${format} not documented`);
 }
-okLine(`${markEntries.length} family identities catalogued (${readyMarks.length} final, ${markEntries.length - readyMarks.length} pending); SVGs equal notation exports; presets & docs synced`);
+okLine(`${markEntries.length} family identities catalogued (${readyMarks.filter((m) => m.status === "final").length} final, ${readyMarks.filter((m) => m.status === "draft").length} draft, ${markEntries.length - readyMarks.length} pending); SVGs equal notation exports; presets & docs synced`);
 
 /* ---------- 4. Token sync: base.json <-> tokens.css ---------------------- */
 section("Token sync (base.json manifest ↔ tokens.css)");

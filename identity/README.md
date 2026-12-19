@@ -11,10 +11,10 @@ Every mark is the same 32-unit tile on a **4 × 4 coordinate grid** (4.5-unit ce
 | [`design.oliumbi.svg`](marks/design.oliumbi.svg) | design.oliumbi | final | `tri 1-2,1-2 !bl` · `sqr 1,2` · `sqr 3,1` · `sqr 3,2` · `sqr 4,1-2` · `arc 1-2,3-4 !tr` | The whole grid in one mark — triangle, small square, loose cells, bar and a rounded corner |
 | [`apps.oliumbi.svg`](marks/apps.oliumbi.svg) | apps.oliumbi | final | `arc 1-2,1-2 !bl` · `sqr 3-4,1-2` · `sqr 1-2,3-4` | A suite of apps and shared tools — three modules and one softened corner |
 | [`fhnw.oliumbi.svg`](marks/fhnw.oliumbi.svg) | fhnw.oliumbi | final | `arc 1-2,1-2 !tl` · `sqr 3,2` · `sqr 3-4,1` · `tri 1-2,3-4 !br` | A rounded corner, stepped blocks and a cut turn — structure that turns |
-| `studio` (no SVG yet) | studio.oliumbi | pending | — | Shared content and account administration app. Identity not final; Studio currently uses a generic interface icon, no notation mark is chosen yet |
-| `oliumbi` (no SVG yet) | oliumbi | pending | — | Personal site and root oliumbi identity at oliumbi.ch. Identity not final; the current favicon is a temporary ring, not a notation mark |
+| [`studio.oliumbi.svg`](marks/studio.oliumbi.svg) | studio.oliumbi | draft | `sqr 1,1-2` · `tri 1-2,3-4 !br` · `sqr 3-4,1` · `sqr 3,2` | A workspace — sidebar, header bar, content cell and a cut foot. The shared content and account administration app |
+| [`oliumbi.svg`](marks/oliumbi.svg) | oliumbi | draft | `arc 3-4,1-2 !tr` · `sqr 1,1` · `arc 1-2,3-4 !bl` | The root — two arcs wrap the fixed Signal square around one square cell. The personal site at oliumbi.ch |
 
-`status` is `final` (approved), `draft` (provisional but exportable) or `pending` (reserved; no notation yet, export refused). `apps.oliumbi` is the suite identity only; Studio and oliumbi are separate pending identities.
+`status` is `final` (approved), `draft` (provisional but exportable) or `pending` (reserved; no notation yet, export refused). `apps.oliumbi` remains the suite identity only; `studio.oliumbi` and `oliumbi` are their own marks, drafted together with their adoption in apps (v0.17).
 
 ## Catalogue & exports
 
@@ -60,10 +60,10 @@ The wordmark is two parts in two different families — six pairings:
 | Pairing | Product | `.oliumbi` | Default for |
 |---|---|---|---|
 | Sans + Serif italic | Geist 600 | Newsreader italic 420 | design.oliumbi |
-| Sans + Mono | Geist 600 | Geist Mono 400 | apps.oliumbi |
+| Sans + Mono | Geist 600 | Geist Mono 400 | apps.oliumbi, studio.oliumbi |
 | Serif + Sans | Newsreader 500 | Geist 400 | — |
-| Serif + Mono | Newsreader 500 | Geist Mono 400 | — |
+| Serif + Mono | Newsreader 500 | Geist Mono 400 | oliumbi (root: one-word serif `oliumbi`, no suffix) |
 | Mono + Sans | Geist Mono 600 | Geist 400 | — |
 | Mono + Serif italic | Geist Mono 600 | Newsreader italic 420 | fhnw.oliumbi |
 
-Pending identities choose their wordmark pairing when their identity is final. Rules, construction, lockups and clear space: [`docs/foundations/identity.md`](../docs/foundations/identity.md).
+`oliumbi` is the root identity: its wordmark is the single word `oliumbi` in Newsreader 500 with Geist Mono labels, and it carries no `.oliumbi` suffix. Pending identities choose their wordmark pairing when their identity is final. Rules, construction, lockups and clear space: [`docs/foundations/identity.md`](../docs/foundations/identity.md).

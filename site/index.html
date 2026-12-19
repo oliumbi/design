@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="design.oliumbi — a design language for all kinds of design: consistent, calm, angular, essence-first. Showcase and documentation in one.">
-  <title>design.oliumbi — Design Language · v0.16</title>
+  <title>design.oliumbi — Design Language · v0.17</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     try {
@@ -35,14 +35,14 @@
   <!-- Top bar -->
   <header class="topbar">
     <div class="frame topbar-inner">
-      <a class="brand" href="#top" aria-label="design.oliumbi v0.16 — back to top">
+      <a class="brand" href="#top" aria-label="design.oliumbi v0.17 — back to top">
         <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="4" fill="currentColor"/>
           <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
           <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
         </svg>
         <span class="wordmark brand-word" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
-        <span class="brand-version">v0.16</span>
+        <span class="brand-version">v0.17</span>
       </a>
 
       <nav class="segmented view-switch" aria-label="View">
@@ -100,7 +100,7 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-meta">
             <p class="label">Design language</p>
-            <p class="label">v0.16 · Living spec</p>
+            <p class="label">v0.17 · Living spec</p>
           </div>
 
           <div class="hero-main">
@@ -1108,7 +1108,7 @@
               </div>
               <div class="mark-meta">
                 <p class="wordmark mark-lockup" data-pairing="sans-mono"><span class="wordmark-product">apps</span><span class="wordmark-ns">.oliumbi</span></p>
-                <p class="mark-role">Three modules and one softened corner — a suite of tools, side by side.</p>
+                <p class="mark-role">Three modules and one softened corner — a suite of apps and shared tools, side by side.</p>
                 <p class="mark-code">arc 1-2,1-2 !bl · sqr 3-4,1-2 · sqr 1-2,3-4</p>
               </div>
             </article>
@@ -1123,15 +1123,54 @@
               </div>
               <div class="mark-meta">
                 <p class="wordmark mark-lockup" data-pairing="mono-serif"><span class="wordmark-product">fhnw</span><span class="wordmark-ns">.oliumbi</span></p>
-                <p class="mark-role">A rounded corner, stepped blocks and a cut turn — structure that turns.</p>
+                <p class="mark-role">A rounded corner, stepped blocks and a cut turn — structure that turns. The personal learning tool.</p>
                 <p class="mark-code">arc 1-2,1-2 !tl · sqr 3,2 · sqr 3-4,1 · tri 1-2,3-4 !br</p>
+              </div>
+            </article>
+
+            <article class="mark-card">
+              <div class="mark-stage">
+                <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M4 4H8.5V15H4ZM4 17 L15 17 L4 28ZM17 4H28V8.5H17ZM17 10.5H21.5V15H17Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <div class="mark-meta">
+                <p class="wordmark mark-lockup" data-pairing="sans-mono"><span class="wordmark-product">studio</span><span class="wordmark-ns">.oliumbi</span></p>
+                <p class="mark-role">A workspace — sidebar, header bar, content cell and a cut foot. The shared administration app. <span class="mark-status">Draft</span></p>
+                <p class="mark-code">sqr 1,1-2 · tri 1-2,3-4 !br · sqr 3-4,1 · sqr 3,2</p>
+              </div>
+            </article>
+
+            <article class="mark-card">
+              <div class="mark-stage">
+                <svg viewBox="0 0 32 32" width="112" height="112" aria-hidden="true" focusable="false">
+                  <rect width="32" height="32" rx="4" fill="currentColor"/>
+                  <path fill="var(--bg)" d="M17 4A11 11 0 0 1 28 15L17 15ZM4 4H8.5V8.5H4ZM4 17A11 11 0 0 0 15 28L15 17Z"/>
+                  <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
+                </svg>
+              </div>
+              <div class="mark-meta">
+                <p class="wordmark mark-lockup" data-pairing="serif-mono"><span class="wordmark-product">oliumbi</span></p>
+                <p class="mark-role">The root — two arcs wrap the fixed Signal square around one square cell. The personal site at oliumbi.ch. <span class="mark-status">Draft</span></p>
+                <p class="mark-code">arc 3-4,1-2 !tr · sqr 1,1 · arc 1-2,3-4 !bl</p>
+              </div>
+            </article>
+
+            <article class="mark-card mark-card-catalogue">
+              <p class="label">Catalogue</p>
+              <div class="mark-meta">
+                <p class="mark-cta-title">Five identities, one source.</p>
+                <p class="mark-role">Final: design, apps, fhnw. Draft: studio, oliumbi. Reserved entries stay pending in <code>identity/marks.json</code> until a notation is chosen.</p>
+                <p class="mark-code">node scripts/marks.mjs export &lt;mark&gt; --format svg|inline|react|notation</p>
               </div>
             </article>
           </div>
 
           <p class="mark-family-note">
-            <span class="label">Catalogue</span>
-            <span>All family identities live in <code>identity/marks.json</code> — pending: <strong>studio.oliumbi</strong>, <strong>oliumbi</strong>. Export any final mark with <code>node scripts/marks.mjs export &lt;mark&gt; --format svg|inline|react|notation</code>.</span>
+            <span class="label">Exports</span>
+            <span>Every identity lives in <code>identity/marks.json</code> — export any ready mark as <code>svg</code>, <code>inline</code>, <code>react</code> or <code>notation</code> straight from the instructions; draft marks export like final ones and pending entries refuse until a notation is chosen.</span>
           </p>
 
           <div class="mark-cta">
@@ -1310,10 +1349,10 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">09 / Working Draft</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0016">Decision 0016 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0017">Decision 0017 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="draft-title">Built to change.</h2>
-            <p class="section-intro">This is v0.16 — every family identity is collected in one canonical marks catalogue, including pending studio.oliumbi and oliumbi entries, and other projects can export any final mark as standalone SVG, adaptive inline SVG, React component or notation straight from the instructions. The zero-dependency exporter generates the SVGs from notation, checks keep the catalogue, docs, presets and Showcase in sync, and the v0.13–v0.15 reading, header and study refinements stand.</p>
+            <p class="section-intro">This is v0.17 — studio.oliumbi and oliumbi enter the catalogue as draft marks with notation, pairings and generated SVGs while apps adopts the language: Studio maps the dark semantic tokens into Tailwind v4 around its Base UI leaves and moves to one Signal-built atmosphere, and oliumbi.ch becomes the root site in both modes. The v0.16 marks catalogue, exporter and checks stand.</p>
           </header>
 
           <div class="use-grid">
@@ -1349,8 +1388,8 @@ no build step</code></pre>
               <p class="caption">Open — not finalized yet.</p>
             </div>
             <ul class="open-list">
-              <li><span class="open-letter label">A</span><span class="open-q">Apps adapter</span><span class="open-note">Deferred: apps uses Tailwind v4 + TanStack/Base UI — how the design.oliumbi adapter looks there stays open. fhnw’s vanilla adapter is concrete.</span></li>
-              <li><span class="open-letter label">B</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">Revisit with the next product: pool positions and grain strength against Studio’s login; print/halftone grain; large-panel performance.</span></li>
+              <li><span class="open-letter label">A</span><span class="open-q">Apps adapter</span><span class="open-note">Studio maps the dark semantic tokens into Tailwind v4 <code>@theme inline</code> around Base UI leaves; the root site carries both modes. Review after real use and extend to the remaining apps surfaces.</span></li>
+              <li><span class="open-letter label">B</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">First real pass on Studio’s login and site cover plus the oliumbi.ch cover; revisit pool positions, grain strength and large-panel cost against these screens.</span></li>
               <li><span class="open-letter label">C</span><span class="open-q">Notation tooling</span><span class="open-note">Deferred: a small shared parser and editor so code, documentation and print use one implementation of the notation.</span></li>
             </ul>
           </div>
@@ -1366,7 +1405,7 @@ no build step</code></pre>
               <span class="footer-serif">Essence first. A quiet grid. One signal.</span>
             </div>
             <div class="footer-meta">
-              <span class="label">v0.16 · Living spec</span>
+              <span class="label">v0.17 · Living spec</span>
               <span class="label">Showcase + Documentation</span>
               <span class="caption footer-note">Dark first · three roots · Signal atmosphere</span>
             </div>
@@ -1402,6 +1441,8 @@ no build step</code></pre>
                   <button class="segmented-btn editor-preset" type="button" data-preset="design" aria-pressed="false">design</button>
                   <button class="segmented-btn editor-preset" type="button" data-preset="apps" aria-pressed="false">apps</button>
                   <button class="segmented-btn editor-preset" type="button" data-preset="fhnw" aria-pressed="false">fhnw</button>
+                  <button class="segmented-btn editor-preset" type="button" data-preset="studio" aria-pressed="false">studio</button>
+                  <button class="segmented-btn editor-preset" type="button" data-preset="oliumbi" aria-pressed="false">oliumbi</button>
                 </div>
               </div>
             </div>
