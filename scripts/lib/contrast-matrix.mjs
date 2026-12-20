@@ -10,8 +10,10 @@ export const CONTRAST_PAIRS = [
   { fg: "--fg-muted", bg: "--bg-subtle", kind: "text" },
   { fg: "--fg-muted", bg: "--surface", kind: "text" },
   { fg: "--fg-muted", bg: "--surface-raised", kind: "text" },
+  { fg: "--fg-muted", bg: "--surface-overlay", kind: "text" },
   { fg: "--fg", bg: "--surface", kind: "text" },
   { fg: "--fg", bg: "--surface-raised", kind: "text" },
+  { fg: "--fg", bg: "--surface-overlay", kind: "text" },
   { fg: "--accent-fg", bg: "--accent", kind: "text" },
   { fg: "--accent-fg", bg: "--accent-hover", kind: "text" },
   { fg: "--accent-text", bg: "--bg", kind: "text" },
@@ -29,11 +31,13 @@ export const CONTRAST_PAIRS = [
   { fg: "--focus", bg: "--bg-subtle", kind: "ui" },
   { fg: "--focus", bg: "--surface", kind: "ui" },
   { fg: "--focus", bg: "--surface-raised", kind: "ui" },
+  { fg: "--focus", bg: "--surface-overlay", kind: "ui" },
   { fg: "--focus-inverse", bg: "--inverse-bg", kind: "ui" },
   { fg: "--line-control", bg: "--bg", kind: "ui" },
   { fg: "--line-control", bg: "--bg-subtle", kind: "ui" },
   { fg: "--line-control", bg: "--surface", kind: "ui" },
   { fg: "--line-control", bg: "--surface-raised", kind: "ui" },
+  { fg: "--line-control", bg: "--surface-overlay", kind: "ui" },
 ];
 
 export const TEXT_THRESHOLD = 4.5;

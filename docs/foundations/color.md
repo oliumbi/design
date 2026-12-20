@@ -21,7 +21,8 @@ Every semantic token in `tokens/tokens.css` is an **OKLCH relative color formula
 
 ```css
 /* dark */
---surface-raised: oklch(from var(--ink) calc(l + 0.10) c h);          /* ink, lifted          */
+--surface-raised: oklch(from var(--ink) calc(l + 0.10) c h);          /* ink, raised cards    */
+--surface-overlay: oklch(from var(--ink) calc(l + 0.065) c h);        /* ink, floating overlay */
 --fg-muted:       oklch(from var(--paper) calc(l - 0.264) c h);      /* paper, dimmed        */
 --accent-hover:   oklch(from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3));
 --line:           oklch(from var(--paper) l c h / 0.12);             /* paper at 12% alpha   */
@@ -48,7 +49,8 @@ Each role has one name in both modes. The formulas below are the source of truth
 | `--bg` | Canvas | `--ink` | `#0c0b0a` |
 | `--bg-subtle` | Secondary canvas, inset bands | ink `l + 0.024` | `#11100f` |
 | `--surface` | Cards, panels | ink `l + 0.046` | `#161514` |
-| `--surface-raised` | Menus, dialogs, overlays | ink `l + 0.10` | `#232120` |
+| `--surface-raised` | Standalone cards, raised panels | ink `l + 0.10` | `#232120` |
+| `--surface-overlay` | Floating overlays: menus, dialogs, popovers, tooltips | ink `l + 0.065` | `#1a1918` |
 | `--fg` | Primary text, icons | `--paper` | `#f6f4f1` |
 | `--fg-muted` | Secondary text | paper `l − 0.264` | `#a19f9c` |
 | `--fg-subtle` | Tertiary text, metadata, placeholders | paper `l − 0.379` | `#7e7d7a` |
@@ -77,7 +79,8 @@ Each role has one name in both modes. The formulas below are the source of truth
 | `--bg` | Canvas (paper) | `--paper` | `#f6f4f1` |
 | `--bg-subtle` | Secondary canvas | paper `l − 0.028` | `#edebe8` |
 | `--surface` | Cards, panels | paper `l + 0.04, c × 0` (white) | `#ffffff` |
-| `--surface-raised` | Overlays | `--surface` | `#ffffff` |
+| `--surface-raised` | Standalone cards, raised panels | `--surface` | `#ffffff` |
+| `--surface-overlay` | Floating overlays | `--surface-raised` | `#ffffff` |
 | `--fg` | Primary text | `--ink` | `#0c0b0a` |
 | `--fg-muted` | Secondary text | paper `l − 0.578` | `#464542` |
 | `--fg-subtle` | Tertiary text | paper `l − 0.491` | `#5e5c5a` |
@@ -137,8 +140,10 @@ All pairs are computed from the formulas above in WCAG 2.x relative luminance an
 | `--fg-muted` on `--bg-subtle` | 7.2 | 8.1 | AA 4.5 · AAA 7 |
 | `--fg-muted` on `--surface` | 6.9 | 9.6 | AA 4.5 · AAA 7 |
 | `--fg-muted` on `--surface-raised` | 6.1 | 9.6 | AA 4.5 · AAA 7 |
+| `--fg-muted` on `--surface-overlay` | 6.6 | 9.6 | AA 4.5 · AAA 7 |
 | `--fg` on `--surface` | 16.6 | 19.7 | AA 4.5 · AAA 7 |
 | `--fg` on `--surface-raised` | 14.6 | 19.7 | AA 4.5 · AAA 7 |
+| `--fg` on `--surface-overlay` | 15.9 | 19.7 | AA 4.5 · AAA 7 |
 | `--accent-fg` on `--accent` | 5.9 | 5.9 | AA 4.5 · AAA 7 |
 | `--accent-fg` on `--accent-hover` | 8.1 | 4.8 | AA 4.5 · AAA 7 |
 | `--accent-text` on `--bg` | 8.1 | 5.5 | AA 4.5 · AAA 7 |
@@ -161,13 +166,15 @@ All pairs are computed from the formulas above in WCAG 2.x relative luminance an
 | `--focus` on `--bg-subtle` | 7.8 | 5.1 | UI 3:1 |
 | `--focus` on `--surface` | 7.5 | 6.1 | UI 3:1 |
 | `--focus` on `--surface-raised` | 6.6 | 6.1 | UI 3:1 |
+| `--focus` on `--surface-overlay` | 7.2 | 6.1 | UI 3:1 |
 | `--focus-inverse` on `--inverse-bg` | 5.5 | 8.1 | UI 3:1 |
 | `--line-control` on `--bg` | 4.8 | 6.0 | UI 3:1 |
 | `--line-control` on `--bg-subtle` | 4.6 | 5.6 | UI 3:1 |
 | `--line-control` on `--surface` | 4.4 | 6.6 | UI 3:1 |
 | `--line-control` on `--surface-raised` | 3.9 | 6.6 | UI 3:1 |
+| `--line-control` on `--surface-overlay` | 4.2 | 6.6 | UI 3:1 |
 
-**Surface and composite rules:** small text uses `--fg-muted` on `--bg-subtle`, `--surface` and `--surface-raised`; `--fg-subtle` is verified on `--bg` (4.8 dark / 6.0 light) but drops to **4.41:1 on `--surface` in dark mode**. Translucent `--line` / `--line-strong` borders composite to only **1.30–1.38** (line) and **1.81–2.23** (line-strong) — hairlines/dividers, never control boundaries. **`--line-control`** is opaque and clears 3:1 on every surface (minimum 3.87 on dark `--surface-raised`). **`--focus-inverse`** clears 3:1 on `--inverse-bg` (5.55 dark / 8.07 light) where `--focus` fails in dark mode (2.22). Disabled Signal actions use `--surface` + `--line-control` + `--fg-muted` (6.9/9.6) at full opacity. Changing a root or formula requires re-running `npm run check`.
+**Surface and composite rules:** small text uses `--fg-muted` on `--bg-subtle`, `--surface`, `--surface-raised` and `--surface-overlay`; `--fg-subtle` is verified on `--bg` (4.8 dark / 6.0 light) but drops to **4.41:1 on `--surface` in dark mode**. Translucent `--line` / `--line-strong` borders composite to only **1.30–1.38** (line) and **1.81–2.23** (line-strong) — hairlines/dividers, never control boundaries. **`--line-control`** is opaque and clears 3:1 on every surface (minimum 3.87 on dark `--surface-raised`). **`--focus-inverse`** clears 3:1 on `--inverse-bg` (5.55 dark / 8.07 light) where `--focus` fails in dark mode (2.22). Disabled Signal actions use `--surface` + `--line-control` + `--fg-muted` (6.9/9.6) at full opacity. Floating overlays use `--surface-overlay` (dark ink `l + 0.065`, ≈ `#1a1918`; light and print `--surface-raised`), so menus and dialogs sit darker than raised cards while still clearing 3:1; `--fg-muted` clears 6.6:1 and `--line-control` 4.2:1 on it in dark mode. Changing a root or formula requires re-running `npm run check`.
 
 ## Data & imagery
 

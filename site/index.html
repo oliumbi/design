@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <meta name="description" content="design.oliumbi — a design language for all kinds of design: consistent, calm, angular, essence-first. Showcase and documentation in one.">
-  <title>design.oliumbi — Design Language · v0.18</title>
+  <title>design.oliumbi — Design Language · v0.19</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <script>
     try {
@@ -35,14 +35,14 @@
   <!-- Top bar -->
   <header class="topbar">
     <div class="frame topbar-inner">
-      <a class="brand" href="#top" aria-label="design.oliumbi v0.18 — back to top">
+      <a class="brand" href="#top" aria-label="design.oliumbi v0.19 — back to top">
         <svg class="brand-mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
           <rect width="32" height="32" rx="4" fill="currentColor"/>
           <path fill="var(--bg)" d="M4 4 L15 4 L15 15Z M4 10.5H8.5V15H4Z M17 4H21.5V8.5H17Z M17 10.5H21.5V15H17Z M23.5 4H28V15H23.5Z M4 17A11 11 0 0 1 15 28L4 28Z"/>
           <rect x="17" y="17" width="11" height="11" fill="var(--accent)"/>
         </svg>
         <span class="wordmark brand-word" data-pairing="sans-serif"><span class="wordmark-product">design</span><span class="wordmark-ns">.oliumbi</span></span>
-        <span class="brand-version">v0.18</span>
+        <span class="brand-version">v0.19</span>
       </a>
 
       <nav class="segmented view-switch" aria-label="View">
@@ -100,7 +100,7 @@
         <section class="hero" aria-labelledby="hero-title">
           <div class="hero-meta">
             <p class="label">Design language</p>
-            <p class="label">v0.18 · Living spec</p>
+            <p class="label">v0.19 · Living spec</p>
           </div>
 
           <div class="hero-main">
@@ -268,6 +268,13 @@
                 <span class="tile-value" data-color="--surface-raised">—</span>
               </div>
             </article>
+            <article class="color-tile" style="background: var(--surface-overlay); color: var(--fg)">
+              <span class="tile-name">Overlay surface</span>
+              <div class="tile-foot">
+                <span class="label tile-token">--surface-overlay</span>
+                <span class="tile-value" data-color="--surface-overlay">—</span>
+              </div>
+            </article>
             <article class="color-tile" style="background: var(--fg); color: var(--bg)">
               <span class="tile-name">Text primary</span>
               <div class="tile-foot">
@@ -425,6 +432,11 @@
                     <td class="col-num" data-ratio>—</td>
                     <td data-level>—</td>
                   </tr>
+                  <tr data-fg="--fg-muted" data-bg="--surface-overlay">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg-muted</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-overlay</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
                   <tr data-fg="--fg" data-bg="--surface">
                     <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface</code></span></td>
                     <td class="col-num" data-ratio>—</td>
@@ -432,6 +444,11 @@
                   </tr>
                   <tr data-fg="--fg" data-bg="--surface-raised">
                     <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-raised</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--fg" data-bg="--surface-overlay">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--fg</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-overlay</code></span></td>
                     <td class="col-num" data-ratio>—</td>
                     <td data-level>—</td>
                   </tr>
@@ -520,6 +537,11 @@
                     <td class="col-num" data-ratio>—</td>
                     <td data-level>—</td>
                   </tr>
+                  <tr data-fg="--focus" data-bg="--surface-overlay" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-overlay</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
                   <tr data-fg="--focus-inverse" data-bg="--inverse-bg" data-kind="ui">
                     <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--focus-inverse</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--inverse-bg</code></span></td>
                     <td class="col-num" data-ratio>—</td>
@@ -542,6 +564,11 @@
                   </tr>
                   <tr data-fg="--line-control" data-bg="--surface-raised" data-kind="ui">
                     <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--line-control</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-raised</code></span></td>
+                    <td class="col-num" data-ratio>—</td>
+                    <td data-level>—</td>
+                  </tr>
+                  <tr data-fg="--line-control" data-bg="--surface-overlay" data-kind="ui">
+                    <td><span class="pair"><span class="pair-dot" data-dot="fg"></span><code>--line-control</code><span class="pair-on">on</span><span class="pair-dot" data-dot="bg"></span><code>--surface-overlay</code></span></td>
                     <td class="col-num" data-ratio>—</td>
                     <td data-level>—</td>
                   </tr>
@@ -842,7 +869,7 @@
                 <span class="shape-token">hairline 1px · strong 2px · circles as marks only</span>
               </article>
             </div>
-            <p class="note-line">No shadows, no elevation, no glossy gradients. Depth is value layering — <code>--bg</code> → <code>--bg-subtle</code> → <code>--surface</code> → <code>--surface-raised</code> — plus a strong line and a scrim, or a full <strong>inversion</strong>. Standalone surfaces round at 8px; cells inside a hairline lattice stay square. The one layered background is the Signal-built <a class="inline-link" href="#atmosphere-specimen">atmosphere</a>.</p>
+            <p class="note-line">No shadows, no elevation, no glossy gradients. Depth is value layering — <code>--bg</code> → <code>--bg-subtle</code> → <code>--surface</code> → <code>--surface-raised</code> for cards and <code>--surface-overlay</code> for floating overlays — plus a strong line and a scrim, or a full <strong>inversion</strong>. Standalone surfaces round at 8px; cells inside a hairline lattice stay square. The one layered background is the Signal-built <a class="inline-link" href="#atmosphere-specimen">atmosphere</a>.</p>
           </div>
         </section>
 
@@ -1349,10 +1376,10 @@
                 <span class="signal-mark" aria-hidden="true"></span>
                 <span class="label">09 / Working Draft</span>
               </span>
-              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0018">Decision 0018 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
+              <span class="section-links"><a class="doc-link label" href="#/docs/adr-0019">Decision 0019 <svg class="icon arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></span>
             </div>
             <h2 class="section-title" id="draft-title">Built to change.</h2>
-            <p class="section-intro">This is v0.18 — the contract learns to measure stable space at the longest state and narrowest width, threshold copy becomes informative, validation speaks the chrome language without browser-native messages, and Studio completes its workflow pass: grouped rail, record headers, reserved states, alt-first image editing, named roles, account-bound notifications with an inbox, and a 150-subscriber newsletter check. The v0.17 marks, token adoption and root site stand.</p>
+            <p class="section-intro">This is v0.19 — the contract gains a dedicated overlay surface (quieter than raised cards in dark mode), anchored popups that match their trigger width and edge, and a dense 36px picker grid with a unified date + time control. Studio adopts all three with a record-editor grid, upload dropzones, clickable breadcrumbs and top-bar account controls. The v0.18 workflow pass and stable-space contract stand.</p>
           </header>
 
           <div class="use-grid">
@@ -1388,7 +1415,7 @@ no build step</code></pre>
               <p class="caption">Open — not finalized yet.</p>
             </div>
             <ul class="open-list">
-              <li><span class="open-letter label">A</span><span class="open-q">Apps adapter</span><span class="open-note">Studio’s v0.18 pass applies the tokens, leaves, grouped rail, record headers, measured state slots and Base UI validation; the root site carries both modes. There is still no shared app component package; review before generalizing across other apps surfaces.</span></li>
+              <li><span class="open-letter label">A</span><span class="open-q">Apps adapter</span><span class="open-note">Studio’s v0.19 pass applies the tokens, leaves, grouped rail, record headers, measured state slots, overlay surface, anchored popups, dense pickers and Base UI validation; the root site carries both modes. There is still no shared app component package; review before generalizing across other apps surfaces.</span></li>
               <li><span class="open-letter label">B</span><span class="open-q">Atmosphere in real screens</span><span class="open-note">First real pass on Studio’s login and site cover plus the oliumbi.ch cover and the 2026-12 responsive audit; revisit pool positions, grain strength and large-panel cost against real devices.</span></li>
               <li><span class="open-letter label">C</span><span class="open-q">Notation tooling</span><span class="open-note">Deferred: a small shared parser and editor so code, documentation and print use one implementation of the notation.</span></li>
               <li><span class="open-letter label">D</span><span class="open-q">Automated layout-shift guard</span><span class="open-note">Reserves are measured manually with a Playwright probe today; wire a reusable probe into app verification so every error/status state keeps a zero-shift guard.</span></li>
@@ -1406,7 +1433,7 @@ no build step</code></pre>
               <span class="footer-serif">Essence first. A quiet grid. One signal.</span>
             </div>
             <div class="footer-meta">
-              <span class="label">v0.18 · Living spec</span>
+              <span class="label">v0.19 · Living spec</span>
               <span class="label">Showcase + Documentation</span>
               <span class="caption footer-note">Dark first · three roots · Signal atmosphere</span>
             </div>

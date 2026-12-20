@@ -11,7 +11,7 @@ import path from "node:path";
 import { BrowserSession, startStaticServer, findBrowser } from "./lib/cdp.mjs";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SHOWCASE_TITLE = "design.oliumbi — Design Language · v0.18";
+const SHOWCASE_TITLE = "design.oliumbi — Design Language · v0.19";
 const DEFAULT_NOTATION = "arc 2-3,1-2 !br\nsqr 1,1-2\nsqr 1-2,3-4";
 
 const browserPath = findBrowser();
@@ -267,7 +267,7 @@ try {
     assertEqual(info.lineOpacity, "1", "Hero line opacity");
     assertEqual(info.squareAnimation, "none", "Hero square animation");
     assertEqual(info.squareClip, "none", "Hero square clip-path");
-    assertEqual(info.rows.length, 30, "contrast rows");
+    assertEqual(info.rows.length, 34, "contrast rows");
     assert(info.rows.every((row) => row.ratio !== "—" && row.level && row.level !== "Fail"), "all contrast rows computed and passing");
     assert(info.rows.every((row) => !/AA Large/i.test(row.level)), "no loose AA Large label");
     assert(info.rows.filter((row) => row.kind === "ui").every((row) => row.level === "UI pass"), "UI rows report UI pass");
@@ -332,8 +332,8 @@ try {
     assertEqual(info.activeId, "docs-cover-title", "docs index focuses its cover heading");
     assertEqual(info.liveOnArticle, null, "#doc-article must not be aria-live");
     assertEqual(info.status, "status", "small doc status region exists");
-    assertEqual(info.indexLinks, 36, "docs index lists 36 documents");
-    assert(info.sidebarLinks >= 37, "sidebar includes index + 36 docs");
+    assertEqual(info.indexLinks, 37, "docs index lists 37 documents");
+    assert(info.sidebarLinks >= 38, "sidebar includes index + 37 docs");
 
     await gotoDoc("color", "Color");
     info = await browser.call(() => ({
@@ -1100,7 +1100,7 @@ try {
     assert(info.display !== "none", "docs mobile nav visible at 320px");
     assertEqual(info.scrollbarWidth, "auto", "docs mobile nav must not hide its scrollbar");
     assert(["auto", "scroll"].includes(info.overflowX), "docs mobile nav scrolls horizontally");
-    assertEqual(info.links, 37, "docs mobile nav lists index + 36 docs");
+    assertEqual(info.links, 38, "docs mobile nav lists index + 37 docs");
     assertEqual(info.sidebarDisplay, "none", "sidebar hidden below 75rem");
     await setViewport(1280, 900);
     await gotoHash("#/docs", waitDocsIndex);

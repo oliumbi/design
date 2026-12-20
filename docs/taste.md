@@ -70,6 +70,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Use the signature vocabulary — **Rule draw**, **Block reveal**, **Step-in**, **Wipe reveal** — with restraint; add a named, documented move when it clarifies a state change. | Animate everything that appears, stack moves on one element, or animate gradients and noise. |
 | Use inversion for hover and emphasis; it is the only depth effect. | Add elevation to fake depth. |
 | Keep changing states in place: measure the longest error, validation, readout, counter and status label at 320/390/1440 and reserve that space before it appears. | Let error messages, invalid input or a slider preview push content around — layout shift breaks calm. |
+| Keep floating overlays quieter than cards (`--surface-overlay` in dark mode) and anchor menus/selects to their trigger's width and edge. | Let menus glow lighter than the page, overhang their trigger or drift sideways; make pickers oversized or pad them unevenly. |
 | Prefer playful, discoverable interactions where they add clarity: the mark designer tab, the generator, the document timeline, the wordmark that changes voice. | Settle for generic repeated patterns (e.g. the same prev/next cards as every documentation site). |
 | Make controls feel responsive and accessible (focus-visible, reduced motion, keyboard). | Remove focus outlines or animate focus rings. |
 

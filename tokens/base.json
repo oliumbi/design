@@ -25,6 +25,13 @@
       "$value": "var(--accent-text)",
       "$description": "Focus outline on regular surfaces."
     },
+    "surface-overlay": {
+      "$value": {
+        "dark": "oklch(from var(--ink) calc(l + 0.065) c h)",
+        "light": "var(--surface-raised)"
+      },
+      "$description": "Floating overlay surface for menus, dialogs, popovers and tooltips. Dark mode lifts ink only slightly (+0.065) so overlays sit quieter than raised cards (+0.10) while still reading above the scrim. Print follows light."
+    },
     "focus-inverse": {
       "$value": {
         "dark": "oklch(from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5))",

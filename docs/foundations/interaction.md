@@ -117,7 +117,9 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 
 ## Overlays, menus, dialogs
 
-- Panel: `--surface-raised`, `1px solid var(--line-strong)`, radius `--radius-md` (8px), **no shadow**.
+- Panel: `--surface-overlay` (dark ink `l + 0.065`, darker than raised cards; light `--surface-raised`), `1px solid var(--line-strong)`, radius `--radius-md` (8px), **no shadow**. Standalone cards keep `--surface-raised`.
+- Anchored popups (menus, selects, popovers) match their trigger width (`--anchor-width`) and align to its edge with a 6px vertical offset — never wider than the trigger and never shifted sideways when the trigger already fits the viewport. Selects open below the trigger instead of covering it.
+- Dense picker overlays (date/time pickers) may use a 36px cell grid for day cells and their own header controls with 16px popover padding; standalone controls and picker triggers stay 44px. Date + time is one control: the popover holds the calendar and a time row.
 - Scrim: `--scrim`. Enter with **Block reveal** (`--duration-slow`, 320ms) from the bottom edge or the triggering edge; exit with `--duration-fast` (140ms).
 - Dialogs trap focus, close on `Escape`, restore focus to the trigger, and use `aria-modal` / proper roles. Menus support arrow keys and close on outside click.
 - Never animate the scrim with blur or a soft glow. It simply appears.
@@ -131,7 +133,7 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 
 - [ ] All five states defined and visibly distinct
 - [ ] Focus-visible outline shows on keyboard navigation, in the product's intended mode(s)
-- [ ] Targets ≥ 44px, ≥ 8px apart
+- [ ] Targets ≥ 44px, ≥ 8px apart (dense picker cells 36px inside their overlay; standalone controls 44px)
 - [ ] One Signal element per view
 - [ ] Labels are verbs + objects; status includes glyph + label + text
 - [ ] Radii correct: 4px controls, 8px panels, 0 for structural blocks/callouts
