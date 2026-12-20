@@ -92,8 +92,7 @@ threshold copy had no "make it informative" rule.
   navigation, record headers, states, image/alt editing, permissions,
   notifications and newsletter testing are now part of the written contract.
 - The rules stay product-agnostic; Studio's concrete component inventory lives
-  with the app (`web/sites/studio/DESIGN.md`), while the contract describes the
-  patterns.
+  in the `apps` repository, while the contract describes the patterns.
 - Base UI adoption and the Tailwind v4 token mapping remain the app adapter
   answer; no stack replacement is required.
 

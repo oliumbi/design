@@ -1,6 +1,6 @@
 # Fonts
 
-Self-hosted latin variable subsets (woff2). All three families are licensed under the **SIL Open Font License 1.1** and were sourced from Google Fonts.
+Self-hosted latin variable subsets (woff2). All three families are licensed under the **SIL Open Font License 1.1** and were sourced from Google Fonts. Copyright notices and the full license text are in [`OFL.txt`](OFL.txt).
 
 | File | Family | Role | Source |
 |---|---|---|---|
@@ -14,3 +14,5 @@ Self-hosted latin variable subsets (woff2). All three families are licensed unde
 Projects that only need the interface voice can ship Geist + Geist Mono (~53 KB). Including Newsreader brings the total to ~330 KB.
 
 OFL 1.1: https://openfontlicense.org
+
+Full license text: [`OFL.txt`](OFL.txt).

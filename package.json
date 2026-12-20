@@ -4,6 +4,10 @@
   "version": "0.19.0",
   "type": "module",
   "description": "design.oliumbi — design language, tokens, documentation and zero-build reference site with a zero-dependency check layer.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OliUmbi/design.git"
+  },
   "engines": {
     "node": ">=22"
   },

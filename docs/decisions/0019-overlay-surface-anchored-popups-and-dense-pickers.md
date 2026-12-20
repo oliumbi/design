@@ -72,7 +72,7 @@ Using Studio daily exposed three gaps in the contract:
 - Apps that copied the old overlay formula must switch to `--surface-overlay`;
   `--surface-raised` remains for cards and standalone panels.
 - The rules stay product-agnostic; Studio's concrete picker, upload dropzone
-  and record-editor grid live in `web/sites/studio/DESIGN.md`.
+  and record-editor grid live in the `apps` repository.
 
 ## Open questions
 
