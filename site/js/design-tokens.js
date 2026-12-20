@@ -11,8 +11,8 @@ export const ROOTS = Object.freeze({
   signal: "#f75800",
 });
 
-export const VERSION = "v0.17";
-export const DOCUMENT_COUNT = 35;
+export const VERSION = "v0.18";
+export const DOCUMENT_COUNT = 36;
 
 export const THEME_STORAGE_KEY = "design-oliumbi-theme";
 export const NOTATION_STORAGE_KEY = "design-oliumbi-notation";

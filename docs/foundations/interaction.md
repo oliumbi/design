@@ -29,6 +29,7 @@ Every interactive element must define all five states before it is considered do
 - The error area belongs to the form whether or not an error is showing. An error message that pushes the field, button or following content down is a defect — but **reserved space is invisible when empty**: render nothing (no border, background or permanent "No errors." placeholder) until there is a real message.
 - **Inspection overlays are toggles.** Editor guides such as grid/cell outlines switch off to show the clean artifact; hover and focus still reveal the target without changing the artifact. Never bake inspection guides permanently into a preview.
 - Measure the region in its default, invalid and longest-content states; if anything moves, reserve more space or shorten the state.
+- **Measure at the narrowest supported width.** The longest error or status copy usually wraps worst at 320px: render it at 320, 390 and 1440 before choosing a reserve. Worked example: Studio's sign-in failure copy is 100.4px tall at all three widths inside a measured 7rem (112px) slot, so the heading, inputs, submit and form height move 0px; the slot stays invisible while empty.
 - Practical reserves: search status + results regions, quiz shell minimum height, cheatsheet overflow status line, fixed 44px copy control, timeline readout lines, tabular counters.
 - Animate progress with `transform: scaleX()` (never `width`); borders count against measured control height — outer wrappers with borders grow by `2 × hairline` so inner targets stay at `--control-height`.
 
@@ -93,6 +94,7 @@ All control boundaries (buttons, inputs, segmented controls, toggle/replay contr
 - Hover: border `--fg-muted`. Focus: `outline: 2px solid var(--focus); outline-offset: 2px`, border `--accent`.
 - Placeholder: `--fg-subtle`. Helper text: 13–14px, `--fg-muted`, below the field.
 - Invalid: border `--danger` + 2px `--danger` glyph + error message in `--danger` below the field, written as *what happened + what to do*. Never color alone. The message area is already reserved, so showing an error never moves the form.
+- **Validation speaks the chrome language.** Never show the browser's native `validationMessage` (it follows the browser UI language and mixes English into localized chrome). Strip native constraint attributes and own the messages in the same validation pass as cross-field rules (password policy, matching confirmation, date ranges).
 - Every field has a visible label or an accessible name. Required/optional is stated in text, not just an asterisk.
 - Group fields with `--space-5`; group label + field + helper tightly with `--space-2`–`--space-3`.
 

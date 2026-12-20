@@ -44,6 +44,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Make the hierarchy obvious: big section title → clear subsection marker → calm body text. | Let subsection headings and body text blur together in size, weight and spacing. |
 | Use mono for metadata, labels, indices and code — short, uppercase, tracked. | Write sentences in uppercase or letter-space lowercase display type. |
 | Say it in fewer, exact words; one concept, one word. | Use hype, filler, jokes, exclamation marks or synonyms for the same concept. |
+| Make threshold copy earn its place: say what this is and how entry or access works (assigned, invited, open). | Repeat a generic welcome or slogan on a login, onboarding or cover threshold. |
 | Name important things fully and carefully: **Documentation**, never "Docs"; navigation, not "nav"; button, not "btn". | Casually abbreviate meaningful words — shortcuts make a system feel careless. |
 | Let the wordmark mix two voices — it represents the system's typography. | Use the same family twice in a wordmark, or uppercase `.oliumbi`. |
 | Run UI chrome in one language (English for design.oliumbi and fhnw) with `<html lang="en">`, and tag content regions in their own language (`lang="de"`); keep module/exam content in its language, technical terms and code exact. | Mix two chrome languages, half-translate labels, or translate exam content into the chrome language. |
@@ -68,7 +69,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 | Use `--line-control` for control boundaries and `--focus-inverse` for focus inside inverse blocks. | Use translucent lines as control borders or put `--focus` on paper/ink inverse surfaces. |
 | Use the signature vocabulary — **Rule draw**, **Block reveal**, **Step-in**, **Wipe reveal** — with restraint; add a named, documented move when it clarifies a state change. | Animate everything that appears, stack moves on one element, or animate gradients and noise. |
 | Use inversion for hover and emphasis; it is the only depth effect. | Add elevation to fake depth. |
-| Keep changing states in place: reserve space for errors, validation, readouts, counters and status labels before they appear. | Let error messages, invalid input or a slider preview push content around — layout shift breaks calm. |
+| Keep changing states in place: measure the longest error, validation, readout, counter and status label at 320/390/1440 and reserve that space before it appears. | Let error messages, invalid input or a slider preview push content around — layout shift breaks calm. |
 | Prefer playful, discoverable interactions where they add clarity: the mark designer tab, the generator, the document timeline, the wordmark that changes voice. | Settle for generic repeated patterns (e.g. the same prev/next cards as every documentation site). |
 | Make controls feel responsive and accessible (focus-visible, reduced motion, keyboard). | Remove focus outlines or animate focus rings. |
 
@@ -137,7 +138,7 @@ The short version: **calm, exact, generous, quietly playful.** Swiss structure, 
 |---|---|
 | Style every detail with the same care: scrollbars, focus rings, empty states, loading labels, editor feedback, copy buttons. | Leave browser-default controls, raw colors or unstyled scrollbars in the experience. |
 | Keep one global token-built scrollbar: same track, thumb and width on the page and every scrolling pane. | Override a sidebar or pane with `thin`/custom scrollbar styles so it disagrees with the page. |
-| Design each state at its longest before it appears (error messages, long titles, copied labels). | Measure only the happy path and let the layout jump when real content or errors arrive. |
+| Design each state at its longest and narrowest before it appears (error messages at 320px, long titles, copied labels); let validation copy speak the chrome language, never the browser's. | Measure only the happy path or desktop width, let the layout jump when real content or errors arrive, or leak browser-native validation messages into localized chrome. |
 | Use real states: hover, active, focus-visible, disabled, pending, error, success. | Fake interactivity with static pictures of controls. |
 | Let empty space and small details do the work (a mono index, a hairline, a square). | Over-decorate with badges, dividers and chrome. |
 | Check both modes (or the deliberate dark-only mode), reduced motion, keyboard, 320px width. | Ship only the desktop dark-mode happy path; fake a light mode for a dark-only product. |

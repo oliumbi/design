@@ -130,7 +130,7 @@ const groups = DOCS.map((d) => d.group).filter((g, i, arr) => i === 0 || arr[i -
 check(new Set(groups).size === groups.length, `Registry groups must be contiguous; got ${groups.join(" / ")}`);
 const readme = read("README.md");
 const agents = read("AGENTS.md");
-const adrLatest = read("docs/decisions/0017-studio-and-oliumbi-marks-and-apps-adoption.md");
+const adrLatest = read("docs/decisions/0018-measured-stable-space-informative-thresholds-and-studio-workflow.md");
 const indexHtml = read("site/index.html");
 check(readme.includes(`> ${VERSION} ·`), `README version marker must be "> ${VERSION} ·"`);
 check(agents.includes(`Current version: **${VERSION}**`), `AGENTS must state Current version: **${VERSION}**`);
@@ -145,11 +145,12 @@ check(!/29 documents/.test(readme) && !/29 documents/.test(adrLatest), "Stale 29
 okLine(`registry covers ${DOCS.length} documents, version ${VERSION}, count ${DOCS.length}`);
 
 /* ---------- 3. Open questions canonical list ----------------------------- */
-section("Canonical open questions (README, Showcase, ADR 0017)");
+section("Canonical open questions (README, Showcase, ADR 0018)");
 const EXPECTED_OPEN_QUESTIONS = [
   "Apps adapter",
   "Atmosphere in real screens",
   "Notation tooling",
+  "Automated layout-shift guard",
 ];
 function extractSection(text, heading) {
   const start = text.indexOf(heading);
@@ -165,10 +166,10 @@ const readmeTitles = [...readmeOpen.matchAll(/^- \*\*([^*]+)\*\*/gm)].map((m) =>
 const showcaseQuestions = [...indexHtml.matchAll(/<span class="open-q">([\s\S]*?)<\/span>/g)].map((m) =>
   m[1].replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim()
 );
-check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0017 open questions mismatch: ${JSON.stringify(adrTitles)}`);
+check(JSON.stringify(adrTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `ADR 0018 open questions mismatch: ${JSON.stringify(adrTitles)}`);
 check(JSON.stringify(readmeTitles) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `README open questions mismatch: ${JSON.stringify(readmeTitles)}`);
 check(JSON.stringify(showcaseQuestions) === JSON.stringify(EXPECTED_OPEN_QUESTIONS), `Showcase open questions mismatch: ${JSON.stringify(showcaseQuestions)}`);
-okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0017`);
+okLine(`${EXPECTED_OPEN_QUESTIONS.length} open questions match across README, Showcase and ADR 0018`);
 
 /* ---------- 3b. Marks catalogue, exports & sync -------------------------- */
 section("Marks catalogue, exports & sync");
