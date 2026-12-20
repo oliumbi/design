@@ -110,10 +110,10 @@ Geist, Geist Mono, and Newsreader are self-hosted latin variable subsets under t
 
 ## Licenses
 
+The design language, documentation, tokens, identity and reference site in this repository are released under the **MIT License** — see [`LICENSE`](LICENSE).
+
 Third-party assets keep their own licenses:
 
 - Fonts — SIL Open Font License 1.1: [`fonts/OFL.txt`](fonts/OFL.txt)
 - marked — MIT: [`site/vendor/LICENSE-marked.txt`](site/vendor/LICENSE-marked.txt)
 - Lucide icons — ISC / MIT: [`site/vendor/LICENSE-lucide.txt`](site/vendor/LICENSE-lucide.txt)
-
-No project license has been chosen yet for the design language, documentation, tokens, identity or reference site themselves.

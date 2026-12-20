@@ -2,6 +2,7 @@
   "name": "design.oliumbi",
   "private": true,
   "version": "0.19.0",
+  "license": "MIT",
   "type": "module",
   "description": "design.oliumbi — design language, tokens, documentation and zero-build reference site with a zero-dependency check layer.",
   "repository": {
