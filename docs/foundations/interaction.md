@@ -51,7 +51,7 @@ Sans 14px / weight 500, sentence case, height 44px, padding-inline 20px, optiona
 | **Ghost** | transparent, text `--fg-muted`, no border | bg `--bg-subtle`, text `--fg` | Tertiary / low-emphasis actions |
 | **Disabled** | Signal demotes to `--surface` + `--line-control` boundary + `--fg-muted` readable label at full opacity; Default/Ghost may use `--opacity-disabled` | none | Unavailable action |
 
-All control boundaries (buttons, inputs, segmented controls, toggle/replay controls, copy controls) use the opaque **`--line-control`** token (alias of `--fg-subtle`, ≥ 3:1 on `--bg`, `--bg-subtle`, `--surface` and `--surface-raised` in both modes). Translucent `--line` / `--line-strong` are dividers only.
+All control boundaries (buttons, inputs, segmented controls, toggle/replay controls, copy controls) use the opaque **`--line-control`** token (alias of `--fg-subtle`, ≥ 3:1 on `--bg`, `--bg-subtle`, `--surface`, `--surface-raised` and `--surface-overlay` in both modes). Translucent `--line` / `--line-strong` are dividers only.
 
 - **One Signal button per view.** If a view seems to need two, one of them is a Default button.
 - Destructive actions are Default-style buttons with `--danger` text/border (or a danger callout confirmation) — they never use Signal.
@@ -118,7 +118,7 @@ Use `--inverse-bg` / `--inverse-fg` for emphasis blocks, hover inversions, marks
 ## Overlays, menus, dialogs
 
 - Panel: `--surface-overlay` (dark ink `l + 0.065`, darker than raised cards; light `--surface-raised`), `1px solid var(--line-strong)`, radius `--radius-md` (8px), **no shadow**. Standalone cards keep `--surface-raised`.
-- Anchored popups (menus, selects, popovers) match their trigger width (`--anchor-width`) and align to its edge with a 6px vertical offset — never wider than the trigger and never shifted sideways when the trigger already fits the viewport. Selects open below the trigger instead of covering it.
+- Anchored menus and selects match their trigger width (`--anchor-width`) and align to its edge with a 6px vertical offset — never wider than the trigger and never shifted sideways when the trigger already fits the viewport. Selects open below the trigger instead of covering it. Dense picker popovers stay compact, align to the trigger's leading edge and never exceed the trigger width.
 - Dense picker overlays (date/time pickers) may use a 36px cell grid for day cells and their own header controls with 16px popover padding; standalone controls and picker triggers stay 44px. Date + time is one control: the popover holds the calendar and a time row.
 - Scrim: `--scrim`. Enter with **Block reveal** (`--duration-slow`, 320ms) from the bottom edge or the triggering edge; exit with `--duration-fast` (140ms).
 - Dialogs trap focus, close on `Escape`, restore focus to the trigger, and use `aria-modal` / proper roles. Menus support arrow keys and close on outside click.

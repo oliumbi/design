@@ -65,7 +65,7 @@ Depth comes from contrast, rule weight, layering, and inversion — never from s
 
 **In practice**
 - `--radius-none` for blocks, rules, tiles, lattice grids, callouts; `--radius-sm` for buttons, inputs, tags; `--radius-md` for panels and cards; `--radius-full` only for circles. No pills, no large rounding.
-- No `box-shadow`. Focus is an outline. Overlays are `--surface-raised` + `--line-strong` + `--scrim`.
+- No `box-shadow`. Focus is an outline. Floating overlays are `--surface-overlay` + `--line-strong` + `--scrim`; standalone cards stay on `--surface-raised`.
 - 1px hairline (`--line`) for quiet separation; 2px strong rule (`--line-strong` or solid ink) for emphasis.
 - Solid blocks of ink, paper, or Signal are the main graphic device. The Signal-built atmosphere field is the one layered background the system allows ([Atmosphere](foundations/atmosphere.md)).
 

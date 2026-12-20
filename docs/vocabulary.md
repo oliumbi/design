@@ -27,9 +27,10 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 |---|---|
 | **Surface** | A card or panel resting on the canvas (`--surface`). |
 | **Base-layer screen** | A task or product screen built directly on `--bg` with space, type weight and hairline rules; raised/tinted surfaces stay reserved for true overlays, menus, dialogs and standalone cards. |
-| **Raised surface** | Overlay, menu, or dialog layer (`--surface-raised`) — solid fill + strong line + `--radius-md`, never a shadow. |
+| **Raised surface** | Standalone card or panel layer (`--surface-raised`) — solid fill + strong line + `--radius-md`, never a shadow. |
+| **Overlay surface** | Floating overlay layer (`--surface-overlay`, dark ink `l + 0.065`; light and print `--surface-raised`) for dialogs, menus, selects, popovers and tooltips — solid fill + strong line + `--radius-md`, never a shadow. |
 | **Hairline** | 1px line (`--line`) for quiet separation. |
-| **Control boundary** | Opaque `--line-control` (alias of `--fg-subtle`, ≥ 3:1 on `--bg`, `--bg-subtle`, `--surface`, `--surface-raised` in both modes). Inputs, Default buttons, segmented controls, toggles, replay and copy controls use it; translucent `--line`/`--line-strong` are dividers only. |
+| **Control boundary** | Opaque `--line-control` (alias of `--fg-subtle`, ≥ 3:1 on `--bg`, `--bg-subtle`, `--surface`, `--surface-raised` and `--surface-overlay` in both modes). Inputs, Default buttons, segmented controls, toggles, replay and copy controls use it; translucent `--line`/`--line-strong` are dividers only. |
 | **Inverse focus** | `--focus-inverse`: the focus-ring color inside inverse blocks — dark mode uses the light accent-text formula, light mode the dark accent-text formula, keeping ≥ 3:1 on `--inverse-bg`. Inverse containers set `--focus: var(--focus-inverse)`. |
 | **Reading measure** | `--layout-measure` / `--layout-prose` = 38rem (608px at 16px Geist ≈ 80 average English characters, 74–88 target). Defined in `rem`, never `ch` (digit width ≠ average character width). Text blocks cap at the measure; code blocks, tables and math may use the full content column. |
 | **Chrome language** | The one language of the product frame — navigation, buttons, labels, statuses, help, errors, accessible names. English for `design.oliumbi` and `fhnw.oliumbi`; never mixed. |

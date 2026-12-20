@@ -45,7 +45,9 @@ Using Studio daily exposed three gaps in the contract:
    popup inside the viewport but never shifts a trigger that already fits. The
    vertical offset stays 6px. Menus are never wider than their trigger; if a
    trigger is narrow, the trigger itself grows to fit its label rather than the
-   menu growing past it.
+   menu growing past it. Dense picker popovers are not stretched to a wide
+   field's width: they stay compact, align to the trigger's leading edge and
+   never exceed the trigger width.
 3. **Dense picker grids.** Inside a floating picker overlay, calendar day cells
    and the picker's own header controls may use a 36px dense grid (still above
    the WCAG 2.2 AA 24px minimum) with 16px popover padding, compact weekday

@@ -85,8 +85,8 @@ Rules:
 - **Strokes:** `--stroke-hairline` (1px) for quiet separation and borders; `--stroke-strong` (2px) for emphasis rules, active indicators, focus, status callouts; `--stroke-heavy` (4px) for rare editorial/poster rules or geometric marks.
 - **Elevation:** none. There are no shadows in `design.oliumbi`.
 - **Layering** is expressed by value steps plus a scrim, and interactive boundaries use the opaque `--line-control` token (≥ 3:1 on every surface) while `--line` / `--line-strong` stay dividers and emphasis rules:
-  - `--bg` → `--bg-subtle` → `--surface` → `--surface-raised`
-  - Overlays: `--surface-raised`, `1px solid var(--line-strong)`, `--radius-md`, over `--scrim`. Modal enters with Block reveal.
+  - `--bg` → `--bg-subtle` → `--surface` → `--surface-raised` (cards); floating overlays use `--surface-overlay` (dark ink `l + 0.065`; light/print `--surface-raised`)
+  - Overlays: `--surface-overlay`, `1px solid var(--line-strong)`, `--radius-md`, over `--scrim`. Modal enters with Block reveal.
 - **Inversion blocks:** `--inverse-bg` / `--inverse-fg` create high-contrast rectangular blocks (paper-on-ink in dark mode, ink-on-paper in light mode). Tiles and marks behave like inverse blocks too ([Identity](identity.md)).
 - **Atmosphere layer:** the Signal-built atmosphere field may sit behind a threshold/cover moment as scenery ([Atmosphere](atmosphere.md)). It is a background layer built from tokens, not a structural shape, and never changes the rules above.
 - **Layers (z-index):** use the token scale only — `--z-base`, `--z-content`, `--z-subnav`, `--z-grid`, `--z-sticky`, `--z-overlay`, `--z-modal`, `--z-toast`, `--z-tooltip`, `--z-skip-link`. Never write a raw z-index in UI code; the checks enforce `var(--z-*)` on the reference site.
