@@ -52,7 +52,7 @@ function walk(dir, predicate, out = []) {
   if (!exists(dir)) return out;
   const abs = path.join(repoRoot, dir);
   for (const entry of fs.readdirSync(abs, { withFileTypes: true })) {
-    if ([".git", "node_modules", ".idea"].includes(entry.name)) continue;
+    if ([".git", "node_modules", ".idea", "dist"].includes(entry.name)) continue;
     const rel = path.join(dir, entry.name).split(path.sep).join("/");
     if (entry.isDirectory()) walk(rel, predicate, out);
     else if (predicate(rel)) out.push(rel);

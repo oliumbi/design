@@ -1,0 +1,40 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version: 22
+      - name: Tag matches package version
+        run: |
+          set -eu
+          expected="v$(node -p "require('./package.json').version")"
+          test "$GITHUB_REF_NAME" = "$expected"
+      - run: npm run check:static
+      - run: npm test
+      - run: npm run export-artifacts
+      - name: Package artifact
+        run: |
+          set -eu
+          dir="dist/design.oliumbi-v$(node -p "require('./package.json').version")"
+          test -f "$dir/manifest.json"
+          tar -czf "design.oliumbi-${GITHUB_REF_NAME}.tar.gz" -C dist "$(basename "$dir")"
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release create "$GITHUB_REF_NAME" "design.oliumbi-${GITHUB_REF_NAME}.tar.gz" \
+            --title "design.oliumbi $GITHUB_REF_NAME" \
+            --notes "Versioned tokens, fonts and identity artifact. Verify files against manifest.json sha256 checksums."

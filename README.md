@@ -81,7 +81,7 @@ The `fhnw` repository is the reference study-tool adapter: it copies tokens + fo
 4. Build with **semantic tokens only** — `--bg`, `--fg`, `--accent`, `--space-*`, `--text-*`, `--radius-*`, `--duration-*`, `--ease-*`. Never add a fixed color: if you need a new shade, derive it from a root in OKLCH.
 5. If something is missing, propose a token, formula, or pattern and record the decision in `documentation/decisions/`.
 
-Publishing/consumption decided (2026-12-23): tag `vX.Y.Z` and export a versioned artifacts directory with `npm run export-artifacts` (`dist/design.oliumbi-vX.Y.Z/` with tokens, fonts, identity, LICENSE and a deterministic `manifest.json` of sha256 checksums). Consumers pin the version/tag, verify the manifest checksums and copy the needed files; they must not silently mix versions.
+Publishing/consumption decided (2026-12-23): tag `vX.Y.Z` and export a versioned artifacts directory with `npm run export-artifacts` (`dist/design.oliumbi-vX.Y.Z/` with tokens, fonts, identity, LICENSE and a deterministic `manifest.json` of sha256 checksums). `.github/workflows/release.yml` runs checks, verifies the tag matches `package.json` version, exports the artifact and publishes a GitHub release tarball on `v*` tags. Consumers pin the version/tag, verify the manifest checksums and copy the needed files; they must not silently mix versions.
 
 No CSS framework, component library, or build tool is required — the reference site is plain HTML + CSS + native ES modules (plus a vendored Markdown parser for the Documentation view), and the check layer is zero-dependency Node. Run `npm run check` from the repository root (static checks, unit tests and a headless Chrome pass; set `CHROME_PATH` if Chrome is not found automatically).
 
