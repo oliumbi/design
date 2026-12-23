@@ -77,7 +77,7 @@ A full review of the reference site, tokens, Mark designer and written contract 
 ### 7. Documentation & housekeeping
 
 - Version **v0.11**; documentation registry lives in `site/js/docs-registry.js`, gains this record and the Performance foundation (**29 documents**).
-- Fix ADR 0008/0009 `../docs/vocabulary.md` links to `../vocabulary.md`; ADR 0009/0010 statuses/banners reflect amendment by this record.
+- Fix ADR 0008/0009 `../documentation/vocabulary.md` links to `../vocabulary.md`; ADR 0009/0010 statuses/banners reflect amendment by this record.
 - README, Showcase and this ADR share one canonical open-questions list (below); a check asserts it.
 - No Markdown restructuring beyond these required facts; verification lives in code and checks.
 

@@ -34,7 +34,7 @@ node scripts/marks.mjs export fhnw --format notation
 - `notation` — canonical notation source.
 - `--out <file>` writes the export relative to the current project; without it the result prints to stdout. Pending marks refuse to export. From another repository, call the script by its path, e.g. `node ../design/scripts/marks.mjs export ...` (adjust relative depth).
 
-Full rules, token mapping and format guidance: [`docs/foundations/identity.md`](../docs/foundations/identity.md#catalogue-exports). When a mark becomes final, update `identity/marks.json`, regenerate its SVG with `--format svg --out identity/marks/<name>.svg`, and run `npm run check`.
+Full rules, token mapping and format guidance: [`documentation/foundations/identity.md`](../documentation/foundations/identity.md#catalogue-exports). When a mark becomes final, update `identity/marks.json`, regenerate its SVG with `--format svg --out identity/marks/<name>.svg`, and run `npm run check`.
 
 ## Notation
 
@@ -66,4 +66,4 @@ The wordmark is two parts in two different families — six pairings:
 | Mono + Sans | Geist Mono 600 | Geist 400 | — |
 | Mono + Serif italic | Geist Mono 600 | Newsreader italic 420 | fhnw.oliumbi |
 
-`oliumbi` is the root identity: its wordmark is the single word `oliumbi` in Newsreader 500 with Geist Mono labels, and it carries no `.oliumbi` suffix. Pending identities choose their wordmark pairing when their identity is final. Rules, construction, lockups and clear space: [`docs/foundations/identity.md`](../docs/foundations/identity.md).
+`oliumbi` is the root identity: its wordmark is the single word `oliumbi` in Newsreader 500 with Geist Mono labels, and it carries no `.oliumbi` suffix. Pending identities choose their wordmark pairing when their identity is final. Rules, construction, lockups and clear space: [`documentation/foundations/identity.md`](../documentation/foundations/identity.md).

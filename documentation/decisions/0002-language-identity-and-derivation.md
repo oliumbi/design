@@ -42,7 +42,7 @@ After the v0.1 foundation was reviewed in use, several provisional decisions nee
 
 6. **Atmosphere fields are the sanctioned exception.** Noisy gradients (Signal-derived radial pools + blur + `feTurbulence` grain + optional faint registration grid) are allowed as static scenery at threshold moments, at most once per view, never behind body copy or on controls. Rules and the optional recipe stylesheet live in [atmosphere.md](../foundations/atmosphere.md) and `tokens/atmosphere.css`. Presets (`ember`, `dusk`, `tide`) are provisional compositions.
 
-7. **Showcase = documentation.** Markdown remains the single source (`README.md`, `docs/**/*.md`, `AGENTS.md`). The reference site renders the same files in-design through hash routes (`#/docs/<id>`) using a vendored Markdown parser; the top bar switches between **Showcase** and **Docs**; every showcase section links to its document. No content is duplicated into HTML.
+7. **Showcase = documentation.** Markdown remains the single source (`README.md`, `documentation/**/*.md`, `AGENTS.md`). The reference site renders the same files in-design through hash routes (`#/docs/<id>`) using a vendored Markdown parser; the top bar switches between **Showcase** and **Docs**; every showcase section links to its document. No content is duplicated into HTML.
 
 8. **Version 0.2.**
 

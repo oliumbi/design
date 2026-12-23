@@ -52,25 +52,25 @@ The editor moves out of the showcase into its own top-level view:
 
 ### 4. Icons — Lucide
 
-- Lucide (24-grid, stroke 2, currentColor) is the system's icon set; custom UI icons are not drawn. New doc [`docs/foundations/icons.md`](../foundations/icons.md) defines sizes (14–16px inline, 16–20px nav/timeline), usage and rules. Status glyphs (circle/triangle/square) stay system geometry; marks stay notation.
+- Lucide (24-grid, stroke 2, currentColor) is the system's icon set; custom UI icons are not drawn. New doc [`documentation/foundations/icons.md`](../foundations/icons.md) defines sizes (14–16px inline, 16–20px nav/timeline), usage and rules. Status glyphs (circle/triangle/square) stay system geometry; marks stay notation.
 - Applied inline from `lucide-static` v0.469.0 (ISC): `grid-2x2` (grid toggles), `arrow-right` / `arrow-left` (document links, index rows, timeline neighbors), `play` (replay), `shuffle` (Generate), `copy` / `check` (Copy SVG). Credited in `site/vendor/README.md`.
 
 ### 5. Taste — Dos & Don'ts
 
-- New [`docs/taste.md`](../taste.md) distills the style from all feedback rounds into Do/Don't tables across character, space, color/atmosphere, type/language, shape/marks, interaction, navigation/documentation, icons, craft and process — plus a red-flag word list. Added to the documentation registry (Start group) and AGENTS read order.
+- New [`documentation/taste.md`](../taste.md) distills the style from all feedback rounds into Do/Don't tables across character, space, color/atmosphere, type/language, shape/marks, interaction, navigation/documentation, icons, craft and process — plus a red-flag word list. Added to the documentation registry (Start group) and AGENTS read order.
 
 ### 6. Careful naming — no casual abbreviations
 
 - Meaningful words are written in full in UI, navigation, copy and prose: **Documentation**, not "Docs"; navigation, not "nav"; button, not "btn". Abbreviating a word that carries meaning makes a system feel careless.
-- The rule is written into [`docs/taste.md`](../taste.md), [`docs/foundations/naming.md`](../foundations/naming.md), [`docs/vocabulary.md`](../vocabulary.md) and AGENTS.md.
-- Exceptions are fixed terms, not shortcuts: the three-letter mark commands `sqr`, `tri`, `arc` are a compact written grammar; standard initialisms (AI, CSS, HTML, URL, OKLCH, WCAG) and repository paths (`docs/`, `#/docs`) stay as technical identifiers. Visible labels say **Documentation**.
+- The rule is written into [`documentation/taste.md`](../taste.md), [`documentation/foundations/naming.md`](../foundations/naming.md), [`documentation/vocabulary.md`](../vocabulary.md) and AGENTS.md.
+- Exceptions are fixed terms, not shortcuts: the three-letter mark commands `sqr`, `tri`, `arc` are a compact written grammar; standard initialisms (AI, CSS, HTML, URL, OKLCH, WCAG) and repository paths (`documentation/`, `#/docs`) stay as technical identifiers. Visible labels say **Documentation**.
 
 ### 7. Stable states — no layout shift
 
 - **Principle:** state changes happen in place. Hover, press, focus, loading, validation, errors, slider previews, counters and changing labels never move the surrounding layout. Reserve the footprint of the longest state before it appears; measure default, invalid and longest-content states.
 - **Editor:** the parser feedback region is always present with a reserved min-height. It shows a quiet "No errors." line when valid and becomes the danger callout when invalid — the preview, field, actions and presets stay exactly where they are. Status messages are short; the Copy SVG button keeps its width when it reads "Copied".
 - **Timeline:** the title readout reserves two lines, the group label one, ticks and the count keep fixed footprints and tabular figures; dragging never shifts the card or the document below it.
-- Written into [`docs/taste.md`](../taste.md), [`docs/foundations/interaction.md`](../foundations/interaction.md) (Stable states), [`docs/foundations/userflow.md`](../foundations/userflow.md), [`docs/foundations/layout.md`](../foundations/layout.md), [`docs/vocabulary.md`](../vocabulary.md) (Layout stability), AGENTS.md, its Definition of Done and its Never-do list.
+- Written into [`documentation/taste.md`](../taste.md), [`documentation/foundations/interaction.md`](../foundations/interaction.md) (Stable states), [`documentation/foundations/userflow.md`](../foundations/userflow.md), [`documentation/foundations/layout.md`](../foundations/layout.md), [`documentation/vocabulary.md`](../vocabulary.md) (Layout stability), AGENTS.md, its Definition of Done and its Never-do list.
 
 ### 8. Version & registry
 
@@ -83,7 +83,7 @@ The editor moves out of the showcase into its own top-level view:
 - The Mark designer is a first-class tool in its own tab; marks can be edited and copied as SVGs without crowding the showcase, and invalid input never destabilises the interface.
 - Documentation navigation, hierarchy and end-of-document travel are now part of the design language (breadcrumbs, numbered chapters, timeline, atmosphere cover), not default boilerplate.
 - All icons in the site come from Lucide; mixing icon sets is a contract violation.
-- Taste, careful naming and layout stability are written down: future reviews can cite `docs/taste.md`, the naming doc, the interaction doc and their Dos & Don'ts.
+- Taste, careful naming and layout stability are written down: future reviews can cite `documentation/taste.md`, the naming doc, the interaction doc and their Dos & Don'ts.
 
 ## Open questions
 

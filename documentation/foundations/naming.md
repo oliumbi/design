@@ -18,7 +18,7 @@ Everything in the family lives at `<name>.oliumbi` — lowercase, one word, no h
 - **The product name is the first word** of every wordmark and lockup (`design` + `.oliumbi`).
 - **`.oliumbi` is the family suffix.** It is always written in the same lowercase, never bold, never separated by a space, never translated.
 - **Features are not sub-brands.** A tool inside `apps.oliumbi` (for example Studio) is a feature of that product until it earns a top-level name. Do not invent nested namespaces like `studio.apps.oliumbi`.
-- **No casual abbreviations.** Meaningful names are written in full: **Documentation**, not "Docs"; navigation, not "nav"; button, not "btn". Names are short nouns or verbs, pronounceable in the product's language, and free of buzzwords. Only fixed terms keep short forms: the three-letter mark notation (`sqr`, `tri`, `arc`), standard initialisms (AI, CSS, HTML, URL, OKLCH, WCAG), and technical paths (`docs/`, `#/docs`).
+- **No casual abbreviations.** Meaningful names are written in full: **Documentation**, not "Docs"; navigation, not "nav"; button, not "btn". Names are short nouns or verbs, pronounceable in the product's language, and free of buzzwords. Only fixed terms keep short forms: the three-letter mark notation (`sqr`, `tri`, `arc`), standard initialisms (AI, CSS, HTML, URL, OKLCH, WCAG), and technical paths (`documentation/`, `#/docs`).
 
 ## One concept, one word
 

@@ -87,7 +87,7 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | **Question navigator** | The persistent grid/rail of question buttons in a learning workspace: shows current and answered states (status color + geometric glyph + accessible label), lets the learner jump to any question and review answered ones. |
 | **Assessment state** | Neutral selection (no Signal), one Signal action per step, correctness shown with status color + geometric glyph + mono label + text, transform-only progress, shuffled choices with remapped answers, state markers overriding inverted fills, focus moved to prompt/feedback/results. |
 | **Document timeline** | The inverse-block range slider at the end of a document: live title readout, one tick per document, Signal-square thumb, neighbor links; drag to preview, release to open. |
-| **Documentation** | The rendered specification view of the reference site (route `#/docs`, Markdown in `docs/`). Always written in full in UI and prose — never "Docs". |
+| **Documentation** | The rendered specification view of the reference site (route `#/docs`, Markdown in `documentation/`). Always written in full in UI and prose — never "Docs". |
 | **Breadcrumb** | The working trail at the top of a document (`Documentation / Group / Title`) or in the study product's global header (`ALGD / Summaries / Page title`). Only the module link navigates back to the overview; section names stay plain text and the current page is `aria-current`. |
 | **Taste** | The Dos & Don'ts distilled from feedback ([taste.md](taste.md)) — the instincts used when a rule is ambiguous. |
 
@@ -110,7 +110,7 @@ The shared words. Use them in design reviews, issues, prompts, code comments, an
 | Term | Meaning |
 |---|---|
 | **Token** | A named design value. **Root token**: raw value in `tokens/base.json` (`--ink`, `--space-4`). **Semantic token**: role-based value (`--bg`, `--fg`, `--accent`, `--line`). Product code uses semantic tokens only. |
-| **ADR** | Architecture/design decision record in [`docs/decisions/`](decisions/). Numbered, immutable once accepted; superseded or amended by a later record. |
+| **ADR** | Architecture/design decision record in [`documentation/decisions/`](decisions/). Numbered, immutable once accepted; superseded or amended by a later record. |
 | **Open question** | A decision deliberately not made yet, listed in the latest ADR and on the reference site. Not a bug. |
 | **Living spec** | Documentation + tokens + identity + reference site. The spec changes when the tokens, documentation, and site change together, in one commit. |
 | **Performance budget** | Guidance budget at the 75th percentile: LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1; no load animation delaying content, self-hosted swap fonts, bounded static blur/grain ([performance.md](foundations/performance.md)). |

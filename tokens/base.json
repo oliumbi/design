@@ -113,7 +113,7 @@
     "gridMargin": { "$type": "dimension", "$value": "clamp(1.25rem, 4vw, 4rem)" },
     "controlHeight": { "$type": "dimension", "$value": "2.75rem", "$description": "44px minimum target for interactive controls" },
     "breakpoints": {
-      "$description": "Media-query thresholds. CSS custom properties cannot be used inside @media, so these are documented here, in docs/foundations/grid-and-space.md and enforced by scripts/check.mjs (literal set + 0.001rem max-width companions).",
+      "$description": "Media-query thresholds. CSS custom properties cannot be used inside @media, so these are documented here, in documentation/foundations/grid-and-space.md and enforced by scripts/check.mjs (literal set + 0.001rem max-width companions).",
       "xs": { "$value": "26rem", "$description": "416px — compact top bar adjustments" },
       "topbarCompact": { "$value": "22rem", "$description": "352px — below this the top bar stacks as three compact rows" },
       "sm": { "$value": "40rem", "$description": "640px — two-column grids" },

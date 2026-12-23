@@ -113,7 +113,7 @@ Every visual value comes from a token. If the token you need does not exist, tha
 **In practice**
 - Code consumes **semantic tokens only** (`--bg`, `--fg`, `--accent`, `--space-4`, `--duration-fast`), never raw values.
 - Colors come from the three roots (`--ink`, `--paper`, `--signal`) through formulas in `tokens/tokens.css`; never add a fixed color.
-- Shared terms are defined in [vocabulary.md](vocabulary.md); system changes are proposed and recorded in `docs/decisions/`.
+- Shared terms are defined in [vocabulary.md](vocabulary.md); system changes are proposed and recorded in `documentation/decisions/`.
 - `tokens/base.json`, `tokens/tokens.css`, the documentation, and the reference site move together.
 
 **Anti-pattern:** magic numbers, hardcoded hex values, "make it pop", synonyms for system concepts, changing the site without changing the tokens.

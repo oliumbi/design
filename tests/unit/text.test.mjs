@@ -24,13 +24,13 @@ test("safeDecodeUriComponent returns null instead of throwing", () => {
 });
 
 test("resolveRepoPath resolves relative Markdown links from a document's path", () => {
-  assert.equal(resolveRepoPath("../vocabulary.md", "docs/foundations/color.md"), "docs/vocabulary.md");
-  assert.equal(resolveRepoPath("../../README.md", "docs/foundations/color.md"), "README.md");
-  assert.equal(resolveRepoPath("grid-and-space.md#spans", "docs/foundations/layout.md"), "docs/foundations/grid-and-space.md");
-  assert.equal(resolveRepoPath("../../identity/kit/sqr.svg", "docs/foundations/identity.md"), "identity/kit/sqr.svg");
-  assert.equal(resolveRepoPath("docs/decisions/0011-review-fixes-tokens-language-and-verification.md", "README.md"), "docs/decisions/0011-review-fixes-tokens-language-and-verification.md");
+  assert.equal(resolveRepoPath("../vocabulary.md", "documentation/foundations/color.md"), "documentation/vocabulary.md");
+  assert.equal(resolveRepoPath("../../README.md", "documentation/foundations/color.md"), "README.md");
+  assert.equal(resolveRepoPath("grid-and-space.md#spans", "documentation/foundations/layout.md"), "documentation/foundations/grid-and-space.md");
+  assert.equal(resolveRepoPath("../../identity/kit/sqr.svg", "documentation/foundations/identity.md"), "identity/kit/sqr.svg");
+  assert.equal(resolveRepoPath("documentation/decisions/0011-review-fixes-tokens-language-and-verification.md", "README.md"), "documentation/decisions/0011-review-fixes-tokens-language-and-verification.md");
   assert.equal(resolveRepoPath("tokens/", "README.md"), "tokens/");
-  assert.equal(resolveRepoPath("../../docs/foundations/color.md", "docs/decisions/0009-product-components-dark-products-and-study-flow.md"), "docs/foundations/color.md");
+  assert.equal(resolveRepoPath("../../documentation/foundations/color.md", "documentation/decisions/0009-product-components-dark-products-and-study-flow.md"), "documentation/foundations/color.md");
   // Malformed encoding falls back to a cleaned path rather than throwing.
   assert.equal(resolveRepoPath("%E0%A4%A.md", "README.md"), "%E0%A4%A.md");
 });
@@ -38,6 +38,6 @@ test("resolveRepoPath resolves relative Markdown links from a document's path", 
 test("isExternalHref detects external schemes only", () => {
   assert.equal(isExternalHref("https://example.com"), true);
   assert.equal(isExternalHref("mailto:a@b.c"), true);
-  assert.equal(isExternalHref("../docs/x.md"), false);
+  assert.equal(isExternalHref("../documentation/x.md"), false);
   assert.equal(isExternalHref("#/docs/color"), false);
 });

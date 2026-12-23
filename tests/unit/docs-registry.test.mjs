@@ -32,7 +32,7 @@ function walk(dir, out = []) {
 }
 
 test("registry registers every Markdown document exactly once", () => {
-  const actual = new Set(["README.md", "AGENTS.md", ...walk("docs")]);
+  const actual = new Set(["README.md", "AGENTS.md", ...walk("documentation").filter((file) => file !== "documentation/README.md" && !file.startsWith("documentation/work/"))]);
   const registered = new Set(DOCS.map((doc) => doc.file));
   assert.equal(DOCS.length, DOCUMENT_COUNT);
   assert.equal(DOCS.length, 37);
@@ -45,18 +45,18 @@ test("registry registers every Markdown document exactly once", () => {
 test("registry ids and files are unique and lookups work", () => {
   assert.equal(DOC_BY_ID.size, DOCS.length);
   assert.equal(DOC_BY_FILE.size, DOCS.length);
-  assert.equal(DOC_BY_ID.get("color").file, "docs/foundations/color.md");
+  assert.equal(DOC_BY_ID.get("color").file, "documentation/foundations/color.md");
   assert.equal(DOC_BY_ID.get("agents").file, "AGENTS.md");
-  assert.equal(DOC_BY_ID.get("adr-0019").file, "docs/decisions/0019-overlay-surface-anchored-popups-and-dense-pickers.md");
-  assert.equal(DOC_BY_ID.get("adr-0018").file, "docs/decisions/0018-measured-stable-space-informative-thresholds-and-studio-workflow.md");
-  assert.equal(DOC_BY_ID.get("adr-0017").file, "docs/decisions/0017-studio-and-oliumbi-marks-and-apps-adoption.md");
-  assert.equal(DOC_BY_ID.get("adr-0016").file, "docs/decisions/0016-marks-catalogue-pending-identities-and-exports.md");
-  assert.equal(DOC_BY_ID.get("adr-0015").file, "docs/decisions/0015-module-cover-and-topic-led-quiz-overview.md");
-  assert.equal(DOC_BY_ID.get("adr-0014").file, "docs/decisions/0014-breadcrumb-header-and-page-local-actions.md");
-  assert.equal(DOC_BY_ID.get("adr-0013").file, "docs/decisions/0013-reading-measure-global-header-and-first-class-feedback.md");
-  assert.equal(DOC_BY_ID.get("adr-0012").file, "docs/decisions/0012-open-questions-resolved-fhnw-refinement-and-mark.md");
-  assert.equal(DOC_BY_ID.get("adr-0011").file, "docs/decisions/0011-review-fixes-tokens-language-and-verification.md");
-  assert.equal(DOC_BY_ID.get("performance").file, "docs/foundations/performance.md");
+  assert.equal(DOC_BY_ID.get("adr-0019").file, "documentation/decisions/0019-overlay-surface-anchored-popups-and-dense-pickers.md");
+  assert.equal(DOC_BY_ID.get("adr-0018").file, "documentation/decisions/0018-measured-stable-space-informative-thresholds-and-studio-workflow.md");
+  assert.equal(DOC_BY_ID.get("adr-0017").file, "documentation/decisions/0017-studio-and-oliumbi-marks-and-apps-adoption.md");
+  assert.equal(DOC_BY_ID.get("adr-0016").file, "documentation/decisions/0016-marks-catalogue-pending-identities-and-exports.md");
+  assert.equal(DOC_BY_ID.get("adr-0015").file, "documentation/decisions/0015-module-cover-and-topic-led-quiz-overview.md");
+  assert.equal(DOC_BY_ID.get("adr-0014").file, "documentation/decisions/0014-breadcrumb-header-and-page-local-actions.md");
+  assert.equal(DOC_BY_ID.get("adr-0013").file, "documentation/decisions/0013-reading-measure-global-header-and-first-class-feedback.md");
+  assert.equal(DOC_BY_ID.get("adr-0012").file, "documentation/decisions/0012-open-questions-resolved-fhnw-refinement-and-mark.md");
+  assert.equal(DOC_BY_ID.get("adr-0011").file, "documentation/decisions/0011-review-fixes-tokens-language-and-verification.md");
+  assert.equal(DOC_BY_ID.get("performance").file, "documentation/foundations/performance.md");
   assert.equal(DOC_NUMBER.get(DOCS[0].id), "01");
   assert.equal(DOC_NUMBER.get(DOCS[DOCS.length - 1].id), "37");
 });

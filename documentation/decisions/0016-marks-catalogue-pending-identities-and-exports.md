@@ -8,7 +8,7 @@
 
 ## Context
 
-Marks lived in several disconnected places: SVG files in `identity/marks/`, prose tables in `identity/README.md` and `docs/foundations/identity.md`, hardcoded notation presets in `site/js/notation.js` and static showcase markup. There was no single catalogue and no uniform way to know which identities exist, which marks are final, or how another project should export a mark into its own stack. At the same time `studio.oliumbi` and `oliumbi` itself are not final, so their identities had no home in the mark collection, while `apps.oliumbi` was ambiguously described as covering Studio and the oliumbi site. Other projects need to export marks without depending on a shared package or build step.
+Marks lived in several disconnected places: SVG files in `identity/marks/`, prose tables in `identity/README.md` and `documentation/foundations/identity.md`, hardcoded notation presets in `site/js/notation.js` and static showcase markup. There was no single catalogue and no uniform way to know which identities exist, which marks are final, or how another project should export a mark into its own stack. At the same time `studio.oliumbi` and `oliumbi` itself are not final, so their identities had no home in the mark collection, while `apps.oliumbi` was ambiguously described as covering Studio and the oliumbi site. Other projects need to export marks without depending on a shared package or build step.
 
 ## Decisions
 
@@ -22,8 +22,8 @@ Marks lived in several disconnected places: SVG files in `identity/marks/`, pros
    - `node scripts/marks.mjs export <mark> --format <format> [--out <file>] [--size <px>] [--component <Name>]` exports a mark;
    - formats: **svg** (standalone light-canvas tile, default 32px, for static assets/favicons/print), **inline** (adaptive `<svg>` using `currentColor` tile, `var(--bg)` glyph and `var(--accent)` Signal, parent `color: var(--fg)`), **react** (typed TSX component with `size` prop using the same adaptive tokens) and **notation** (canonical source);
    - pending marks refuse export with a clear message until notation and status are updated.
-   Other projects invoke the script directly (e.g. via the relative path to this repository) following [`docs/foundations/identity.md`](../foundations/identity.md) — no shared package, installer or build step is required. SVGs in `identity/marks/` are generated exports and are never hand-edited.
-3. **Single-source verification.** Static checks validate the manifest (unique ids/names, valid statuses, required fields, parseable notation for final/draft entries), assert each exported SVG equals the notation render, assert `NOTATION_PRESETS` matches the manifest, assert pending entries stay unexportable, and assert `identity/README.md`, `docs/foundations/identity.md` and the Showcase list every identity. Unit tests cover formats, CLI output and pending refusal.
+   Other projects invoke the script directly (e.g. via the relative path to this repository) following [`documentation/foundations/identity.md`](../foundations/identity.md) — no shared package, installer or build step is required. SVGs in `identity/marks/` are generated exports and are never hand-edited.
+3. **Single-source verification.** Static checks validate the manifest (unique ids/names, valid statuses, required fields, parseable notation for final/draft entries), assert each exported SVG equals the notation render, assert `NOTATION_PRESETS` matches the manifest, assert pending entries stay unexportable, and assert `identity/README.md`, `documentation/foundations/identity.md` and the Showcase list every identity. Unit tests cover formats, CLI output and pending refusal.
 4. **Version & registry.** Version **v0.16**; documentation registry gains this record (**34 documents**).
 
 ## Consequences

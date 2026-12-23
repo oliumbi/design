@@ -18,7 +18,7 @@ Initial influences named: shadcn, IBM Carbon, Linear (interactions), Vercel (Gei
 ## Decisions
 
 1. **Artifact = living spec + reference site.**
-   The repo holds written principles (`docs/`), machine-readable tokens (`tokens/*.json`), CSS custom properties (`tokens/tokens.css`), an AI contract (`AGENTS.md`), and a zero-build static reference site (`site/`). The site is the visual testbed and proof of the rules — it is not a component library.
+   The repo holds written principles (`documentation/`), machine-readable tokens (`tokens/*.json`), CSS custom properties (`tokens/tokens.css`), an AI contract (`AGENTS.md`), and a zero-build static reference site (`site/`). The site is the visual testbed and proof of the rules — it is not a component library.
 
 2. **No stack assumption yet.**
    Tokens are framework-neutral JSON + CSS custom properties. Examples live only in the reference site (plain HTML/CSS/JS). Adapters (Tailwind v4 preset, React primitives, etc.) are open questions, not commitments.

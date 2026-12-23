@@ -3,7 +3,7 @@
    Run: npm run check:static  (part of npm run check)
    Covers: JS syntax, links/images/refs, docs registry & version/count/open
    questions, token sync (base.json <-> tokens.css, light == print), CSS var
-   references, computed contrast matrix + docs/showcase sync, raw-value and
+   references, computed contrast matrix + documentation/showcase sync, raw-value and
    encoding lint, breakpoints, measure, labels wording hints.
    ========================================================================== */
 
@@ -119,7 +119,16 @@ okLine(`${allMarkdown.length} Markdown files + site/index.html local references 
 /* ---------- 2. Docs registry, version, document count -------------------- */
 section("Documentation registry, version & document count");
 const registeredFiles = new Set(DOCS.map((d) => d.file));
-const expectedDocFiles = new Set(["README.md", "AGENTS.md", ...walk("docs", (rel) => rel.endsWith(".md"))]);
+const expectedDocFiles = new Set([
+  "README.md",
+  "AGENTS.md",
+  // The documentation index and work registers are repository navigation/process
+  // files, not part of the rendered design-language document set.
+  ...walk(
+    "documentation",
+    (rel) => rel.endsWith(".md") && rel !== "documentation/README.md" && !rel.startsWith("documentation/work/"),
+  ),
+]);
 for (const file of expectedDocFiles) check(registeredFiles.has(file), `Document ${file} is not registered in site/js/docs-registry.js`);
 for (const file of registeredFiles) check(expectedDocFiles.has(file), `Registered doc file does not exist: ${file}`);
 check(new Set(DOCS.map((d) => d.id)).size === DOCS.length, "Documentation registry ids are not unique");
@@ -130,7 +139,7 @@ const groups = DOCS.map((d) => d.group).filter((g, i, arr) => i === 0 || arr[i -
 check(new Set(groups).size === groups.length, `Registry groups must be contiguous; got ${groups.join(" / ")}`);
 const readme = read("README.md");
 const agents = read("AGENTS.md");
-const adrLatest = read("docs/decisions/0019-overlay-surface-anchored-popups-and-dense-pickers.md");
+const adrLatest = read("documentation/decisions/0019-overlay-surface-anchored-popups-and-dense-pickers.md");
 const indexHtml = read("site/index.html");
 check(readme.includes(`> ${VERSION} ·`), `README version marker must be "> ${VERSION} ·"`);
 check(agents.includes(`Current version: **${VERSION}**`), `AGENTS must state Current version: **${VERSION}**`);
@@ -227,7 +236,7 @@ for (const id of Object.keys(NOTATION_PRESETS)) {
 }
 const showcaseMarks = read("site/index.html");
 for (const mark of markEntries) {
-  for (const file of ["identity/README.md", "docs/foundations/identity.md"]) {
+  for (const file of ["identity/README.md", "documentation/foundations/identity.md"]) {
     check(read(file).includes(mark.name), `${file}: mark ${mark.name} missing from the collection`);
   }
   const product = mark.name.split(".")[0];
@@ -238,11 +247,11 @@ for (const mark of markEntries) {
       showcaseMarks.includes(`<span class="wordmark-product">${product}</span>`));
   check(inShowcase, `site/index.html: mark ${mark.name} missing from the collection`);
 }
-for (const file of ["identity/README.md", "docs/foundations/identity.md", "AGENTS.md"]) {
+for (const file of ["identity/README.md", "documentation/foundations/identity.md", "AGENTS.md"]) {
   check(read(file).includes("scripts/marks.mjs"), `${file}: mark export instructions missing`);
 }
 for (const format of EXPORT_FORMATS) {
-  check(read("docs/foundations/identity.md").includes(`\`${format}\``), `docs/foundations/identity.md: export format ${format} not documented`);
+  check(read("documentation/foundations/identity.md").includes(`\`${format}\``), `documentation/foundations/identity.md: export format ${format} not documented`);
 }
 okLine(`${markEntries.length} family identities catalogued (${readyMarks.filter((m) => m.status === "final").length} final, ${readyMarks.filter((m) => m.status === "draft").length} draft, ${markEntries.length - readyMarks.length} pending); SVGs equal notation exports; presets & docs synced`);
 
@@ -384,7 +393,7 @@ okLine("atmosphere pools derive from --signal; paper display text ≥ 3:1 on the
 
 /* ---------- 7. color.md & Showcase contrast table sync -------------------- */
 section("Contrast documentation & Showcase table sync");
-const colorMd = read("docs/foundations/color.md");
+const colorMd = read("documentation/foundations/color.md");
 const colorPairs = new Map();
 for (const m of colorMd.matchAll(/^\|\s*`(--[\w-]+)` on `(--[\w-]+)`\s*\|\s*([\d.]+)\s*\|\s*([\d.]+)\s*\|/gm)) {
   const key = `${m[1]}|${m[2]}`;
@@ -420,7 +429,7 @@ if (contrastTableMatch) {
 check(!/AA Large/.test(indexHtml), "Showcase must not use 'AA Large'");
 // Derived token documentation presence
 for (const token of ["--line-control", "--focus-inverse", "--layout-measure", "--layout-prose"]) {
-  check(colorMd.includes(token) || read("docs/foundations/typography.md").includes(token) || read("docs/foundations/grid-and-space.md").includes(token), `Docs missing ${token}`);
+  check(colorMd.includes(token) || read("documentation/foundations/typography.md").includes(token) || read("documentation/foundations/grid-and-space.md").includes(token), `Docs missing ${token}`);
 }
 okLine(`color.md (${colorPairs.size} rows) and Showcase table (${CONTRAST_PAIRS.length} rows) match computed matrix`);
 
@@ -561,11 +570,11 @@ for (const m of siteCss.matchAll(/@media[^{]*?(min-width|max-width)\s*:\s*([\d.]
   const isCompanion = /\.999rem$/.test(literal) && documentedBreakpoints.has(`${parseFloat(literal) + 0.001}rem`);
   check(documentedBreakpoints.has(literal) || isCompanion, `Undocumented breakpoint literal ${literal} in @media ${m[1]}`);
 }
-const gridDoc = read("docs/foundations/grid-and-space.md");
+const gridDoc = read("documentation/foundations/grid-and-space.md");
 for (const bpName of Object.keys(base.layout.breakpoints)) {
   const entry = base.layout.breakpoints[bpName];
   if (!entry || !entry.$value) continue;
-  check(gridDoc.includes(entry.$value) && gridDoc.includes(bpName), `Breakpoint ${bpName} (${entry.$value}) missing from docs/foundations/grid-and-space.md`);
+  check(gridDoc.includes(entry.$value) && gridDoc.includes(bpName), `Breakpoint ${bpName} (${entry.$value}) missing from documentation/foundations/grid-and-space.md`);
 }
 okLine(`z-index/radii/durations/easings clean; breakpoints match ${documentedBreakpoints.size} documented values`);
 
@@ -764,7 +773,7 @@ check(pkg.type === "module", "package.json must declare type module for Node imp
 for (const id of ["principles", "color", "typography", "grid", "motion", "interaction", "identity", "voice", "draft"]) {
   check(new RegExp(`id="${id}"`).test(indexHtml), `Showcase section #${id} missing`);
 }
-// Every color token referenced in docs/foundations/color.md contrast tables exists.
+// Every color token referenced in documentation/foundations/color.md contrast tables exists.
 for (const pair of CONTRAST_PAIRS) {
   check(Boolean(tokens.shared.get(pair.fg.slice(2)) || tokens.dark.get(pair.fg.slice(2)) || tokens.light.get(pair.fg.slice(2))), `Unknown fg token ${pair.fg}`);
   check(Boolean(tokens.shared.get(pair.bg.slice(2)) || tokens.dark.get(pair.bg.slice(2)) || tokens.light.get(pair.bg.slice(2))), `Unknown bg token ${pair.bg}`);

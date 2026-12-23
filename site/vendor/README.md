@@ -4,6 +4,6 @@
 
   Upgrade by replacing the file from `https://cdn.jsdelivr.net/npm/marked@<version>/marked.min.js` and bumping the version here.
 
-- Icons — [Lucide](https://lucide.dev) v0.469.0, ISC License. Lucide SVG paths are inlined into `site/index.html` and `site/site.js` (grid, arrows, play, shuffle, copy, check). License: [`LICENSE-lucide.txt`](LICENSE-lucide.txt). See [`docs/foundations/icons.md`](../docs/foundations/icons.md).
+- Icons — [Lucide](https://lucide.dev) v0.469.0, ISC License. Lucide SVG paths are inlined into `site/index.html` and `site/site.js` (grid, arrows, play, shuffle, copy, check). License: [`LICENSE-lucide.txt`](LICENSE-lucide.txt). See [`documentation/foundations/icons.md`](../documentation/foundations/icons.md).
 
   Add an icon by copying its path from [`lucide-static`](https://unpkg.com/lucide-static@0.469.0/icons/<name>.svg) and keeping the 24-unit viewBox and stroke 2.

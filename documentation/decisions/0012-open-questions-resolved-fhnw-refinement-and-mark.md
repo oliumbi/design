@@ -45,7 +45,7 @@ The v0.11 review left fourteen open questions. They have now been answered, thre
 
 `arc 1-2,1-2 !tl` · `sqr 3,2` · `sqr 3-4,1` · `tri 1-2,3-4 !br`
 
-Glyph path: `M15 4A11 11 0 0 0 4 15L15 15ZM17 10.5H21.5V15H17ZM17 4H28V8.5H17ZM4 17 L15 17 L4 28Z`. Signal stays fixed at `x3–4, y3–4` on `(17,17) 11×11`. Update `identity/marks/fhnw.oliumbi.svg`, notation preset, identity docs/README, Showcase mark card, and the fhnw favicon/templates/chrome.
+Glyph path: `M15 4A11 11 0 0 0 4 15L15 15ZM17 10.5H21.5V15H17ZM17 4H28V8.5H17ZM4 17 L15 17 L4 28Z`. Signal stays fixed at `x3–4, y3–4` on `(17,17) 11×11`. Update `identity/marks/fhnw.oliumbi.svg`, notation preset, identity documentation/README, Showcase mark card, and the fhnw favicon/templates/chrome.
 
 ### 4. Version & registry
 

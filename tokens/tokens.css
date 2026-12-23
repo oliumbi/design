@@ -100,7 +100,7 @@
   --grid-margin: clamp(1.25rem, 4vw, 4rem);
   --control-height: 2.75rem;
   /* breakpoints (media queries cannot read variables; mirrored in tokens/base.json
-     and docs/foundations/grid-and-space.md):
+     and documentation/foundations/grid-and-space.md):
      xs 26rem / 416px · sm 40rem / 640px · topbar 56rem / 896px ·
      md 60rem / 960px · lg 75rem / 1200px */
 }
@@ -150,7 +150,7 @@
 /* ---------- Atmosphere · one field, built from Signal only -----------------
    No presets, no second palette. Four pools = lightness/chroma variations of
    --signal at the same hue, placed over --ink. Usage & recipe: atmosphere.css
-   and docs/foundations/atmosphere.md.                                     */
+   and documentation/foundations/atmosphere.md.                                     */
 :root {
   --atmosphere-base: var(--ink);
   --atmosphere-core: oklch(from var(--signal) calc(l - 0.02) c h);

@@ -42,8 +42,8 @@ Reviewing v0.3 surfaced six changes:
    - Firefox (and browsers without `::-webkit-scrollbar`): `scrollbar-width: thin; scrollbar-color: var(--line-strong) var(--bg)` via `@supports not selector(::-webkit-scrollbar)`.
 
 5. **New foundations: Layout & presentation, Userflow.**
-   - [`docs/foundations/layout.md`](../foundations/layout.md): composition principles, page anatomy, layout patterns, density (editorial vs product), deck/document/print presentation rules, anti-patterns.
-   - [`docs/foundations/userflow.md`](../foundations/userflow.md): entrance → orientation → action → feedback → exit, rules of flow, state choreography, forms & multi-step, threshold moments, worked examples from the repo, checklist.
+   - [`documentation/foundations/layout.md`](../foundations/layout.md): composition principles, page anatomy, layout patterns, density (editorial vs product), deck/document/print presentation rules, anti-patterns.
+   - [`documentation/foundations/userflow.md`](../foundations/userflow.md): entrance → orientation → action → feedback → exit, rules of flow, state choreography, forms & multi-step, threshold moments, worked examples from the repo, checklist.
    - Docs registry now has 19 documents; showcase Grid and Interaction sections link to the new docs.
 
 6. **Version v0.4.**

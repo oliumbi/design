@@ -21,7 +21,7 @@ Reviewing v0.2 in use surfaced three things to change:
    - Removed the `ember` / `dusk` / `tide` presets and every hue rotation. The atmosphere has Signal's hue only.
    - Color tokens live in `tokens/tokens.css` under `Atmosphere`: `--atmosphere-base` (ink), `--atmosphere-core` / `--atmosphere-deep` / `--atmosphere-bright` / `--atmosphere-soft` (lightness/chroma variations on `--signal`), plus `--atmosphere-blur`, `--atmosphere-grain-opacity`, `--atmosphere-grid-alpha`. Non-color tuning is mirrored in `tokens/base.json`.
    - `tokens/atmosphere.css` is only the recipe: pool arrangement, blur, inline `feTurbulence` grain, optional 25% registration grid.
-   - The atmosphere is always ink-based with paper text (an inverse block on light pages). Usage rules remain: static, one per view, scenery at thresholds/covers/empty states only, never behind body copy or on controls. Copy across docs/site stops calling it an "exception".
+   - The atmosphere is always ink-based with paper text (an inverse block on light pages). Usage rules remain: static, one per view, scenery at thresholds/covers/empty states only, never behind body copy or on controls. Copy across documentation/site stops calling it an "exception".
 
 2. **Mark kit instead of fixed glyphs.**
    - Tile, 2 × 2 module field and the fixed solid Signal module at `(17,17)` stay.
