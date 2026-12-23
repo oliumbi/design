@@ -3,6 +3,7 @@
 .vscode/
 .DS_Store
 Thumbs.db
+dist/
 
 # Node / tooling (only if tooling is added later)
 node_modules/

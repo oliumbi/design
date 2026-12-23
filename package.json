@@ -15,6 +15,7 @@
   "scripts": {
     "check": "node scripts/check.mjs && node --test tests/unit && node scripts/e2e.mjs",
     "check:static": "node scripts/check.mjs",
+    "export-artifacts": "node scripts/export-artifacts.mjs",
     "test": "node --test tests/unit",
     "test:e2e": "node scripts/e2e.mjs"
   }
